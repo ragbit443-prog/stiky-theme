@@ -1,21 +1,11 @@
-(function initStikyV7() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v7/assets/stiky-logo-header.png';
+(function initStikyV8() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v8/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
 }
-function hasRealProducts() {
-var links = document.querySelectorAll('a[href*="/products/"]');
-for (var i = 0; i < links.length; i++) {
-var href = links[i].getAttribute('href') || '';
-if (href && href.indexOf('product-watches-3') === -1 && !links[i].closest('#stiky-flagship-root')) {
-return true;
-}
-}
-return false;
-}
 function cleanStrayLegacy() {
-['stiky-wa-float', 'stiky-live-toast', 'stiky-announce-bar'].forEach(function (id) {
+['stiky-wa-float', 'stiky-live-toast', 'stiky-announce-bar', 'stiky-flagship-root'].forEach(function (id) {
 var el = document.getElementById(id);
 if (el) el.remove();
 });
@@ -68,6 +58,7 @@ var txt = (a.textContent || '').trim();
 if (href.indexOf('/pages/') === -1 && (!txt || !policyRe.test(txt))) nonPolicy = true;
 });
 if (!nonPolicy) linksBar.style.setProperty('display', 'none', 'important');
+else linksBar.style.removeProperty('display');
 }
 containers.forEach(function (box) {
 var hasVisible = false;
@@ -79,34 +70,10 @@ box.style.setProperty('display', 'none', 'important');
 }
 });
 }
-function hidePlaceholders() {
-if (!isHomePage()) return;
-document.querySelectorAll('img[src*="files.easy-orders.net/placeholder/"]').forEach(function (img) {
-var box = img.closest('.home_slider_container') || img.closest('.swiper') || img.closest('[class*="slider"]') || img.closest('section');
-if (box && !box.closest('#stiky-flagship-root')) {
-box.style.setProperty('display', 'none', 'important');
-if (box.parentElement && box.parentElement.children.length === 1 && box.parentElement.tagName !== 'MAIN') {
-box.parentElement.style.setProperty('display', 'none', 'important');
-}
-}
-});
-if (!hasRealProducts()) {
-document.querySelectorAll('h2, h3, .home_section_top_container, .home_section_top_title').forEach(function (el) {
-if (el.closest('#stiky-flagship-root')) return;
-var t = (el.textContent || '').trim();
-if (t.indexOf('الأقسام') !== -1 || t.indexOf('الأكثر مبيعاً') !== -1) {
-var box = el.closest('section') || el.closest('.home_section_top_container') || el.parentElement;
-if (box && box.tagName !== 'MAIN' && box.tagName !== 'BODY' && !box.contains(document.getElementById('stiky-flagship-root'))) {
-box.style.setProperty('display', 'none', 'important');
-}
-}
-});
-}
-}
-function bindMotion(root) {
+function bindMotion(scope) {
 var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 if (!canHover) return;
-var hero = root.querySelector('.stiky-alive-hero');
+var hero = scope.querySelector('.stiky-alive-hero');
 if (hero && hero.dataset.bound !== '1') {
 hero.dataset.bound = '1';
 var card = hero.querySelector('.stiky-tilt-card');
@@ -126,7 +93,7 @@ hero.addEventListener('mouseleave', function () {
 if (card) card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
 });
 }
-root.querySelectorAll('.stiky-pillar-card').forEach(function (c) {
+scope.querySelectorAll('.stiky-pillar-card').forEach(function (c) {
 if (c.dataset.bound === '1') return;
 c.dataset.bound = '1';
 c.addEventListener('mousemove', function (e) {
@@ -140,20 +107,35 @@ c.style.transform = 'perspective(700px) rotateX(' + rx.toFixed(2) + 'deg) rotate
 c.addEventListener('mouseleave', function () { c.style.transform = ''; });
 });
 }
+function findHomeProductsTarget() {
+var main = document.querySelector('main');
+if (!main) return null;
+var el = main.querySelector('.home_products_grid_container, .products_grid_container, .home_section_top_container');
+if (el && el.offsetHeight > 0) return el;
+var links = main.querySelectorAll('a[href*="/products/"], a[href*="/collections/"]');
+for (var i = 0; i < links.length; i++) {
+if (!links[i].closest('#stiky-hero-root') && !links[i].closest('#stiky-trust-root') && !links[i].closest('#tabs') && links[i].offsetHeight > 0) {
+return links[i].closest('.content_container') || links[i].closest('section') || links[i];
+}
+}
+return null;
+}
 function buildHome() {
 if (!isHomePage()) {
-var old = document.getElementById('stiky-flagship-root');
+['stiky-hero-root', 'stiky-trust-root'].forEach(function (id) {
+var old = document.getElementById(id);
 if (old) old.remove();
+});
 return;
 }
-if (document.getElementById('stiky-flagship-root')) return;
-var header = document.querySelector('.sphinx_header, .default_header, .luxify_header, .fasty_header, header');
 var main = document.querySelector('main');
-if (!header && !main) return;
-var root = document.createElement('div');
-root.id = 'stiky-flagship-root';
-root.setAttribute('dir', 'rtl');
-root.innerHTML =
+var header = document.querySelector('.sphinx_header, .default_header, .luxify_header, .fasty_header, header');
+if (!main && !header) return;
+if (!document.getElementById('stiky-hero-root')) {
+var heroRoot = document.createElement('div');
+heroRoot.id = 'stiky-hero-root';
+heroRoot.setAttribute('dir', 'rtl');
+heroRoot.innerHTML =
 '<section class="stiky-hero-wrap">' +
 '  <div class="stiky-alive-hero">' +
 '    <div class="stiky-hero-inner">' +
@@ -162,7 +144,7 @@ root.innerHTML =
 '        <h1 class="stiky-hero-h1">اختيارات ذكية ليومك.. <span>بتوصلك لحد باب البيت</span></h1>' +
 '        <p class="stiky-hero-lead">نختار لك منتجات عملية بجودة مضمونة، مع معاينة كاملة أمام المندوب قبل الدفع وتوصيل سريع لكل المحافظات.</p>' +
 '        <div class="stiky-cta-row">' +
-'          <a href="/search" class="stiky-shimmer-btn">تصفّح المنتجات ←</a>' +
+'          <a href="/collections" id="stiky-browse-cta" class="stiky-shimmer-btn">تصفّح المنتجات ←</a>' +
 '          <a href="#stiky-about" class="stiky-ghost-btn">لماذا STIKY؟</a>' +
 '        </div>' +
 '      </div>' +
@@ -187,7 +169,26 @@ root.innerHTML =
 '      </div>' +
 '    </div>' +
 '  </div>' +
-'</section>' +
+'</section>';
+if (main) main.insertBefore(heroRoot, main.firstChild);
+else if (header && header.parentNode) header.parentNode.insertBefore(heroRoot, header.nextSibling);
+var cta = heroRoot.querySelector('#stiky-browse-cta');
+if (cta) {
+cta.addEventListener('click', function (e) {
+var target = findHomeProductsTarget();
+if (target) {
+e.preventDefault();
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+}
+bindMotion(heroRoot);
+}
+if (!document.getElementById('stiky-trust-root') && main) {
+var trustRoot = document.createElement('div');
+trustRoot.id = 'stiky-trust-root';
+trustRoot.setAttribute('dir', 'rtl');
+trustRoot.innerHTML =
 '<section id="stiky-about" class="stiky-section">' +
 '  <div class="stiky-block-head">' +
 '    <h2 class="stiky-block-title">عن STIKY</h2>' +
@@ -219,9 +220,11 @@ root.innerHTML =
 '    </details>' +
 '  </div>' +
 '</section>';
-if (main) main.insertBefore(root, main.firstChild);
-else if (header && header.parentNode) header.parentNode.insertBefore(root, header.nextSibling);
-bindMotion(root);
+var tabsSection = main.querySelector('section:has(> #tabs)');
+if (tabsSection) main.insertBefore(trustRoot, tabsSection);
+else main.appendChild(trustRoot);
+bindMotion(trustRoot);
+}
 }
 function enhanceFooter() {
 var footer = document.querySelector('footer, .default_footer, .ab-footer');
@@ -282,7 +285,6 @@ cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
 buildHome();
-hidePlaceholders();
 enhanceFooter();
 injectCheckoutHelpers();
 onScroll();
@@ -295,7 +297,6 @@ cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
 buildHome();
-hidePlaceholders();
 enhanceFooter();
 injectCheckoutHelpers();
 });
