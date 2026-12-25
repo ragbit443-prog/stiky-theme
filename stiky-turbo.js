@@ -148,7 +148,6 @@ root.innerHTML =
 '        <p class="stiky-hero-lead">منتجات عملية مختارة بعناية، معاينة كاملة قبل الدفع، وتوصيل سريع خلال 24–48 ساعة لكل المحافظات.</p>' +
 '        <div class="stiky-cta-row">' +
 '          <a href="/search" class="stiky-shimmer-btn">تصفّح المنتجات ←</a>' +
-'          <a href="#stiky-wa-float" onclick="var w=document.getElementById(\'stiky-wa-float\');if(w)w.click();return false;" class="stiky-ghost-btn">تواصل واتساب</a>' +
 '        </div>' +
 '      </div>' +
 '      <div class="stiky-tilt-card">' +
@@ -213,7 +212,7 @@ root.innerHTML =
 '    </details>' +
 '    <details class="stiky-faq-item">' +
 '      <summary>سياسة الاستبدال والاسترجاع؟</summary>' +
-'      <div class="stiky-faq-body">متاح الاستبدال أو الاسترجاع خلال 14 يوم من الاستلام بكل سهولة عبر الواتساب.</div>' +
+'      <div class="stiky-faq-body">متاح الاستبدال أو الاسترجاع خلال 14 يوم من الاستلام بكل سهولة ومن غير أي تعقيد.</div>' +
 '    </details>' +
 '  </div>' +
 '</section>';
@@ -282,28 +281,16 @@ document.body.appendChild(mb);
 mb.remove();
 }
 }
-function injectWa() {
-if (document.getElementById('stiky-wa-float') || !document.body) return;
-var wa = document.createElement('a');
-wa.id = 'stiky-wa-float';
-wa.href = 'https://wa.me/201000000000?text=' + encodeURIComponent('أهلاً STIKY، حابب أستفسر عن المنتجات المتاحة');
-wa.target = '_blank';
-wa.rel = 'noopener noreferrer';
-wa.innerHTML =
-'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Z"/></svg>' +
-'<span>تواصل واتساب</span>';
-document.body.appendChild(wa);
-}
 function onScroll() {
 document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16);
 }
 function run() {
+var oldWa = document.getElementById("stiky-wa-float"); if (oldWa) oldWa.remove();
 syncBrand();
 injectMarquee();
 buildHome();
 hidePlaceholders();
 injectCheckoutHelpers();
-injectWa();
 startPulse();
 onScroll();
 }
@@ -311,6 +298,7 @@ window.addEventListener('scroll', onScroll, { passive: true });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
 else run();
 var obs = new MutationObserver(function () {
+var oldWa = document.getElementById("stiky-wa-float"); if (oldWa) oldWa.remove();
 syncBrand();
 injectMarquee();
 buildHome();
