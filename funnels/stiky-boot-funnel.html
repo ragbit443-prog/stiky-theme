@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هاف بوت تشيلسي جلد طبيعي 100% — STIKY</title>
+  <meta name="description" content="هاف بوت رجالي تشيلسي جلد طبيعي 100% بأستك جانبي مرن وفرش طبي مريح ونعل رابر ضد الانزلاق. توصيل سريع ومعاينة قبل الدفع من STIKY." />
+
+  <!-- Fonts (Single lightweight Arabic family matching STIKY store) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Official EasyOrders Funnel Vendor CSS -->
+  <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+  <link href="https://files.easy-orders.net/funnels-assets/sections-assets/css/style.css" rel="stylesheet" />
+  <link href="https://files.easy-orders.net/funnels-assets/reviews/css/style.css" rel="stylesheet" />
+
+  <!-- STIKY Reusable Funnel CSS (Replace with your files.easy-orders.net link after uploading stiky-funnel.css) -->
+  <link href="STIKY_FUNNEL_CSS_URL" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Slim Focused Funnel Header (Zero exit distractions) -->
+  <header class="sf-header">
+    <div class="sf-header-inner">
+      <img src="https://files.easy-orders.net/1798177985079577444.png" alt="STIKY" class="sf-logo" />
+      <div class="sf-header-note">
+        <span class="sf-dot"></span>
+        <span>الدفع عند الاستلام مع معاينة كاملة قبل الدفع</span>
+      </div>
+      <a href="#order-now-box" class="sf-cta" style="padding:9px 18px;font-size:13.5px">اطلب الآن</a>
+    </div>
+  </header>
+
+  <main class="sf-wrap">
+
+    <!-- 1. Split Hero: Live Product Gallery + Direct COD Checkout -->
+    <section class="sf-hero">
+      <div class="sf-gallery-col">
+        <div class="sf-gallery-shell">
+          <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel"></div>
+          <script id="gallery-template" type="text/html">
+            <div class="carousel-container">
+              {{# slides}}
+              <div class="carousel-item {{#isFirst}} active {{/isFirst}}">
+                <img class="d-block w-100" src="{{url}}" alt="هاف بوت تشيلسي جلد طبيعي STIKY" />
+              </div>
+              {{/ slides}}
+            </div>
+            <div>
+              <ol class="thumbnails-container">
+                {{# slides}}
+                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{index}}" class="{{#isFirst}} active {{/isFirst}} thumbnail-item">
+                  <img class="d-block object-fit-cover" src="{{url}}" alt="صورة مصغرة للبوت" />
+                </li>
+                {{/ slides}}
+              </ol>
+            </div>
+          </script>
+        </div>
+
+        <div class="sf-real-photo-strip">
+          <span><strong>تصوير حقيقي 100%</strong> لنفس البوت اللي هيوصلك</span>
+          <span>الألوان: أسود • بني • هافان</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="sf-eyebrow">تشكيلة الشتاء الرجالي — STIKY</span>
+        <h1 class="sf-h1">هاف بوت تشيلسي <span>جلد طبيعي 100%</span></h1>
+        <p class="sf-lead">القطعة الأساسية اللي هتكمل طقمتك الشتوية — شياكة كلاسيكية بدون مجهود، وراحة حقيقية من أول الشغل لآخر المشوار.</p>
+
+        <ul class="sf-bullets">
+          <li><span class="sf-check">✓</span><span>جلد طبيعي 100% بلمعة هادية وتطعيمات بنقشة فخمة على المقدمة والكعب</span></li>
+          <li><span class="sf-check">✓</span><span>تصميم تشيلسي بأستك جانبي مرن (Slip-On) يتلبس ويتقلع في ثانيتين بدون أربطة</span></li>
+          <li><span class="sf-check">✓</span><span>فرش طبي مرن يمتص الصدمات ويريّح رجلك في الوقوف والمشي الطويل</span></li>
+          <li><span class="sf-check">✓</span><span>نعل رابر عالي الجودة ضد الانزلاق ومقاوم للتآكل لثبات كامل في الشتاء</span></li>
+        </ul>
+
+        <!-- EasyOrders Dynamic Price + Auto-Rendered Color & Size Variants -->
+        <div data-vvveb-disabled id="price">
+          <p id="salePrice">999 ج.م</p>
+          <p id="basePrice">1499 ج.م</p>
+          <div class="percentage" id="discountPercent"><span>خصم 33%</span></div>
+        </div>
+
+        <!-- EasyOrders Dynamic Bundles (Shows automatically if you add 2-pair offers) -->
+        <div data-vvveb-disabled id="x-bundles-title">اختار العرض الأنسب ليك ووفّر أكتر</div>
+        <div data-vvveb-disabled id="x-bundles"></div>
+
+        <!-- EasyOrders Native Direct COD Checkout Form -->
+        <div id="order-now-box" class="sf-checkout-box">
+          <div class="sf-checkout-head">
+            <h2>سجّل بياناتك الآن — والدفع عند الاستلام</h2>
+            <p>اختار اللون والمقاس فوق واكتب بيانات التوصيل في 30 ثانية</p>
+          </div>
+
+          <form data-vvveb-disabled id="checkout-form"></form>
+
+          <div class="sf-total-row">
+            <span>إجمالي الطلب:</span>
+            <span data-vvveb-disabled id="totalCost">999 ج.م</span>
+          </div>
+
+          <button type="button" id="x-checkout-btn" class="sf-cta">تأكيد الطلب الآن — الدفع عند الاستلام</button>
+
+          <div class="sf-trust-row">
+            <div class="sf-trust-pill">معاينة قبل الدفع</div>
+            <div class="sf-trust-pill">توصيل 24–48 ساعة</div>
+            <div class="sf-trust-pill">استبدال 14 يوم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3-Color Style Guide -->
+    <section class="sf-section">
+      <div class="sf-sec-head">
+        <h2>3 ألوان شتوية أساسية.. اختار اللي يكمل ستايلك</h2>
+        <p>كل الألوان متوفرة بمقاسات من 41 إلى 45 — اضغط على لونك للطلب فوراً</p>
+      </div>
+      <div class="sf-grid-3">
+        <a href="#order-now-box" class="sf-color-card">
+          <div class="sf-swatch sf-swatch-black"></div>
+          <h3>الأسود الكلاسيكي</h3>
+          <p>الأكثر طلباً — بيمشي مع كل ألوان الجينز والبنطلونات الجبردين والسمارت كاجوال والشغل اليومي.</p>
+          <span class="sf-color-tag">اختار الأسود ←</span>
+        </a>
+        <a href="#order-now-box" class="sf-color-card">
+          <div class="sf-swatch sf-swatch-brown"></div>
+          <h3>البني الشوكولاتة</h3>
+          <p>درجة غامقة راقية جداً بتدي فخامة للبس الشتوي مع الكحلي والبيج والرمادي الغامق.</p>
+          <span class="sf-color-tag">اختار البني ←</span>
+        </a>
+        <a href="#order-now-box" class="sf-color-card">
+          <div class="sf-swatch sf-swatch-havana"></div>
+          <h3>الهافان الدافي</h3>
+          <p>لون كاجوال ملفت بتدرّج طبيعي على المقدمة والكعب، مثالي للخروجات والجاكيت الجلد والجينز.</p>
+          <span class="sf-color-tag">اختار الهافان ←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Craftsmanship Breakdown -->
+    <section class="sf-section">
+      <div class="sf-sec-head">
+        <h2>ليه البوت ده اختيارك الأول في الشتاء؟</h2>
+        <p>تفاصيل تصنيع حقيقية بتفرق في الشكل والراحة من أول لبسة</p>
+      </div>
+      <div class="sf-grid-4">
+        <div class="sf-feature-card">
+          <span class="sf-num">01</span>
+          <h3>جلد طبيعي يعيش معاك</h3>
+          <p>جلد ناعم بلمعة طبيعية وتقفيل مزدوج مع تطعيمات منقوشة ومسمارين معدن جانبيين بيزيد فخامة مع اللبس.</p>
+        </div>
+        <div class="sf-feature-card">
+          <span class="sf-num">02</span>
+          <h3>أستك جانبي عملي جداً</h3>
+          <p>تصميم تشيلسي مرن بدون أربطة تتفك ولا سوستة تبوظ — لبس وخلع في ثانيتين مع ثبات ممتاز على الكاحل.</p>
+        </div>
+        <div class="sf-feature-card">
+          <span class="sf-num">03</span>
+          <h3>فرش طبي وبطانة ناعمة</h3>
+          <p>فرش داخلي مرن بيدعم قوس القدم ويمتص الصدمات مع بطانة داخلية مريحة ليوم طويل بدون تعب.</p>
+        </div>
+        <div class="sf-feature-card">
+          <span class="sf-num">04</span>
+          <h3>نعل رابر ضد الانزلاق</h3>
+          <p>نعل مرن وخفيف ومقاوم للتآكل، بيدي ثبات عالي على الأرضيات الناعمة وفي الجو الشتوي.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Egyptian Shoe Size Guide (41 - 45) -->
+    <section class="sf-section">
+      <div class="sf-size-card">
+        <h2>دليل المقاسات السريع (41 – 45)</h2>
+        <p class="sf-size-sub">اختار مقاسك الصح من أول مرة عشان البوت يوصلك مظبوط عليك تماماً</p>
+        <div class="sf-size-grid">
+          <div class="sf-size-pill"><strong>41</strong><span>26.0 سم</span></div>
+          <div class="sf-size-pill"><strong>42</strong><span>26.5 سم</span></div>
+          <div class="sf-size-pill"><strong>43</strong><span>27.0 سم</span></div>
+          <div class="sf-size-pill"><strong>44</strong><span>27.8 سم</span></div>
+          <div class="sf-size-pill"><strong>45</strong><span>28.5 سم</span></div>
+        </div>
+        <p class="sf-size-tip">نصيحة STIKY: القالب مظبوط على المقاس المصري المعتاد — لو مشط رجلك عريض أو بتلبس شراب شتوي تقيل اختار مقاس أكبر نمرة.</p>
+      </div>
+    </section>
+
+    <!-- 5. Focused COD FAQ -->
+    <section class="sf-section">
+      <div class="sf-sec-head">
+        <h2>أسئلة سريعة قبل ما تطلب</h2>
+      </div>
+      <div class="sf-faq-grid">
+        <details class="sf-faq" open>
+          <summary>هل أقدر أفتح الأوردر وأعاين البوت قبل الدفع؟</summary>
+          <div class="sf-faq-body">أيوة 100% — بتفتح العلبة وتعاين الخامة واللون والمقاس قدام المندوب قبل ما تدفع جنيه واحد.</div>
+        </details>
+        <details class="sf-faq">
+          <summary>لو المقاس طلع ضيق أو واسع، أقدر أبدّله؟</summary>
+          <div class="sf-faq-body">طبعاً، عندك ضمان استبدال واسترجاع لمدة 14 يوم من تاريخ الاستلام بكل سهولة وشفافية.</div>
+        </details>
+        <details class="sf-faq">
+          <summary>التوصيل بيوصل في قد إيه؟</summary>
+          <div class="sf-faq-body">خلال 24–48 ساعة القاهرة والجيزة، و2–4 أيام عمل لباقي محافظات مصر.</div>
+        </details>
+        <details class="sf-faq">
+          <summary>هل شكل البوت زي الصور بالظبط؟</summary>
+          <div class="sf-faq-body">كل الصور تصوير حقيقي للبوت بتصميم تشيلسي جلد طبيعي بأستك جانبي بدون أربطة، وبتتأكد منه بنفسك وقت الاستلام.</div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="sf-footer">
+    <div class="sf-ft-brand">ST<span>i</span>KY</div>
+    <p>منتجات مختارة بعناية — توصيل سريع ومعاينة كاملة قبل الدفع لجميع محافظات مصر.</p>
+    <p style="opacity:.6">© 2026 STIKY — stiky.store</p>
+  </footer>
+
+  <!-- Smart Sticky Bottom CTA (Auto-hides when Checkout Box is visible) -->
+  <div id="sf-sticky-bar" class="sf-sticky-bar">
+    <div class="sf-sticky-inner">
+      <div>
+        <div style="font-size:11px;color:#5F5953;font-weight:700">الدفع عند الاستلام + معاينة كاملة</div>
+        <div style="font-size:15px;font-weight:800;color:#141312">هاف بوت جلد طبيعي — <span style="color:#FF5A1F">999 ج.م</span></div>
+      </div>
+      <a href="#order-now-box" class="sf-cta" style="padding:10px 20px;font-size:13.5px">اطلب الآن</a>
+    </div>
+  </div>
+
+  <!-- Official EasyOrders Funnel Vendor Scripts -->
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/js/swiper.js"></script>
+  <script src="https://unpkg.com/mustache@latest"></script>
+
+  <!-- Official EasyOrders Mustache Gallery Binding + Smart Sticky Bar Auto-Hide -->
+  <script id="product-data">
+    function initMustache() {
+      if (!window.Mustache) {
+        return setTimeout(initMustache, 50);
+      }
+      //begin-slides
+      const slides = [
+        {
+          url: "https://aff.ven-door.com/uploads/products_images/1679/ZLjJPjv0jBWmSJiUCaQq0DpD6hgi272oxhTtdnxm.jpg",
+          index: 0,
+          isActive: true
+        }
+      ];
+      //end-slides
+      const tpl = document.getElementById("gallery-template");
+      const target = document.getElementById("carouselExampleIndicators");
+      if (tpl && target) {
+        target.innerHTML = Mustache.render(tpl.innerHTML, {
+          slides: slides,
+          isFirst: function () { return this.index === 0; }
+        });
+        target.querySelectorAll(".thumbnail-item").forEach(function (thumb, idx) {
+          thumb.addEventListener("click", function () {
+            target.querySelectorAll(".carousel-item").forEach(function (it, i) { it.classList.toggle("active", i === idx); });
+            target.querySelectorAll(".thumbnail-item").forEach(function (th, i) { th.classList.toggle("active", i === idx); });
+          });
+        });
+      }
+    }
+    initMustache();
+
+    (function () {
+      var box = document.getElementById("order-now-box");
+      var bar = document.getElementById("sf-sticky-bar");
+      if (!box || !bar || !window.IntersectionObserver) return;
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle("sf-hidden", entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(box);
+    })();
+  </script>
+</body>
+</html>
