@@ -1,5 +1,5 @@
-(function initStikyV8() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v8/assets/stiky-logo-header.png';
+(function initStikyV9() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v9/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -105,6 +105,37 @@ var ry = (((e.clientX - r.left) / r.width) - 0.5) * 5;
 c.style.transform = 'perspective(700px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-2px)';
 });
 c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+});
+}
+function cleanEmptyDemoBlocks() {
+if (!isHomePage()) return;
+var main = document.querySelector('main');
+if (!main) return;
+Array.prototype.forEach.call(main.children, function (child) {
+if (!child || child.id === 'stiky-hero-root' || child.id === 'stiky-trust-root') return;
+if (child.querySelector('#tabs')) return;
+var imgs = child.querySelectorAll('img');
+var realImgs = 0;
+var placeholderImgs = 0;
+imgs.forEach(function (img) {
+var s = img.getAttribute('src') || '';
+if (s.indexOf('files.easy-orders.net/placeholder/') !== -1) placeholderImgs++;
+else if (s) realImgs++;
+});
+var realLinks = 0;
+child.querySelectorAll('a[href]').forEach(function (a) {
+var h = a.getAttribute('href') || '';
+if (!h || h === '#') return;
+var hasPlaceholderChild = a.querySelector('img[src*="files.easy-orders.net/placeholder/"]');
+if (!hasPlaceholderChild) realLinks++;
+});
+var isDemoSliderOnly = placeholderImgs > 0 && realImgs === 0 && realLinks === 0;
+var isEmptyGhostSection = realImgs === 0 && realLinks === 0 && !child.querySelector('form, input, button.checkout_btn');
+if (isDemoSliderOnly || isEmptyGhostSection) {
+child.style.setProperty('display', 'none', 'important');
+} else {
+child.style.removeProperty('display');
+}
 });
 }
 function findHomeProductsTarget() {
@@ -285,6 +316,7 @@ cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
 buildHome();
+cleanEmptyDemoBlocks();
 enhanceFooter();
 injectCheckoutHelpers();
 onScroll();
@@ -297,6 +329,7 @@ cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
 buildHome();
+cleanEmptyDemoBlocks();
 enhanceFooter();
 injectCheckoutHelpers();
 });
