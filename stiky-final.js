@@ -203,8 +203,8 @@ heroRoot.innerHTML =
 '    <div class="stiky-hero-inner">' +
 '      <div class="stiky-hero-copy">' +
 '        <span class="stiky-live-pill"><span class="stiky-live-dot"></span> متجر STIKY الرسمي — مصر</span>' +
-'        <h1 class="stiky-hero-h1">مختارات شيك وعملية.. <span>لكل يوم</span></h1>' +
-'        <p class="stiky-hero-lead">نختار لك منتجات شيك وعملية بجودة مضمونة، مع معاينة كاملة أمام المندوب قبل الدفع وتوصيل سريع لكل المحافظات.</p>' +
+'        <h1 class="stiky-hero-h1">منتجات <span>مختارة بعناية</span></h1>' +
+'        <p class="stiky-hero-lead">جودة مضمونة وتصميم عملي، مع معاينة كاملة أمام المندوب قبل الدفع وتوصيل سريع لكل المحافظات.</p>' +
 '        <div class="stiky-cta-row">' +
 '          <a href="/collections" id="stiky-browse-cta" class="stiky-shimmer-btn">تصفّح المنتجات ←</a>' +
 '          <a href="#stiky-about" class="stiky-ghost-btn">لماذا STIKY؟</a>' +
@@ -296,7 +296,7 @@ topBar.id = 'stiky-footer-brand';
 topBar.innerHTML =
 '<div class="stiky-ft-mark">' +
 '  <div class="stiky-ft-word">ST<span>i</span>KY</div>' +
-'  <p class="stiky-ft-desc">مختارات شيك وعملية لكل يوم — توصيل سريع ومعاينة كاملة قبل الدفع لجميع محافظات مصر.</p>' +
+'  <p class="stiky-ft-desc">منتجات مختارة بعناية — توصيل سريع ومعاينة كاملة قبل الدفع لجميع محافظات مصر.</p>' +
 '</div>' +
 '<div class="stiky-ft-badges">' +
 '  <span class="stiky-ft-badge">الدفع عند الاستلام</span>' +
