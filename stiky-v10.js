@@ -1,5 +1,5 @@
 (function initStikyV10() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v10/assets/stiky-logo-header.png';
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v10.1/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
