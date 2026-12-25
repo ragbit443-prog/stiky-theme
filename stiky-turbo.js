@@ -1,5 +1,5 @@
-(function initStikyV6() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v6/assets/stiky-logo-header.png';
+(function initStikyV7() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v7/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -126,7 +126,7 @@ hero.addEventListener('mouseleave', function () {
 if (card) card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
 });
 }
-root.querySelectorAll('.stiky-pillar-card, .stiky-review-card').forEach(function (c) {
+root.querySelectorAll('.stiky-pillar-card').forEach(function (c) {
 if (c.dataset.bound === '1') return;
 c.dataset.bound = '1';
 c.addEventListener('mousemove', function (e) {
@@ -201,29 +201,6 @@ root.innerHTML =
 '</section>' +
 '<section class="stiky-section">' +
 '  <div class="stiky-block-head">' +
-'    <h2 class="stiky-block-title">آراء عملائنا</h2>' +
-'    <span class="stiky-block-sub">تقييم 4.9 ★ على الطلبات المستلمة</span>' +
-'  </div>' +
-'  <div class="stiky-grid-3">' +
-'    <div class="stiky-review-card">' +
-'      <span class="stiky-stars">★★★★★</span>' +
-'      <p class="stiky-review-text">«الأوردر وصل تاني يوم وعاينته قدام المندوب قبل الدفع، نفس الجودة والوصف بالظبط.»</p>' +
-'      <div class="stiky-review-author"><strong>أحمد طارق</strong><span style="color:#655F59">الشيخ زايد</span></div>' +
-'    </div>' +
-'    <div class="stiky-review-card">' +
-'      <span class="stiky-stars">★★★★★</span>' +
-'      <p class="stiky-review-text">«سرعة في التأكيد والتوصيل وتغليف محترم جداً. تجربة شراء مريحة وموثوقة.»</p>' +
-'      <div class="stiky-review-author"><strong>سلمى محمود</strong><span style="color:#655F59">التجمع الخامس</span></div>' +
-'    </div>' +
-'    <div class="stiky-review-card">' +
-'      <span class="stiky-stars">★★★★★</span>' +
-'      <p class="stiky-review-text">«تاني مرة أطلب من STIKY، الالتزام في المواعيد ممتاز والمنتج زي الصور تماماً.»</p>' +
-'      <div class="stiky-review-author"><strong>ندى كريم</strong><span style="color:#655F59">الإسكندرية</span></div>' +
-'    </div>' +
-'  </div>' +
-'</section>' +
-'<section class="stiky-section">' +
-'  <div class="stiky-block-head">' +
 '    <h2 class="stiky-block-title">أسئلة سريعة</h2>' +
 '    <span class="stiky-block-sub">الضمان والشحن والمعاينة</span>' +
 '  </div>' +
@@ -259,7 +236,6 @@ topBar.innerHTML =
 '<div class="stiky-ft-badges">' +
 '  <span class="stiky-ft-badge">الدفع عند الاستلام</span>' +
 '  <span class="stiky-ft-badge">معاينة قبل الدفع</span>' +
-'  <span class="stiky-ft-badge">شحن 27 محافظة</span>' +
 '  <span class="stiky-ft-badge">ضمان 14 يوم</span>' +
 '</div>';
 var copyBar = document.createElement('div');
