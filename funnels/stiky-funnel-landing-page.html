@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STIKY — عرض اليوم الحصري | اطلب الآن والدفع عند الاستلام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.css" />
+  <style>
+    :root {
+      --stiky-bg: #F8F7F5;
+      --stiky-surface: #FFFFFF;
+      --stiky-soft: #F2EFEA;
+      --stiky-border: #E6E1DA;
+      --stiky-border-strong: #D5CEC5;
+      --stiky-ink: #141312;
+      --stiky-muted: #625C56;
+      --stiky-dark: #121110;
+      --stiky-orange: #FF5A1F;
+      --stiky-orange-hover: #E04710;
+      --stiky-orange-soft: rgba(255, 90, 31, 0.1);
+      --stiky-green: #1FA45B;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--stiky-bg);
+      color: var(--stiky-ink);
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      line-height: 1.65;
+      padding-bottom: 86px;
+    }
+
+    @keyframes stikyShimmer {
+      0% { transform: translateX(130%) skewX(-20deg); }
+      55%, 100% { transform: translateX(-160%) skewX(-20deg); }
+    }
+    @keyframes stikyPulseDot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(31, 164, 91, 0.65); }
+      50% { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(31, 164, 91, 0); }
+    }
+
+    .stiky-top-bar {
+      background: var(--stiky-dark);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--stiky-orange);
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .stiky-top-bar b { color: #FF8759; }
+
+    .stiky-funnel-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--stiky-border);
+      padding: 11px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .stiky-funnel-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stiky-brand-badge {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: 0.08em;
+      color: var(--stiky-ink);
+      direction: ltr;
+    }
+    .stiky-brand-badge span { color: var(--stiky-orange); }
+
+    .stiky-shimmer-cta {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #FF642B 0%, #EA4A12 100%) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 14px !important;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(255, 90, 31, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stiky-shimmer-cta::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      animation: stikyShimmer 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .stiky-shimmer-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(255, 90, 31, 0.44);
+    }
+
+    .stiky-wrap {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding-inline: 16px;
+    }
+
+    .stiky-hero-card {
+      background: #FFFFFF;
+      border: 1px solid var(--stiky-border);
+      border-radius: 26px;
+      padding: clamp(18px, 3.5vw, 34px);
+      box-shadow: 0 18px 46px rgba(20, 19, 18, 0.06);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: clamp(20px, 3.5vw, 40px);
+      align-items: start;
+    }
+
+    .stiky-gallery-box {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--stiky-border);
+      background: var(--stiky-soft);
+    }
+    .carousel-container img { width: 100%; border-radius: 16px; object-fit: cover; }
+
+    .stiky-live-viewers-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--stiky-orange-soft);
+      color: var(--stiky-orange);
+      border: 1px solid rgba(255, 90, 31, 0.3);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .stiky-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--stiky-green);
+      display: inline-block;
+      animation: stikyPulseDot 1.8s infinite;
+    }
+
+    .stiky-product-h1 {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 1.3;
+      margin: 0 0 10px;
+    }
+
+    /* EasyOrders Dynamic Price & Variants */
+    #price {
+      background: var(--stiky-soft);
+      border: 1px solid var(--stiky-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    #salePrice { margin: 0; font-family: 'Cairo', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--stiky-orange); }
+    #basePrice { margin: 0; font-size: 1.05rem; color: #9A928A; text-decoration: line-through; }
+    #discountPercent { background: var(--stiky-dark); color: #FFFFFF; font-size: 12.5px; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+
+    #x-bundles-title { font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 1rem; margin: 12px 0 8px; }
+    #x-bundles { margin-bottom: 14px; }
+
+    .stiky-checkout-card {
+      background: var(--stiky-soft);
+      border: 1.5px solid var(--stiky-border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .stiky-checkout-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.12rem;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    #checkout-form input, #checkout-form select, #checkout-form textarea {
+      width: 100%;
+      background: #FFFFFF !important;
+      color: var(--stiky-ink) !important;
+      border: 1.5px solid var(--stiky-border-strong) !important;
+      border-radius: 12px !important;
+      min-height: 46px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    #checkout-form input:focus, #checkout-form select:focus {
+      outline: none;
+      border-color: var(--stiky-orange) !important;
+      box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.2) !important;
+    }
+    #totalCost {
+      background: #FFFFFF;
+      border: 1px solid var(--stiky-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+    #x-checkout-btn, #checkout-form button[type="submit"] {
+      width: 100%;
+      min-height: 54px;
+      font-size: 1.08rem;
+    }
+
+    .stiky-trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--stiky-border-strong);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .stiky-trust-grid div { background: #FFFFFF; border: 1px solid var(--stiky-border); border-radius: 10px; padding: 8px 6px; }
+
+    .stiky-section { margin-top: 36px; }
+    .stiky-section-h2 { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 1.45rem; margin: 0 0 18px; text-align: center; }
+    .stiky-cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .stiky-info-card {
+      background: #FFFFFF;
+      border: 1px solid var(--stiky-border);
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stiky-info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--stiky-orange);
+      box-shadow: 0 14px 28px rgba(255, 90, 31, 0.12);
+    }
+    .stiky-info-card h3 { font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 800; margin: 0 0 8px; }
+    .stiky-info-card p { margin: 0; font-size: 13.5px; color: var(--stiky-muted); line-height: 1.75; }
+
+    /* Live Order Pulse Toast */
+    #funnel-live-toast {
+      position: fixed;
+      bottom: 78px;
+      right: 16px;
+      z-index: 90;
+      max-width: 300px;
+      background: rgba(18, 17, 16, 0.94);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+    #funnel-live-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Sticky Bottom Bar */
+    .stiky-sticky-bar {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--stiky-border);
+      padding: 10px 16px;
+      box-shadow: 0 -8px 24px rgba(20, 19, 18, 0.09);
+    }
+    .stiky-sticky-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .stiky-hero-card, .stiky-cards-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stiky-top-bar">
+    عرض اليوم من <b>STIKY</b> — شحن سريع 24–48 ساعة + الدفع عند الاستلام مع إمكانية المعاينة
+  </div>
+
+  <header class="stiky-funnel-header">
+    <div class="stiky-funnel-header-inner">
+      <div class="stiky-brand-badge">ST<span>i</span>KY</div>
+      <a href="#order-now-box" class="stiky-shimmer-cta" style="padding:9px 18px;font-size:13.5px">اطلب الآن بالخصم</a>
+    </div>
+  </header>
+
+  <main class="stiky-wrap">
+    <section class="stiky-hero-card">
+      <div>
+        <div class="stiky-gallery-box">
+          <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel" class="carousel-container"></div>
+        </div>
+        <script id="gallery-template" type="text/html">
+          <img class="d-block w-100" src="{{url}}" alt="صورة المنتج من STIKY" />
+        </script>
+      </div>
+
+      <div>
+        <div class="stiky-live-viewers-bar">
+          <span class="stiky-live-dot"></span>
+          <span><strong id="f-viewers">19</strong> شخص يشاهدون هذا العرض الآن</span>
+        </div>
+
+        <h1 class="stiky-product-h1">اسم المنتج من الفندور + أقوى فائدة للعميل</h1>
+
+        <div data-vvveb-disabled id="price">
+          <p id="salePrice">000 ج.م</p>
+          <p id="basePrice">000 ج.م</p>
+          <div class="percentage" id="discountPercent"><span>خصم حصري</span></div>
+        </div>
+
+        <div data-vvveb-disabled id="x-bundles-title">اختار العرض الأنسب ليك ووفّر أكتر</div>
+        <div data-vvveb-disabled id="x-bundles"></div>
+
+        <div id="order-now-box" class="stiky-checkout-card">
+          <h2 class="stiky-checkout-title">سجّل بياناتك الآن — والدفع عند الاستلام</h2>
+          <form data-vvveb-disabled id="checkout-form"></form>
+          <div data-vvveb-disabled id="totalCost"></div>
+          <button type="button" id="x-checkout-btn" class="stiky-shimmer-cta">تأكيد الطلب الآن — الدفع عند الاستلام</button>
+
+          <div class="stiky-trust-grid">
+            <div>معاينة قبل الدفع</div>
+            <div>شحن 24–48 ساعة</div>
+            <div>ضمان 14 يوم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stiky-section">
+      <h2 class="stiky-section-h2">ليه تشتري المنتج ده من STIKY؟</h2>
+      <div class="stiky-cards-3">
+        <div class="stiky-info-card"><h3>الميزة الأولى للمنتج</h3><p>اشرح هنا إزاي المنتج بيحل مشكلة العميل اليومية بسرعة وبجودة عالية.</p></div>
+        <div class="stiky-info-card"><h3>الميزة الثانية العملية</h3><p>خامة ممتازة وسهل الاستخدام ومناسب للاستخدام اليومي بدون تعقيد.</p></div>
+        <div class="stiky-info-card"><h3>ضمان ومعاينة 100%</h3><p>افتح الأوردر وعاينه قدام المندوب قبل الدفع، مع استبدال خلال 14 يوم.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="funnel-live-toast"></div>
+
+  <div class="stiky-sticky-bar">
+    <div class="stiky-sticky-inner">
+      <div style="font-size:13px;font-weight:800">معاينة قبل الدفع • شحن سريع</div>
+      <a href="#order-now-box" class="stiky-shimmer-cta" style="padding:10px 22px;font-size:14px">اطلب الآن</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var orders = [
+        'كريم من مدينة نصر أكّد طلبه منذ دقيقتين',
+        'سارة من التجمع الخامس طلبت العرض منذ 4 دقائق',
+        'أحمد من الإسكندرية أكّد طلبه الآن — دفع عند الاستلام'
+      ];
+      var i = 0;
+      var el = document.getElementById('funnel-live-toast');
+      function pulse() {
+        if (!el) return;
+        el.textContent = '🛍️ ' + orders[i++ % orders.length];
+        el.classList.add('show');
+        setTimeout(function () { el.classList.remove('show'); }, 4200);
+      }
+      setTimeout(pulse, 3500);
+      setInterval(pulse, 14000);
+      setInterval(function () {
+        var v = document.getElementById('f-viewers');
+        if (!v) return;
+        var n = parseInt(v.textContent || '19', 10) + (Math.random() > 0.5 ? 1 : -1);
+        v.textContent = String(Math.max(12, Math.min(34, n)));
+      }, 5000);
+    })();
+  </script>
+
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/js/main.js"></script>
+  <script src="https://files.easy-orders.net/funnels-assets/souq/assets/js/timer.js"></script>
+</body>
+</html>
