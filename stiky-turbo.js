@@ -1,5 +1,5 @@
-(function initStikyV10() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v10.1/assets/stiky-logo-header.png';
+(function initStikyV11() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v10/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -31,6 +31,17 @@ var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
 var n;
 while ((n = w.nextNode())) {
 if (/goba90/i.test(n.nodeValue || '')) n.nodeValue = n.nodeValue.replace(/goba90/gi, 'STIKY');
+}
+});
+}
+function cleanMobileTabs() {
+var tabs = document.getElementById('tabs');
+if (!tabs) return;
+tabs.querySelectorAll('a, button').forEach(function (el) {
+var h = (el.getAttribute('href') || '').trim();
+var t = (el.textContent || '').trim();
+if (h === '/pages' || /\/pages$/.test(h) || t === 'المزيد') {
+el.style.setProperty('display', 'none', 'important');
 }
 });
 }
@@ -315,6 +326,7 @@ function run() {
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
+cleanMobileTabs();
 buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
@@ -328,6 +340,7 @@ var obs = new MutationObserver(function () {
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
+cleanMobileTabs();
 buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
