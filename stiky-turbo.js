@@ -1,5 +1,5 @@
-(function initStikyV5() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v5/assets/stiky-logo-header.png';
+(function initStikyV6() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v6/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -53,13 +53,22 @@ header.querySelectorAll('a').forEach(function (a) {
 var href = (a.getAttribute('href') || '').toLowerCase();
 var txt = (a.textContent || '').trim();
 if (href.indexOf('/pages/') !== -1 || (txt && policyRe.test(txt))) {
-var li = a.closest('li');
-var target = li || a;
+var target = a.closest('li') || a;
 target.style.setProperty('display', 'none', 'important');
 var parent = target.parentElement;
 if (parent && parent !== header && containers.indexOf(parent) === -1) containers.push(parent);
 }
 });
+var linksBar = header.querySelector('.sphinx_header_links');
+if (linksBar) {
+var nonPolicy = false;
+linksBar.querySelectorAll('a').forEach(function (a) {
+var href = (a.getAttribute('href') || '').toLowerCase();
+var txt = (a.textContent || '').trim();
+if (href.indexOf('/pages/') === -1 && (!txt || !policyRe.test(txt))) nonPolicy = true;
+});
+if (!nonPolicy) linksBar.style.setProperty('display', 'none', 'important');
+}
 containers.forEach(function (box) {
 var hasVisible = false;
 Array.prototype.forEach.call(box.children, function (ch) {
@@ -67,10 +76,6 @@ if (ch.style.display !== 'none' && getComputedStyle(ch).display !== 'none') hasV
 });
 if (!hasVisible && box.tagName !== 'HEADER') {
 box.style.setProperty('display', 'none', 'important');
-var grand = box.parentElement;
-if (grand && grand.tagName !== 'HEADER' && grand.children.length === 1 && !grand.querySelector('img, input, button')) {
-grand.style.setProperty('display', 'none', 'important');
-}
 }
 });
 }
