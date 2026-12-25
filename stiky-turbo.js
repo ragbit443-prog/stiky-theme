@@ -1,19 +1,10 @@
-(function initStikyCleanHub() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@main/assets/stiky-logo-header.png';
+(function initStikyV4() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v4/assets/stiky-logo-header.png';
 var MARQUEE_ITEMS = [
 'توصيل سريع 24–48 ساعة لكل مصر',
-'الدفع عند الاستلام مع معاينة الأوردر',
+'الدفع عند الاستلام مع معاينة كاملة قبل الدفع',
 'ضمان STIKY واستبدال خلال 14 يوم'
 ];
-var LIVE_ORDERS = [
-{ name: 'كريم — مدينة نصر', detail: 'أكّد طلباً جديداً منذ دقيقتين • دفع عند الاستلام' },
-{ name: 'سارة — التجمع الخامس', detail: 'طلبت عرض اليوم منذ 5 دقائق • شحن سريع' },
-{ name: 'أحمد — الإسكندرية', detail: 'أتمّ طلبه الآن • معاينة قبل الدفع' },
-{ name: 'مريم — الشيخ زايد', detail: 'أكّدت طلبها منذ 3 دقائق • شحن سريع' }
-];
-var toastIdx = 0;
-var toastMuted = false;
-var liveStarted = false;
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -27,6 +18,12 @@ return true;
 }
 }
 return false;
+}
+function cleanStrayLegacy() {
+['stiky-wa-float', 'stiky-live-toast'].forEach(function (id) {
+var el = document.getElementById(id);
+if (el) el.remove();
+});
 }
 function syncBrand() {
 if (document.title && /goba90/i.test(document.title)) {
@@ -111,7 +108,7 @@ hero.addEventListener('mouseleave', function () {
 if (card) card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
 });
 }
-root.querySelectorAll('.stiky-review-card').forEach(function (c) {
+root.querySelectorAll('.stiky-pillar-card, .stiky-review-card').forEach(function (c) {
 if (c.dataset.bound === '1') return;
 c.dataset.bound = '1';
 c.addEventListener('mousemove', function (e) {
@@ -145,32 +142,44 @@ root.innerHTML =
 '      <div class="stiky-hero-copy">' +
 '        <span class="stiky-live-pill"><span class="stiky-live-dot"></span> متجر STIKY الرسمي — مصر</span>' +
 '        <h1 class="stiky-hero-h1">اختيارات ذكية ليومك.. <span>بتوصلك لحد باب البيت</span></h1>' +
-'        <p class="stiky-hero-lead">منتجات عملية مختارة بعناية، معاينة كاملة قبل الدفع، وتوصيل سريع خلال 24–48 ساعة لكل المحافظات.</p>' +
+'        <p class="stiky-hero-lead">نختار لك منتجات عملية بجودة مضمونة، مع معاينة كاملة أمام المندوب قبل الدفع وتوصيل سريع لكل المحافظات.</p>' +
 '        <div class="stiky-cta-row">' +
 '          <a href="/search" class="stiky-shimmer-btn">تصفّح المنتجات ←</a>' +
+'          <a href="#stiky-about" class="stiky-ghost-btn">لماذا STIKY؟</a>' +
 '        </div>' +
 '      </div>' +
 '      <div class="stiky-tilt-card">' +
 '        <div class="stiky-stage-panel">' +
 '          <div class="stiky-stage-head">' +
-'            <span>ضمان التسوّق من STIKY</span>' +
-'            <span class="stiky-live-viewers"><span class="stiky-live-dot"></span> <span id="stiky-viewers-count">22</span> متصفح الآن</span>' +
+'            <span>معايير الجودة في STIKY</span>' +
+'            <span class="stiky-verified-tag">✓ متجر موثّق</span>' +
 '          </div>' +
 '          <div class="stiky-stage-row">' +
 '            <div class="stiky-stage-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>' +
-'            <div><strong>معاينة قبل الدفع</strong><span>افتح الأوردر واطمّن قبل ما تدفع للمندوب</span></div>' +
+'            <div><strong>معاينة كاملة قبل الدفع</strong><span>افتح الأوردر وتأكد من المنتج بنفسك</span></div>' +
 '          </div>' +
 '          <div class="stiky-stage-row">' +
 '            <div class="stiky-stage-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>' +
-'            <div><strong>شحن سريع لكل مصر</strong><span>24–48 ساعة القاهرة والجيزة وباقي المحافظات</span></div>' +
+'            <div><strong>توصيل سريع 24–48 ساعة</strong><span>شحن مؤمّن لجميع محافظات مصر</span></div>' +
 '          </div>' +
 '          <div class="stiky-stage-row">' +
 '            <div class="stiky-stage-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>' +
-'            <div><strong>استبدال خلال 14 يوم</strong><span>دعم مباشر واستبدال بدون تعقيد</span></div>' +
+'            <div><strong>استبدال واسترجاع 14 يوم</strong><span>ضمان واضح بدون أي تعقيد</span></div>' +
 '          </div>' +
 '        </div>' +
 '      </div>' +
 '    </div>' +
+'  </div>' +
+'</section>' +
+'<section id="stiky-about" class="stiky-section">' +
+'  <div class="stiky-block-head">' +
+'    <h2 class="stiky-block-title">عن STIKY</h2>' +
+'    <span class="stiky-block-sub">بساطة في الطلب، شفافية في التعامل، وسرعة في التوصيل</span>' +
+'  </div>' +
+'  <div class="stiky-grid-3">' +
+'    <div class="stiky-pillar-card"><span class="stiky-pillar-num">01</span><h3>فحص جودة قبل الشحن</h3><p>كل طلب بيتم مراجعته وتغليفه بحماية كاملة قبل ما يخرج من مخازننا عشان يوصلك بأفضل حالة.</p></div>' +
+'    <div class="stiky-pillar-card"><span class="stiky-pillar-num">02</span><h3>بدون أي مصاريف مسبقة</h3><p>الدفع نقداً عند الاستلام فقط بعد ما تفتح الأوردر وتعاينه قدام المندوب وتطمّن 100%.</p></div>' +
+'    <div class="stiky-pillar-card"><span class="stiky-pillar-num">03</span><h3>متابعة لحد باب البيت</h3><p>تأكيد سريع للطلبات وشحن منظم مع أفضل شركات التوصيل في مصر لضمان وصول طلبك في ميعاده.</p></div>' +
 '  </div>' +
 '</section>' +
 '<section class="stiky-section">' +
@@ -182,17 +191,17 @@ root.innerHTML =
 '    <div class="stiky-review-card">' +
 '      <span class="stiky-stars">★★★★★</span>' +
 '      <p class="stiky-review-text">«الأوردر وصل تاني يوم وعاينته قدام المندوب قبل الدفع، نفس الجودة والوصف بالظبط.»</p>' +
-'      <div class="stiky-review-author"><strong>أحمد طارق</strong><span style="color:#66605A">الشيخ زايد</span></div>' +
+'      <div class="stiky-review-author"><strong>أحمد طارق</strong><span style="color:#655F59">الشيخ زايد</span></div>' +
 '    </div>' +
 '    <div class="stiky-review-card">' +
 '      <span class="stiky-stars">★★★★★</span>' +
-'      <p class="stiky-review-text">«سرعة في الرد والتوصيل وتغليف محترم جداً. تجربة شراء مريحة وموثوقة.»</p>' +
-'      <div class="stiky-review-author"><strong>سلمى محمود</strong><span style="color:#66605A">التجمع الخامس</span></div>' +
+'      <p class="stiky-review-text">«سرعة في التأكيد والتوصيل وتغليف محترم جداً. تجربة شراء مريحة وموثوقة.»</p>' +
+'      <div class="stiky-review-author"><strong>سلمى محمود</strong><span style="color:#655F59">التجمع الخامس</span></div>' +
 '    </div>' +
 '    <div class="stiky-review-card">' +
 '      <span class="stiky-stars">★★★★★</span>' +
-'      <p class="stiky-review-text">«تاني مرة أطلب من STIKY، الالتزام في المواعيد ممتاز والمنتج زي الصور.»</p>' +
-'      <div class="stiky-review-author"><strong>ندى كريم</strong><span style="color:#66605A">الإسكندرية</span></div>' +
+'      <p class="stiky-review-text">«تاني مرة أطلب من STIKY، الالتزام في المواعيد ممتاز والمنتج زي الصور تماماً.»</p>' +
+'      <div class="stiky-review-author"><strong>ندى كريم</strong><span style="color:#655F59">الإسكندرية</span></div>' +
 '    </div>' +
 '  </div>' +
 '</section>' +
@@ -208,11 +217,11 @@ root.innerHTML =
 '    </details>' +
 '    <details class="stiky-faq-item">' +
 '      <summary>مدة التوصيل قد إيه؟</summary>' +
-'      <div class="stiky-faq-body">24–48 ساعة القاهرة والجيزة، و2–4 أيام عمل لباقي المحافظات.</div>' +
+'      <div class="stiky-faq-body">24–48 ساعة القاهرة والجيزة، و2–4 أيام عمل لباقي محافظات مصر.</div>' +
 '    </details>' +
 '    <details class="stiky-faq-item">' +
 '      <summary>سياسة الاستبدال والاسترجاع؟</summary>' +
-'      <div class="stiky-faq-body">متاح الاستبدال أو الاسترجاع خلال 14 يوم من الاستلام بكل سهولة ومن غير أي تعقيد.</div>' +
+'      <div class="stiky-faq-body">متاح الاستبدال أو الاسترجاع خلال 14 يوم من تاريخ الاستلام بكل سهولة وشفافية.</div>' +
 '    </details>' +
 '  </div>' +
 '</section>';
@@ -220,38 +229,29 @@ if (main) main.insertBefore(root, main.firstChild);
 else if (header && header.parentNode) header.parentNode.insertBefore(root, header.nextSibling);
 bindMotion(root);
 }
-function startPulse() {
-if (liveStarted || !document.body) return;
-liveStarted = true;
-var toast = document.createElement('div');
-toast.id = 'stiky-live-toast';
-toast.innerHTML =
-'<span class="stiky-toast-dot"></span>' +
-'<div class="stiky-toast-body"><strong id="stiky-t-name"></strong><span id="stiky-t-det"></span></div>' +
-'<button type="button" class="stiky-toast-close" aria-label="إغلاق">×</button>';
-toast.querySelector('.stiky-toast-close').addEventListener('click', function () {
-toastMuted = true;
-toast.classList.remove('is-shown');
-});
-document.body.appendChild(toast);
-function showToast() {
-if (toastMuted) return;
-var item = LIVE_ORDERS[toastIdx++ % LIVE_ORDERS.length];
-var n = document.getElementById('stiky-t-name');
-var d = document.getElementById('stiky-t-det');
-if (n) n.textContent = item.name;
-if (d) d.textContent = item.detail;
-toast.classList.add('is-shown');
-setTimeout(function () { toast.classList.remove('is-shown'); }, 4400);
-}
-setTimeout(showToast, 5500);
-setInterval(showToast, 19000);
-setInterval(function () {
-var vc = document.getElementById('stiky-viewers-count');
-if (!vc) return;
-var next = parseInt(vc.textContent || '22', 10) + (Math.random() > 0.5 ? 1 : -1);
-vc.textContent = String(Math.max(15, Math.min(35, next)));
-}, 6500);
+function enhanceFooter() {
+var footer = document.querySelector('footer, .default_footer, .ab-footer');
+if (!footer || document.getElementById('stiky-footer-brand')) return;
+var topBar = document.createElement('div');
+topBar.id = 'stiky-footer-brand';
+topBar.innerHTML =
+'<div class="stiky-ft-mark">' +
+'  <div class="stiky-ft-word">ST<span>i</span>KY</div>' +
+'  <p class="stiky-ft-desc">منتجات عملية مختارة بعناية — توصيل سريع ومعاينة كاملة قبل الدفع لجميع محافظات مصر.</p>' +
+'</div>' +
+'<div class="stiky-ft-badges">' +
+'  <span class="stiky-ft-badge">الدفع عند الاستلام</span>' +
+'  <span class="stiky-ft-badge">معاينة قبل الدفع</span>' +
+'  <span class="stiky-ft-badge">شحن 27 محافظة</span>' +
+'  <span class="stiky-ft-badge">ضمان 14 يوم</span>' +
+'</div>';
+var copyBar = document.createElement('div');
+copyBar.id = 'stiky-footer-copy';
+copyBar.innerHTML =
+'<span>© ' + new Date().getFullYear() + ' STIKY — جميع الحقوق محفوظة.</span>' +
+'<span>stiky.store</span>';
+footer.insertBefore(topBar, footer.firstChild);
+footer.appendChild(copyBar);
 }
 function injectCheckoutHelpers() {
 var form = document.querySelector('.product_form_checkout, .checkout_form');
@@ -271,7 +271,7 @@ mb.id = 'stiky-mobile-bar';
 mb.setAttribute('dir', 'rtl');
 var priceEl = document.querySelector('.product_price');
 mb.innerHTML =
-'<div><small style="display:block;font-size:11px;color:#66605A">الدفع عند الاستلام</small><strong style="font-size:15px">' + (priceEl ? priceEl.textContent.trim() : 'اطلب الآن') + '</strong></div>' +
+'<div><small style="display:block;font-size:11px;color:#655F59">الدفع عند الاستلام</small><strong style="font-size:15px">' + (priceEl ? priceEl.textContent.trim() : 'اطلب الآن') + '</strong></div>' +
 '<button type="button" class="stiky-shimmer-btn" style="padding:10px 20px;font-size:13.5px">اطلب الآن</button>';
 mb.querySelector('button').addEventListener('click', function () {
 form.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -285,24 +285,25 @@ function onScroll() {
 document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16);
 }
 function run() {
-var oldWa = document.getElementById("stiky-wa-float"); if (oldWa) oldWa.remove();
+cleanStrayLegacy();
 syncBrand();
 injectMarquee();
 buildHome();
 hidePlaceholders();
+enhanceFooter();
 injectCheckoutHelpers();
-startPulse();
 onScroll();
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
 else run();
 var obs = new MutationObserver(function () {
-var oldWa = document.getElementById("stiky-wa-float"); if (oldWa) oldWa.remove();
+cleanStrayLegacy();
 syncBrand();
 injectMarquee();
 buildHome();
 hidePlaceholders();
+enhanceFooter();
 injectCheckoutHelpers();
 });
 if (document.body) obs.observe(document.body, { childList: true, subtree: true });
