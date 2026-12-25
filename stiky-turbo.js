@@ -1,10 +1,5 @@
-(function initStikyV4() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v4/assets/stiky-logo-header.png';
-var MARQUEE_ITEMS = [
-'توصيل سريع 24–48 ساعة لكل مصر',
-'الدفع عند الاستلام مع معاينة كاملة قبل الدفع',
-'ضمان STIKY واستبدال خلال 14 يوم'
-];
+(function initStikyV5() {
+var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v5/assets/stiky-logo-header.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -20,7 +15,7 @@ return true;
 return false;
 }
 function cleanStrayLegacy() {
-['stiky-wa-float', 'stiky-live-toast'].forEach(function (id) {
+['stiky-wa-float', 'stiky-live-toast', 'stiky-announce-bar'].forEach(function (id) {
 var el = document.getElementById(id);
 if (el) el.remove();
 });
@@ -49,17 +44,35 @@ if (/goba90/i.test(n.nodeValue || '')) n.nodeValue = n.nodeValue.replace(/goba90
 }
 });
 }
-function injectMarquee() {
-if (document.getElementById('stiky-announce-bar')) return;
+function cleanHeaderPolicies() {
 var header = document.querySelector('.sphinx_header, .default_header, .luxify_header, .fasty_header, header');
-if (!header || !header.parentNode) return;
-var bar = document.createElement('div');
-bar.id = 'stiky-announce-bar';
-var items = MARQUEE_ITEMS.map(function (t) {
-return '<span class="stiky-marquee-item"><span class="stiky-marquee-dot"></span>' + t + '</span>';
-}).join('');
-bar.innerHTML = '<div class="stiky-marquee-track">' + items + items + items + items + '</div>';
-header.parentNode.insertBefore(bar, header);
+if (!header) return;
+var policyRe = /سياسة|سياسات|الاستبدال|الاسترجاع|الشحن|الخصوصية|شروط الاستخدام/;
+var containers = [];
+header.querySelectorAll('a').forEach(function (a) {
+var href = (a.getAttribute('href') || '').toLowerCase();
+var txt = (a.textContent || '').trim();
+if (href.indexOf('/pages/') !== -1 || (txt && policyRe.test(txt))) {
+var li = a.closest('li');
+var target = li || a;
+target.style.setProperty('display', 'none', 'important');
+var parent = target.parentElement;
+if (parent && parent !== header && containers.indexOf(parent) === -1) containers.push(parent);
+}
+});
+containers.forEach(function (box) {
+var hasVisible = false;
+Array.prototype.forEach.call(box.children, function (ch) {
+if (ch.style.display !== 'none' && getComputedStyle(ch).display !== 'none') hasVisible = true;
+});
+if (!hasVisible && box.tagName !== 'HEADER') {
+box.style.setProperty('display', 'none', 'important');
+var grand = box.parentElement;
+if (grand && grand.tagName !== 'HEADER' && grand.children.length === 1 && !grand.querySelector('img, input, button')) {
+grand.style.setProperty('display', 'none', 'important');
+}
+}
+});
 }
 function hidePlaceholders() {
 if (!isHomePage()) return;
@@ -152,7 +165,6 @@ root.innerHTML =
 '        <div class="stiky-stage-panel">' +
 '          <div class="stiky-stage-head">' +
 '            <span>معايير الجودة في STIKY</span>' +
-'            <span class="stiky-verified-tag">✓ متجر موثّق</span>' +
 '          </div>' +
 '          <div class="stiky-stage-row">' +
 '            <div class="stiky-stage-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>' +
@@ -287,7 +299,7 @@ document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16)
 function run() {
 cleanStrayLegacy();
 syncBrand();
-injectMarquee();
+cleanHeaderPolicies();
 buildHome();
 hidePlaceholders();
 enhanceFooter();
@@ -300,7 +312,7 @@ else run();
 var obs = new MutationObserver(function () {
 cleanStrayLegacy();
 syncBrand();
-injectMarquee();
+cleanHeaderPolicies();
 buildHome();
 hidePlaceholders();
 enhanceFooter();
