@@ -1,5 +1,5 @@
-(function initStikyV11() {
-var LOGO_URL = 'https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@v10/assets/stiky-logo-header.png';
+(function initStikyFinal() {
+var LOGO_URL = 'https://files.easy-orders.net/1798177985079577444.png';
 function isHomePage() {
 var p = window.location.pathname || '/';
 return p === '/' || p === '' || p === '/ar' || p === '/en';
@@ -34,14 +34,34 @@ if (/goba90/i.test(n.nodeValue || '')) n.nodeValue = n.nodeValue.replace(/goba90
 }
 });
 }
-function cleanMobileTabs() {
+function cleanCartAndTabs() {
 var tabs = document.getElementById('tabs');
-if (!tabs) return;
+if (tabs) {
 tabs.querySelectorAll('a, button').forEach(function (el) {
 var h = (el.getAttribute('href') || '').trim();
 var t = (el.textContent || '').trim();
-if (h === '/pages' || /\/pages$/.test(h) || t === 'المزيد') {
+if (el.tagName === 'BUTTON' || h === '/pages' || h.slice(-6) === '/pages' || t === 'المزيد' || t.indexOf('سلة') !== -1) {
 el.style.setProperty('display', 'none', 'important');
+}
+});
+}
+var header = document.querySelector('.sphinx_header, .default_header, header');
+if (header) {
+header.querySelectorAll('button').forEach(function (btn) {
+if (btn.closest('form')) return;
+var txt = (btn.textContent || '').trim();
+var lbl = (btn.getAttribute('aria-label') || '').toLowerCase();
+var cls = (btn.className || '');
+if (/^\d+$/.test(txt) || lbl.indexOf('cart') !== -1 || txt.indexOf('سلة') !== -1 || (cls.indexOf('rounded-full') !== -1 && btn.querySelector('svg') && txt !== '')) {
+btn.dataset.stikyCart = '1';
+btn.style.setProperty('display', 'none', 'important');
+}
+});
+}
+document.querySelectorAll('button').forEach(function (btn) {
+var t = (btn.textContent || '').trim();
+if (t === 'أضف للسلة' || t === 'اضف للسلة' || t === 'إضافة للسلة') {
+btn.style.setProperty('display', 'none', 'important');
 }
 });
 }
@@ -292,6 +312,8 @@ footer.insertBefore(topBar, footer.firstChild);
 footer.appendChild(copyBar);
 }
 function injectCheckoutHelpers() {
+var path = window.location.pathname || '';
+var isCheckoutPage = path.indexOf('/checkout') !== -1;
 var form = document.querySelector('.product_form_checkout, .checkout_form');
 if (form && !form.querySelector('.stiky-trust-bar')) {
 var bar = document.createElement('div');
@@ -303,7 +325,7 @@ bar.innerHTML =
 form.appendChild(bar);
 }
 var mb = document.getElementById('stiky-mobile-bar');
-if (form && !mb) {
+if (form && !isCheckoutPage && !mb) {
 mb = document.createElement('div');
 mb.id = 'stiky-mobile-bar';
 mb.setAttribute('dir', 'rtl');
@@ -315,7 +337,7 @@ mb.querySelector('button').addEventListener('click', function () {
 form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 document.body.appendChild(mb);
-} else if (!form && mb) {
+} else if ((!form || isCheckoutPage) && mb) {
 mb.remove();
 }
 }
@@ -326,7 +348,7 @@ function run() {
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
-cleanMobileTabs();
+cleanCartAndTabs();
 buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
@@ -340,7 +362,7 @@ var obs = new MutationObserver(function () {
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
-cleanMobileTabs();
+cleanCartAndTabs();
 buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
