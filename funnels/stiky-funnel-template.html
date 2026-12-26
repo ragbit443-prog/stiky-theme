@@ -4,154 +4,275 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>[[NAME]] — STIKY</title>
-  <meta name="description" content="[[NAME]] — [[SUB]] الدفع عند الاستلام مع معاينة قبل الدفع." />
+  <meta name="description" content="[[NAME]] — [[SUB]] معاينة كاملة قبل الدفع واستبدال خلال 14 يوم." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/sections-assets/css/style.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/reviews/css/style.css" rel="stylesheet" />
-  <!-- STIKY funnel CSS: replace STIKY_FUNNEL_CSS_URL with your uploaded files.easy-orders.net link -->
+  <!-- STIKY Master Funnel CSS v3.1 (Replace STIKY_FUNNEL_CSS_URL after uploading stiky-funnel.css to EasyOrders) -->
   <link href="STIKY_FUNNEL_CSS_URL" rel="stylesheet" />
 </head>
 <body>
 
+  <!-- 1. Top Static Trust Bar -->
+  <div class="sf-topbar">
+    <span class="sf-dot"></span>
+    <span>معاينة قبل الدفع • استبدال خلال 14 يوم</span>
+  </div>
+
+  <!-- 2. Slim Focused Header -->
   <header class="sf-header">
     <div class="sf-header-inner">
-      <img src="https://files.easy-orders.net/1798177985079577444.png" alt="STIKY" class="sf-logo" />
-      <a href="#order" class="sf-cta sf-cta-sm">اطلب الآن</a>
+      <div class="sf-brand">
+        <img src="https://files.easy-orders.net/1798177985079577444.png" alt="STIKY" class="sf-logo" />
+        <span class="sf-slogan">منتجات مختارة بعناية</span>
+      </div>
+      <a href="#checkout-form" class="sf-cta sf-cta-sm sf-jump-order">اطلب الآن</a>
     </div>
   </header>
 
   <main class="sf-wrap">
 
-    <!-- 1) HERO: gallery + name + price + BENEFITS -->
+    <!-- 3. Hero: Gallery + Authenticity Badge + Price/Savings + 2x2 Top Benefits -->
     <section class="sf-hero">
-      <div class="sf-gallery">
-        <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel"></div>
-        <script id="gallery-template" type="text/html">
-          <div class="carousel-container">
-            {{# slides}}
-            <div class="carousel-item {{#isFirst}} active {{/isFirst}}">
-              <img class="d-block w-100" src="{{url}}" alt="[[NAME]]" />
+      <div class="sf-gallery-wrap">
+        <div class="sf-gallery-card">
+          <span class="sf-badge-real">تصوير حقيقي 100%</span>
+          <span class="sf-badge-off">خصم [[OFF]]%</span>
+          <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel"></div>
+          <script id="gallery-template" type="text/html">
+            <div class="carousel-container">
+              {{# slides}}
+              <div class="carousel-item {{#isFirst}} active {{/isFirst}}">
+                <img class="d-block w-100" src="{{url}}" alt="[[NAME]]" />
+              </div>
+              {{/ slides}}
             </div>
-            {{/ slides}}
+            <ol class="thumbnails-container">
+              {{# slides}}
+              <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{index}}" class="{{#isFirst}} active {{/isFirst}} thumbnail-item">
+                <img class="d-block object-fit-cover" src="{{url}}" alt="" />
+              </li>
+              {{/ slides}}
+            </ol>
+          </script>
+        </div>
+
+        <div class="sf-mini-trust">
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>معاينة قبل الدفع</span>
           </div>
-          <ol class="thumbnails-container">
-            {{# slides}}
-            <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{index}}" class="{{#isFirst}} active {{/isFirst}} thumbnail-item">
-              <img class="d-block object-fit-cover" src="{{url}}" alt="" />
-            </li>
-            {{/ slides}}
-          </ol>
-        </script>
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+            <span>توصيل سريع</span>
+          </div>
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>
+            <span>استبدال 14 يوم</span>
+          </div>
+        </div>
       </div>
 
-      <div>
+      <div class="sf-info-col">
+        <span class="sf-auth-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          [[AUTH_BADGE]]
+        </span>
+
         <h1 class="sf-h1">[[NAME]]</h1>
         <p class="sf-sub">[[SUB]]</p>
 
-        <div class="sf-price-line">
-          <span class="sf-now">[[PRICE]] ج.م</span>
-          <span class="sf-was">[[OLD_PRICE]] ج.م</span>
-          <span class="sf-off">خصم [[OFF]]%</span>
+        <div class="sf-price-card">
+          <div class="sf-price-main">
+            <span class="sf-now">[[PRICE]] ج.م</span>
+            <span class="sf-was">[[OLD_PRICE]] ج.م</span>
+          </div>
+          <span class="sf-save">وفّرت [[SAVE]] ج.م</span>
         </div>
 
         <div class="sf-benefits">
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span><b>[[B1]]</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><b>[[B2]]</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><b>[[B3]]</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>[[B4]]</b></div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>
+            <div class="sf-benefit-text"><b>[[B1_T]]</b><span>[[B1_D]]</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div class="sf-benefit-text"><b>[[B2_T]]</b><span>[[B2_D]]</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+            <div class="sf-benefit-text"><b>[[B3_T]]</b><span>[[B3_D]]</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div class="sf-benefit-text"><b>[[B4_T]]</b><span>[[B4_D]]</span></div>
+          </div>
         </div>
 
-        <a href="#order" class="sf-cta sf-cta-full">اطلب الآن — الدفع عند الاستلام</a>
+        <a href="#checkout-form" class="sf-cta sf-cta-full sf-jump-order">اطلب الآن — الدفع عند الاستلام</a>
+        <p class="sf-hero-note">افتح الطلب وعاين قدام المندوب قبل ما تدفع جنيه واحد</p>
       </div>
     </section>
 
-    <!-- 2) SHORT DETAILS: specs + colors -->
-    <section class="sf-section sf-details">
-      <div class="sf-card">
-        <h2 class="sf-title">التفاصيل</h2>
-        <ul class="sf-specs">
-          <li><span>[[S1_K]]</span><b>[[S1_V]]</b></li>
-          <li><span>[[S2_K]]</span><b>[[S2_V]]</b></li>
-          <li><span>[[S3_K]]</span><b>[[S3_V]]</b></li>
-          <li><span>[[S4_K]]</span><b>[[S4_V]]</b></li>
-        </ul>
-      </div>
-      <div class="sf-card">
-        <h2 class="sf-title">الألوان المتاحة</h2>
-        <div class="sf-colors">
-          [[COLORS]]
-        </div>
-      </div>
-    </section>
-
-    <!-- 3) SIZE GUIDE (delete this section for products without sizes) -->
+    <!-- 4. Real Product Details + Specs & Colors -->
     <section class="sf-section">
-      <div class="sf-card">
-        <h2 class="sf-title">دليل المقاسات</h2>
+      <div class="sf-sec-head">
+        <span class="sf-eyebrow">ليه تختار المنتج ده؟</span>
+        <h2>تفاصيل بتفرق من أول لبسة</h2>
+        <p>[[DETAILS_SUB]]</p>
+      </div>
+
+      <div class="sf-story-grid">
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">01</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
+          </div>
+          <h3>[[D1_T]]</h3>
+          <p>[[D1_D]]</p>
+        </div>
+
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">02</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          </div>
+          <h3>[[D2_T]]</h3>
+          <p>[[D2_D]]</p>
+        </div>
+
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">03</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          </div>
+          <h3>[[D3_T]]</h3>
+          <p>[[D3_D]]</p>
+        </div>
+      </div>
+
+      <div class="sf-info-split">
+        <div class="sf-panel">
+          <h3 class="sf-panel-title">المواصفات السريعة</h3>
+          <ul class="sf-specs">
+            <li><span>[[S1_K]]</span><b>[[S1_V]]</b></li>
+            <li><span>[[S2_K]]</span><b>[[S2_V]]</b></li>
+            <li><span>[[S3_K]]</span><b>[[S3_V]]</b></li>
+            <li><span>[[S4_K]]</span><b>[[S4_V]]</b></li>
+            <li><span>[[S5_K]]</span><b>[[S5_V]]</b></li>
+          </ul>
+        </div>
+
+        <!-- OPTIONAL: COLORS (Delete or swap with box contents for single-color products) -->
+        <div class="sf-panel">
+          <h3 class="sf-panel-title">الألوان المتاحة</h3>
+          <div class="sf-colors-grid">
+            [[COLORS]]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OPTIONAL: Compact Size Guide (Delete entire section for products without sizes) -->
+    <section class="sf-section">
+      <div class="sf-size-card">
+        <div class="sf-size-top">
+          <h2 class="sf-size-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3v12h18V6z"/><path d="M7 6v4M11 6v3M15 6v4M19 6v3"/></svg>
+            [[SIZE_TITLE]]
+          </h2>
+          <span class="sf-size-badge">[[SIZE_RANGE]]</span>
+        </div>
+
         <div class="sf-size-grid">
           [[SIZES]]
         </div>
-        <p class="sf-tip">[[SIZE_TIP]]</p>
+
+        <div class="sf-size-foot">
+          <span class="sf-size-tip-line"><b>نصيحة المقاس:</b> [[SIZE_TIP]]</span>
+          <details class="sf-measure-toggle">
+            <summary>إزاي تقيس مقاسك؟</summary>
+            <div class="sf-measure-inline">
+              <div><b>1.</b> حط رجلك على ورقة وعلم عند الكعب وأطول صباع.</div>
+              <div><b>2.</b> قيس المسافة بالمسطرة (سم) واختار المقاس الأقرب فوق.</div>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
-    <!-- 4) TRUST -->
-    <section class="sf-section sf-trust">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الدفع</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="15" height="11"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>توصيل سريع</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>استبدال 14 يوم</div>
-    </section>
-
-    <!-- 5) CHECKOUT (always last) -->
-    <section class="sf-section sf-checkout-wrap" id="order">
-      <div class="sf-checkout">
-        <div class="sf-checkout-head">
-          <h2>اطلب دلوقتي</h2>
-          <p>[[ORDER_HINT]]</p>
+    <!-- 6. Guarantees + Compact FAQ (Balanced 2-col on Laptop, Stacked on Mobile) -->
+    <section class="sf-section sf-trust-faq-grid">
+      <div class="sf-guarantees">
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div>
+            <b>معاينة قبل الدفع</b>
+            <span>افتح واطمّن قبل الاستلام</span>
+          </div>
         </div>
-
-        <div data-vvveb-disabled id="price">
-          <p id="salePrice">[[PRICE]] ج.م</p>
-          <p id="basePrice">[[OLD_PRICE]] ج.م</p>
-          <div class="percentage" id="discountPercent"><span>خصم [[OFF]]%</span></div>
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></div>
+          <div>
+            <b>توصيل سريع</b>
+            <span>24–48 س القاهرة • 2–4 أيام المحافظات</span>
+          </div>
         </div>
-
-        <div data-vvveb-disabled id="x-bundles-title"></div>
-        <div data-vvveb-disabled id="x-bundles"></div>
-
-        <form data-vvveb-disabled id="checkout-form"></form>
-
-        <div class="sf-total">
-          <span>الإجمالي</span>
-          <span data-vvveb-disabled id="totalCost">[[PRICE]] ج.م</span>
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg></div>
+          <div>
+            <b>استبدال 14 يوم</b>
+            <span>تغيير مقاس أو لون بسهولة</span>
+          </div>
         </div>
+      </div>
 
-        <button type="button" id="x-checkout-btn" class="sf-cta">تأكيد الطلب</button>
-
-        <div class="sf-mini"><span>✓ الدفع عند الاستلام</span><span>✓ معاينة قبل الدفع</span></div>
+      <div class="sf-faq-list">
+        <details class="sf-faq">
+          <summary>[[FAQ1_Q]]</summary>
+          <div class="sf-faq-body">[[FAQ1_A]]</div>
+        </details>
+        <details class="sf-faq">
+          <summary>[[FAQ2_Q]]</summary>
+          <div class="sf-faq-body">[[FAQ2_A]]</div>
+        </details>
+        <details class="sf-faq">
+          <summary>[[FAQ3_Q]]</summary>
+          <div class="sf-faq-body">[[FAQ3_A]]</div>
+        </details>
       </div>
     </section>
 
   </main>
 
-  <footer class="sf-footer">STIKY — منتجات مختارة بعناية</footer>
+  <footer class="sf-footer">
+    <div class="sf-ft-brand">ST<span>i</span>KY</div>
+    <div>منتجات مختارة بعناية — stiky.store</div>
+  </footer>
 
+  <!-- Mobile Smart Sticky CTA (Auto-hides when Checkout Box is visible) -->
   <div id="sf-sticky" class="sf-sticky">
     <div class="sf-sticky-inner">
-      <div class="sf-sticky-price">[[SHORT_NAME]] — <span>[[PRICE]] ج.م</span></div>
-      <a href="#order" class="sf-cta sf-cta-sm">اطلب الآن</a>
+      <div class="sf-sticky-meta">
+        <small>معاينة قبل الدفع</small>
+        <strong>[[SHORT_NAME]] — <span>[[PRICE]] ج.م</span></strong>
+      </div>
+      <a href="#checkout-form" class="sf-cta sf-cta-sm sf-jump-order">اطلب الآن</a>
     </div>
   </div>
 
+  <!-- Official EasyOrders Funnel Vendor Scripts -->
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/js/swiper.js"></script>
   <script src="https://unpkg.com/mustache@latest"></script>
 
+  <!-- Official EasyOrders Mustache Gallery Binding + Smart Sticky Bar Auto-Hide -->
   <script id="product-data">
     function initMustache() {
       if (!window.Mustache) {
@@ -184,11 +305,23 @@
     initMustache();
 
     (function () {
-      var box = document.getElementById("order");
+      var findForm = function () {
+        return document.querySelector("#checkout-form, .product_form_checkout, .checkout_form, form");
+      };
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest(".sf-jump-order");
+        if (!link) return;
+        var target = findForm();
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+      var box = findForm();
       var bar = document.getElementById("sf-sticky");
       if (!box || !bar || !window.IntersectionObserver) return;
-      new IntersectionObserver(function (e) {
-        bar.classList.toggle("sf-hidden", e[0].isIntersecting);
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle("sf-hidden", entries[0].isIntersecting);
       }, { threshold: 0.1 }).observe(box);
     })();
   </script>

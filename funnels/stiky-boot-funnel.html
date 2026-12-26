@@ -3,96 +3,193 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هاف بوت تشيلسي جلد طبيعي — STIKY</title>
-  <meta name="description" content="هاف بوت تشيلسي جلد طبيعي — جلد طبيعي 100% — تصميم عملي بدون أربطة لراحة طوال اليوم. الدفع عند الاستلام مع معاينة قبل الدفع." />
+  <title>هاف بوت تشيلسي جلد طبيعي 100% — STIKY</title>
+  <meta name="description" content="هاف بوت تشيلسي جلد طبيعي 100% — تصميم عملي بأستك جانبي بدون أربطة — شياكة شتوية وراحة طول اليوم. معاينة كاملة قبل الدفع واستبدال خلال 14 يوم." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/sections-assets/css/style.css" rel="stylesheet" />
   <link href="https://files.easy-orders.net/funnels-assets/reviews/css/style.css" rel="stylesheet" />
-  <!-- STIKY funnel CSS: replace STIKY_FUNNEL_CSS_URL with your uploaded files.easy-orders.net link -->
+  <!-- STIKY Master Funnel CSS v3.1 (Replace STIKY_FUNNEL_CSS_URL after uploading stiky-funnel.css to EasyOrders) -->
   <link href="STIKY_FUNNEL_CSS_URL" rel="stylesheet" />
 </head>
 <body>
 
+  <!-- 1. Top Static Trust Bar -->
+  <div class="sf-topbar">
+    <span class="sf-dot"></span>
+    <span>معاينة قبل الدفع • استبدال خلال 14 يوم</span>
+  </div>
+
+  <!-- 2. Slim Focused Header -->
   <header class="sf-header">
     <div class="sf-header-inner">
-      <img src="https://files.easy-orders.net/1798177985079577444.png" alt="STIKY" class="sf-logo" />
-      <a href="#order" class="sf-cta sf-cta-sm">اطلب الآن</a>
+      <div class="sf-brand">
+        <img src="https://files.easy-orders.net/1798177985079577444.png" alt="STIKY" class="sf-logo" />
+        <span class="sf-slogan">منتجات مختارة بعناية</span>
+      </div>
+      <a href="#checkout-form" class="sf-cta sf-cta-sm sf-jump-order">اطلب الآن</a>
     </div>
   </header>
 
   <main class="sf-wrap">
 
-    <!-- 1) HERO: gallery + name + price + BENEFITS -->
+    <!-- 3. Hero: Gallery + Authenticity Badge + Price/Savings + 2x2 Top Benefits -->
     <section class="sf-hero">
-      <div class="sf-gallery">
-        <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel"></div>
-        <script id="gallery-template" type="text/html">
-          <div class="carousel-container">
-            {{# slides}}
-            <div class="carousel-item {{#isFirst}} active {{/isFirst}}">
-              <img class="d-block w-100" src="{{url}}" alt="هاف بوت تشيلسي جلد طبيعي" />
+      <div class="sf-gallery-wrap">
+        <div class="sf-gallery-card">
+          <span class="sf-badge-real">تصوير حقيقي 100%</span>
+          <span class="sf-badge-off">خصم 33%</span>
+          <div id="carouselExampleIndicators" data-vvveb-disabled data-ride="carousel"></div>
+          <script id="gallery-template" type="text/html">
+            <div class="carousel-container">
+              {{# slides}}
+              <div class="carousel-item {{#isFirst}} active {{/isFirst}}">
+                <img class="d-block w-100" src="{{url}}" alt="هاف بوت تشيلسي جلد طبيعي 100%" />
+              </div>
+              {{/ slides}}
             </div>
-            {{/ slides}}
+            <ol class="thumbnails-container">
+              {{# slides}}
+              <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{index}}" class="{{#isFirst}} active {{/isFirst}} thumbnail-item">
+                <img class="d-block object-fit-cover" src="{{url}}" alt="" />
+              </li>
+              {{/ slides}}
+            </ol>
+          </script>
+        </div>
+
+        <div class="sf-mini-trust">
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>معاينة قبل الدفع</span>
           </div>
-          <ol class="thumbnails-container">
-            {{# slides}}
-            <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{index}}" class="{{#isFirst}} active {{/isFirst}} thumbnail-item">
-              <img class="d-block object-fit-cover" src="{{url}}" alt="" />
-            </li>
-            {{/ slides}}
-          </ol>
-        </script>
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+            <span>توصيل سريع</span>
+          </div>
+          <div class="sf-mini-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>
+            <span>استبدال 14 يوم</span>
+          </div>
+        </div>
       </div>
 
-      <div>
-        <h1 class="sf-h1">هاف بوت تشيلسي جلد طبيعي</h1>
-        <p class="sf-sub">جلد طبيعي 100% — تصميم عملي بدون أربطة لراحة طوال اليوم.</p>
+      <div class="sf-info-col">
+        <span class="sf-auth-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          جلد طبيعي 100% — خامة وتقفيل مضمونين
+        </span>
 
-        <div class="sf-price-line">
-          <span class="sf-now">999 ج.م</span>
-          <span class="sf-was">1499 ج.م</span>
-          <span class="sf-off">خصم 33%</span>
+        <h1 class="sf-h1">هاف بوت تشيلسي جلد طبيعي 100%</h1>
+        <p class="sf-sub">تصميم عملي بأستك جانبي بدون أربطة — شياكة شتوية وراحة طول اليوم.</p>
+
+        <div class="sf-price-card">
+          <div class="sf-price-main">
+            <span class="sf-now">999 ج.م</span>
+            <span class="sf-was">1499 ج.م</span>
+          </div>
+          <span class="sf-save">وفّرت 500 ج.م</span>
         </div>
 
         <div class="sf-benefits">
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span><b>جلد طبيعي 100%</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><b>أستك جانبي بدون أربطة</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span><b>فرش طبي مريح للقدم</b></div>
-          <div class="sf-benefit"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>نعل رابر ضد الانزلاق</b></div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>
+            <div class="sf-benefit-text"><b>جلد طبيعي 100%</b><span>تطعيمات منقوشة ومسمارين معدن</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div class="sf-benefit-text"><b>أستك بدون أربطة</b><span>لبس وخلع في ثانيتين</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+            <div class="sf-benefit-text"><b>فرش طبي مريح</b><span>يمتص الصدمات للمشي الطويل</span></div>
+          </div>
+          <div class="sf-benefit">
+            <span class="sf-b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div class="sf-benefit-text"><b>نعل ضد الانزلاق</b><span>رابر مرن وثابت في الشتاء</span></div>
+          </div>
         </div>
 
-        <a href="#order" class="sf-cta sf-cta-full">اطلب الآن — الدفع عند الاستلام</a>
+        <a href="#checkout-form" class="sf-cta sf-cta-full sf-jump-order">اطلب الآن — الدفع عند الاستلام</a>
+        <p class="sf-hero-note">افتح الطلب وعاين قدام المندوب قبل ما تدفع جنيه واحد</p>
       </div>
     </section>
 
-    <!-- 2) SHORT DETAILS: specs + colors -->
-    <section class="sf-section sf-details">
-      <div class="sf-card">
-        <h2 class="sf-title">التفاصيل</h2>
-        <ul class="sf-specs">
-          <li><span>الخامة</span><b>جلد طبيعي 100%</b></li>
-          <li><span>التصميم</span><b>تشيلسي أستك جانبي (بدون أربطة)</b></li>
-          <li><span>الفرش والنعل</span><b>فرش طبي مرن + نعل رابر</b></li>
-          <li><span>المقاسات</span><b>41 إلى 45</b></li>
-        </ul>
-      </div>
-      <div class="sf-card">
-        <h2 class="sf-title">الألوان المتاحة</h2>
-        <div class="sf-colors">
-          <div class="sf-color"><span class="sf-sw" style="background:#181716"></span>أسود</div>
-          <div class="sf-color"><span class="sf-sw" style="background:#4B2E1E"></span>بني</div>
-          <div class="sf-color"><span class="sf-sw" style="background:#9A5226"></span>هافان</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3) SIZE GUIDE (delete this section for products without sizes) -->
+    <!-- 4. Real Product Details + Specs & Colors -->
     <section class="sf-section">
-      <div class="sf-card">
-        <h2 class="sf-title">دليل المقاسات</h2>
+      <div class="sf-sec-head">
+        <span class="sf-eyebrow">ليه تختار المنتج ده؟</span>
+        <h2>تفاصيل بتفرق من أول لبسة</h2>
+        <p>تصنيع عملي خامات حقيقية — نفس البوت اللي هتعاينه قدام المندوب</p>
+      </div>
+
+      <div class="sf-story-grid">
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">01</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
+          </div>
+          <h3>خامة وتقفيل يعيش معاك</h3>
+          <p>جلد طبيعي بلمعة هادية وتطعيمات منقوشة على المقدمة والكعب مع مسمارين معدن لفخامة تدوم مع الاستخدام.</p>
+        </div>
+
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">02</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          </div>
+          <h3>لبس وخلع في ثانيتين</h3>
+          <p>أستك جانبي مرن وثابت على الكاحل بدون أربطة تتفك ولا سوستة تبوظ — عملي لمشاوير الشغل اليومية.</p>
+        </div>
+
+        <div class="sf-story-card">
+          <div class="sf-story-top">
+            <span class="sf-story-num">03</span>
+            <span class="sf-story-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          </div>
+          <h3>راحة طوال اليوم وثبات</h3>
+          <p>فرش طبي مرن يمتص الصدمات مع كعب منخفض مريح ونعل رابر ضد الانزلاق ومقاوم للتآكل.</p>
+        </div>
+      </div>
+
+      <div class="sf-info-split">
+        <div class="sf-panel">
+          <h3 class="sf-panel-title">المواصفات السريعة</h3>
+          <ul class="sf-specs">
+            <li><span>الخامة</span><b>جلد طبيعي 100%</b></li>
+            <li><span>طريقة اللبس</span><b>أستك جانبي (بدون أربطة أو سوستة)</b></li>
+            <li><span>الفرش الداخلي</span><b>فرش طبي مرن مريح</b></li>
+            <li><span>النعل</span><b>رابر ضد الانزلاق + كعب منخفض</b></li>
+            <li><span>المقاسات</span><b>41 – 42 – 43 – 44 – 45</b></li>
+          </ul>
+        </div>
+
+        <!-- OPTIONAL: COLORS (Delete or swap with box contents for single-color products) -->
+        <div class="sf-panel">
+          <h3 class="sf-panel-title">الألوان المتاحة</h3>
+          <div class="sf-colors-grid">
+            <a href="#checkout-form" class="sf-color-card sf-jump-order"><span class="sf-sw" style="background:#181716"></span><b>أسود</b><span>للشغل والسمارت</span></a>
+            <a href="#checkout-form" class="sf-color-card sf-jump-order"><span class="sf-sw" style="background:#4B2E1E"></span><b>بني</b><span>شياكة شتوية</span></a>
+            <a href="#checkout-form" class="sf-color-card sf-jump-order"><span class="sf-sw" style="background:#9A5226"></span><b>هافان</b><span>كاجوال يومي</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OPTIONAL: Compact Size Guide (Delete entire section for products without sizes) -->
+    <section class="sf-section">
+      <div class="sf-size-card">
+        <div class="sf-size-top">
+          <h2 class="sf-size-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3v12h18V6z"/><path d="M7 6v4M11 6v3M15 6v4M19 6v3"/></svg>
+            دليل المقاسات
+          </h2>
+          <span class="sf-size-badge">قالب مصري مظبوط (41 – 45)</span>
+        </div>
+
         <div class="sf-size-grid">
           <div class="sf-size-pill"><strong>41</strong><span>26.0 سم</span></div>
           <div class="sf-size-pill"><strong>42</strong><span>26.5 سم</span></div>
@@ -100,64 +197,88 @@
           <div class="sf-size-pill"><strong>44</strong><span>27.8 سم</span></div>
           <div class="sf-size-pill"><strong>45</strong><span>28.5 سم</span></div>
         </div>
-        <p class="sf-tip">القالب مظبوط على المقاس المصري — لو مشط رجلك عريض أو بتلبس شراب تقيل اختار مقاس أكبر نمرة.</p>
+
+        <div class="sf-size-foot">
+          <span class="sf-size-tip-line"><b>نصيحة المقاس:</b> لمشط الرجل العريض أو الشراب الشتوي التقيل اختار مقاس أكبر نمرة.</span>
+          <details class="sf-measure-toggle">
+            <summary>إزاي تقيس مقاسك؟</summary>
+            <div class="sf-measure-inline">
+              <div><b>1.</b> حط رجلك على ورقة وعلم عند الكعب وأطول صباع.</div>
+              <div><b>2.</b> قيس المسافة بالمسطرة (سم) واختار المقاس الأقرب فوق.</div>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 
-    <!-- 4) TRUST -->
-    <section class="sf-section sf-trust">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الدفع</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="7" width="15" height="11"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>توصيل سريع</div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>استبدال 14 يوم</div>
-    </section>
-
-    <!-- 5) CHECKOUT (always last) -->
-    <section class="sf-section sf-checkout-wrap" id="order">
-      <div class="sf-checkout">
-        <div class="sf-checkout-head">
-          <h2>اطلب دلوقتي</h2>
-          <p>اختار اللون والمقاس وسجّل بياناتك</p>
+    <!-- 6. Guarantees + Compact FAQ (Balanced 2-col on Laptop, Stacked on Mobile) -->
+    <section class="sf-section sf-trust-faq-grid">
+      <div class="sf-guarantees">
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div>
+            <b>معاينة قبل الدفع</b>
+            <span>افتح واطمّن قبل الاستلام</span>
+          </div>
         </div>
-
-        <div data-vvveb-disabled id="price">
-          <p id="salePrice">999 ج.م</p>
-          <p id="basePrice">1499 ج.م</p>
-          <div class="percentage" id="discountPercent"><span>خصم 33%</span></div>
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></div>
+          <div>
+            <b>توصيل سريع</b>
+            <span>24–48 س القاهرة • 2–4 أيام المحافظات</span>
+          </div>
         </div>
-
-        <div data-vvveb-disabled id="x-bundles-title"></div>
-        <div data-vvveb-disabled id="x-bundles"></div>
-
-        <form data-vvveb-disabled id="checkout-form"></form>
-
-        <div class="sf-total">
-          <span>الإجمالي</span>
-          <span data-vvveb-disabled id="totalCost">999 ج.م</span>
+        <div class="sf-g-card">
+          <div class="sf-g-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg></div>
+          <div>
+            <b>استبدال 14 يوم</b>
+            <span>تغيير مقاس أو لون بسهولة</span>
+          </div>
         </div>
+      </div>
 
-        <button type="button" id="x-checkout-btn" class="sf-cta">تأكيد الطلب</button>
-
-        <div class="sf-mini"><span>✓ الدفع عند الاستلام</span><span>✓ معاينة قبل الدفع</span></div>
+      <div class="sf-faq-list">
+        <details class="sf-faq">
+          <summary>هل أقدر أعاين البوت قبل الدفع؟</summary>
+          <div class="sf-faq-body">أيوة — بتفتح العلبة وتعاين الخامة واللون والمقاس قدام المندوب قبل ما تدفع جنيه واحد.</div>
+        </details>
+        <details class="sf-faq">
+          <summary>لو المقاس مش مظبوط أقدر أبدّله؟</summary>
+          <div class="sf-faq-body">عندك استبدال واسترجاع خلال 14 يوم من الاستلام لتغيير المقاس أو اللون بسهولة.</div>
+        </details>
+        <details class="sf-faq">
+          <summary>التوصيل بيوصل في قد إيه؟</summary>
+          <div class="sf-faq-body">24–48 ساعة للقاهرة والجيزة، و2–4 أيام عمل لباقي المحافظات.</div>
+        </details>
       </div>
     </section>
 
   </main>
 
-  <footer class="sf-footer">STIKY — منتجات مختارة بعناية</footer>
+  <footer class="sf-footer">
+    <div class="sf-ft-brand">ST<span>i</span>KY</div>
+    <div>منتجات مختارة بعناية — stiky.store</div>
+  </footer>
 
+  <!-- Mobile Smart Sticky CTA (Auto-hides when Checkout Box is visible) -->
   <div id="sf-sticky" class="sf-sticky">
     <div class="sf-sticky-inner">
-      <div class="sf-sticky-price">هاف بوت تشيلسي — <span>999 ج.م</span></div>
-      <a href="#order" class="sf-cta sf-cta-sm">اطلب الآن</a>
+      <div class="sf-sticky-meta">
+        <small>معاينة قبل الدفع</small>
+        <strong>هاف بوت تشيلسي — <span>999 ج.م</span></strong>
+      </div>
+      <a href="#checkout-form" class="sf-cta sf-cta-sm sf-jump-order">اطلب الآن</a>
     </div>
   </div>
 
+  <!-- Official EasyOrders Funnel Vendor Scripts -->
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
   <script src="https://files.easy-orders.net/funnels-assets/souq/assets/js/swiper.js"></script>
   <script src="https://unpkg.com/mustache@latest"></script>
 
+  <!-- Official EasyOrders Mustache Gallery Binding + Smart Sticky Bar Auto-Hide -->
   <script id="product-data">
     function initMustache() {
       if (!window.Mustache) {
@@ -190,11 +311,23 @@
     initMustache();
 
     (function () {
-      var box = document.getElementById("order");
+      var findForm = function () {
+        return document.querySelector("#checkout-form, .product_form_checkout, .checkout_form, form");
+      };
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest(".sf-jump-order");
+        if (!link) return;
+        var target = findForm();
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+      var box = findForm();
       var bar = document.getElementById("sf-sticky");
       if (!box || !bar || !window.IntersectionObserver) return;
-      new IntersectionObserver(function (e) {
-        bar.classList.toggle("sf-hidden", e[0].isIntersecting);
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle("sf-hidden", entries[0].isIntersecting);
       }, { threshold: 0.1 }).observe(box);
     })();
   </script>
