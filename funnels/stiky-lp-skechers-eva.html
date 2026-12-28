@@ -3,6 +3,7 @@
 .stiky-lp{font-family:'Almarai',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;text-align:right;color:#141312;line-height:1.55;max-width:1180px;margin:0 auto;padding:12px 14px 4px;box-sizing:border-box}
 .stiky-lp *,.stiky-lp *::before,.stiky-lp *::after{box-sizing:border-box}
 .stiky-lp a{text-decoration:none}
+.stiky-lp .slp-sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;overflow:hidden}
 .stiky-lp .slp-hero{position:relative;border-radius:24px;background:radial-gradient(circle at 82% 16%,rgba(255,90,31,.18) 0%,transparent 48%),linear-gradient(138deg,#171615 0%,#100F0E 60%,#1C1512 100%);border:1px solid rgba(255,255,255,.08);padding:18px 16px;color:#fff;overflow:hidden;box-shadow:0 20px 44px rgba(18,17,16,.18)}
 .stiky-lp .slp-hero-in{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
 .stiky-lp .slp-copy{display:flex;flex-direction:column;gap:11px;text-align:right}
@@ -23,10 +24,28 @@
 .stiky-lp .slp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff;border:0;border-radius:13px;padding:12px 24px;font-weight:800;font-size:.95rem;box-shadow:0 10px 24px rgba(255,90,31,.34);white-space:nowrap}
 .stiky-lp .slp-ghost{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(255,255,255,.22);border-radius:13px;padding:11px 18px;font-weight:700;font-size:.9rem;white-space:nowrap}
 .stiky-lp .slp-media{order:-1;position:relative;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%;max-width:430px;margin:0 auto}
-.stiky-lp .slp-media img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;margin:0;border:0}
-.stiky-lp .slp-breal,.stiky-lp .slp-boff{position:absolute;top:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.2}
+.stiky-lp .slp-stage{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden}
+.stiky-lp .slp-slide{display:none;position:relative;width:100%;height:100%}
+.stiky-lp .slp-slide img{display:block;width:100%;height:100%;object-fit:contain;background:#fff;margin:0;border:0}
+.stiky-lp .slp-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(18,17,16,.72);color:#fff;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;line-height:1;cursor:pointer;user-select:none;transition:background .15s}
+.stiky-lp .slp-nav:hover{background:#FF5A1F}
+.stiky-lp .slp-prev{right:10px}
+.stiky-lp .slp-next{left:10px}
+.stiky-lp .slp-cap{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(18,17,16,.78);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;line-height:1.3}
+.stiky-lp .slp-breal,.stiky-lp .slp-boff{position:absolute;top:10px;z-index:3;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.2}
 .stiky-lp .slp-breal{right:10px;background:rgba(18,17,16,.86);color:#fff}
 .stiky-lp .slp-boff{left:10px;background:#FF5A1F;color:#fff}
+.stiky-lp .slp-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#fff;border-top:1px solid #E7E2DB}
+.stiky-lp .slp-th{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid #E7E2DB;border-radius:11px;padding:3px 3px 4px;background:#F8F7F5;cursor:pointer;transition:border-color .15s,background .15s;color:#655F59;font-size:10.5px;font-weight:800;line-height:1.2}
+.stiky-lp .slp-th img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:7px;margin:0;border:0}
+.stiky-lp #slp-s1:checked ~ .slp-stage .slp-slide-1,
+.stiky-lp #slp-s2:checked ~ .slp-stage .slp-slide-2,
+.stiky-lp #slp-s3:checked ~ .slp-stage .slp-slide-3,
+.stiky-lp #slp-s4:checked ~ .slp-stage .slp-slide-4{display:block}
+.stiky-lp #slp-s1:checked ~ .slp-thumbs .slp-th-1,
+.stiky-lp #slp-s2:checked ~ .slp-thumbs .slp-th-2,
+.stiky-lp #slp-s3:checked ~ .slp-thumbs .slp-th-3,
+.stiky-lp #slp-s4:checked ~ .slp-thumbs .slp-th-4{border-color:#FF5A1F;background:rgba(255,90,31,.08);color:#141312}
 .stiky-lp .slp-sec{margin-top:26px}
 .stiky-lp .slp-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #E7E2DB}
 .stiky-lp .slp-h2{margin:0;color:#141312;font-weight:800;font-size:clamp(1.15rem,1.9vw,1.4rem)}
@@ -38,14 +57,25 @@
 .stiky-lp .slp-pillar h3{margin:0 0 4px;font-size:15px;font-weight:800;color:#141312}
 .stiky-lp .slp-pillar p{margin:0;font-size:13px;line-height:1.6;color:#655F59}
 .stiky-lp .slp-split{display:grid;grid-template-columns:1fr;gap:14px}
-.stiky-lp .slp-card{background:#fff;border:1px solid #E7E2DB;border-radius:18px;padding:17px;box-shadow:0 3px 12px rgba(20,19,18,.03)}
+.stiky-lp .slp-card{background:#fff;border:1px solid #E7E2DB;border-radius:18px;padding:17px;box-shadow:0 3px 12px rgba(20,19,18,.03);position:relative}
 .stiky-lp .slp-ctop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .stiky-lp .slp-ctitle{margin:0;font-size:16px;font-weight:800;color:#141312;display:flex;align-items:center;gap:7px}
 .stiky-lp .slp-ctitle.slp-bar::before{content:"";width:4px;height:16px;border-radius:99px;background:#FF5A1F;display:inline-block}
 .stiky-lp .slp-ctitle svg{width:18px;height:18px;color:#FF5A1F;flex:0 0 18px}
 .stiky-lp .slp-tag{font-size:11.5px;font-weight:800;color:#655F59;background:#F2EFEA;border:1px solid #E7E2DB;padding:3px 10px;border-radius:999px}
+.stiky-lp .slp-cpreview{max-width:250px;margin:0 auto 12px;border:1.5px solid #E7E2DB;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(20,19,18,.05)}
+.stiky-lp .slp-cimg{display:none;margin:0;background:#fff}
+.stiky-lp .slp-cimg img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;margin:0;border:0}
+.stiky-lp .slp-cimg figcaption{text-align:center;font-size:11.5px;font-weight:800;color:#141312;background:#F8F7F5;border-top:1px solid #E7E2DB;padding:6px 8px}
+.stiky-lp #slp-c1:checked ~ .slp-cpreview .slp-cimg-1,
+.stiky-lp #slp-c2:checked ~ .slp-cpreview .slp-cimg-2,
+.stiky-lp #slp-c3:checked ~ .slp-cpreview .slp-cimg-3{display:block}
 .stiky-lp .slp-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.stiky-lp .slp-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:#F8F7F5;border:1px solid #E7E2DB;border-radius:13px;padding:10px 5px;color:#141312}
+.stiky-lp .slp-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;background:#F8F7F5;border:1.5px solid #E7E2DB;border-radius:13px;padding:10px 5px;color:#141312;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.stiky-lp .slp-col:hover{border-color:#FF5A1F}
+.stiky-lp #slp-c1:checked ~ .slp-colors .slp-col-1,
+.stiky-lp #slp-c2:checked ~ .slp-colors .slp-col-2,
+.stiky-lp #slp-c3:checked ~ .slp-colors .slp-col-3{border-color:#FF5A1F;background:rgba(255,90,31,.06);box-shadow:0 4px 12px rgba(255,90,31,.14)}
 .stiky-lp .slp-sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #D5CEC5,0 4px 10px rgba(18,17,16,.12);display:block}
 .stiky-lp .slp-col b{font-size:13px;font-weight:800;color:#141312}
 .stiky-lp .slp-col span{font-size:11px;color:#655F59;line-height:1.3}
@@ -74,7 +104,7 @@
 .stiky-lp .slp-faq summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:rgba(255,90,31,.1);color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .stiky-lp .slp-faq[open] summary::after{content:"−";background:#FF5A1F;color:#fff}
 .stiky-lp .slp-faq-a{padding:0 15px 13px;font-size:13px;line-height:1.65;color:#655F59}
-.stiky-lp .slp-buy-cue{margin-top:26px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:14px;padding:12px 16px;text-align:center;font-size:14.5px;font-weight:800}
+.stiky-lp .slp-buy-cue{margin-top:26px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:14px;padding:12px 16px;text-align:center;font-size:14.2px;font-weight:800}
 @media(min-width:640px){
 .stiky-lp .slp-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stiky-lp .slp-sfoot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -91,7 +121,20 @@
 .stiky-lp .slp-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .stiky-lp .slp-faqs{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-#product-id{display:flex;flex-direction:column}#product-id > :not(.fixed){min-width:0;max-width:100%;width:100%}#product-id > :has(.stiky-lp){order:1!important}#product-id > :not(:has(.stiky-lp)){order:2!important}.stiky-lp summary:focus{outline:none}.stiky-lp summary:focus-visible{outline:2px solid #FF5A1F;outline-offset:-2px}
+#product-id{display:flex;flex-direction:column}
+#product-id > :not(.fixed){min-width:0;max-width:100%;width:100%}
+#product-id > :has(.stiky-lp){order:1!important}
+#product-id > :not(:has(.stiky-lp)){order:2!important}
+#product-id .product_description{display:none!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2)::after{content:"شحن لكل المحافظات";font-size:11.5px!important;line-height:1.35!important}
+#product-id [role="radiogroup"]:has(.color_variation)::before{content:"";display:block;width:190px;height:190px;max-width:100%;margin:0 0 12px;border-radius:16px;border:1.5px solid #E7E2DB;background-color:#fff;background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/black.jpg");background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:0 8px 20px rgba(20,19,18,.07);transition:background-image .18s ease}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(3, 3, 3)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/black.jpg")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(147, 152, 154)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/grey.jpg")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(1, 0, 46)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/navy.jpg")}
+@media(max-width:767px){#product-id [role="radiogroup"]:has(.color_variation)::before{width:220px;height:220px;margin:0 auto 12px}}
+.stiky-lp summary:focus{outline:none}
+.stiky-lp summary:focus-visible{outline:2px solid #FF5A1F;outline-offset:-2px}
 </style>
 
   <div class="slp-hero">
@@ -106,7 +149,7 @@
         </div>
         <div class="slp-chips">
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الدفع</span>
-          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>توصيل 24–48 ساعة</span>
+          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>شحن لجميع المحافظات</span>
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>استبدال 14 يوم</span>
         </div>
         <div class="slp-ctas">
@@ -116,9 +159,44 @@
       </div>
 
       <div class="slp-media">
-        <span class="slp-breal">تصوير حقيقي 100%</span>
-        <span class="slp-boff">-23%</span>
-        <img src="https://aff.ven-door.com/uploads/products_images/240/a0N30qeIHtDXZSBYkbq5EvDkUQslFooRXxWpEFbk.jpg" alt="سكيتشرز إيفا طبي — Skechers Eva" loading="eager" />
+        <input type="radio" name="slp-slide" id="slp-s1" class="slp-sr" checked />
+        <input type="radio" name="slp-slide" id="slp-s2" class="slp-sr" />
+        <input type="radio" name="slp-slide" id="slp-s3" class="slp-sr" />
+        <input type="radio" name="slp-slide" id="slp-s4" class="slp-sr" />
+        <div class="slp-stage">
+          <span class="slp-breal">تصوير حقيقي 100%</span>
+          <span class="slp-boff">-23%</span>
+          <div class="slp-slide slp-slide-1">
+            <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/trio.jpg" alt="سكيتشرز إيفا طبي — جميع الألوان (أسود، كحلي، رمادي)" loading="eager" />
+            <span class="slp-cap">1 / 4 — جميع الألوان</span>
+            <label for="slp-s4" class="slp-nav slp-prev" aria-label="الصورة السابقة">›</label>
+            <label for="slp-s2" class="slp-nav slp-next" aria-label="الصورة التالية">‹</label>
+          </div>
+          <div class="slp-slide slp-slide-2">
+            <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/black.jpg" alt="سكيتشرز إيفا طبي — أسود" loading="eager" />
+            <span class="slp-cap">2 / 4 — أسود</span>
+            <label for="slp-s1" class="slp-nav slp-prev" aria-label="الصورة السابقة">›</label>
+            <label for="slp-s3" class="slp-nav slp-next" aria-label="الصورة التالية">‹</label>
+          </div>
+          <div class="slp-slide slp-slide-3">
+            <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/navy.jpg" alt="سكيتشرز إيفا طبي — كحلي" loading="eager" />
+            <span class="slp-cap">3 / 4 — كحلي</span>
+            <label for="slp-s2" class="slp-nav slp-prev" aria-label="الصورة السابقة">›</label>
+            <label for="slp-s4" class="slp-nav slp-next" aria-label="الصورة التالية">‹</label>
+          </div>
+          <div class="slp-slide slp-slide-4">
+            <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/grey.jpg" alt="سكيتشرز إيفا طبي — رمادي" loading="eager" />
+            <span class="slp-cap">4 / 4 — رمادي</span>
+            <label for="slp-s3" class="slp-nav slp-prev" aria-label="الصورة السابقة">›</label>
+            <label for="slp-s1" class="slp-nav slp-next" aria-label="الصورة التالية">‹</label>
+          </div>
+        </div>
+        <div class="slp-thumbs">
+          <label for="slp-s1" class="slp-th slp-th-1"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/trio.jpg" alt="الكل" loading="eager" /><span>الكل</span></label>
+          <label for="slp-s2" class="slp-th slp-th-2"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/black.jpg" alt="أسود" loading="eager" /><span>أسود</span></label>
+          <label for="slp-s3" class="slp-th slp-th-3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/navy.jpg" alt="كحلي" loading="eager" /><span>كحلي</span></label>
+          <label for="slp-s4" class="slp-th slp-th-4"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/grey.jpg" alt="رمادي" loading="eager" /><span>رمادي</span></label>
+        </div>
       </div>
     </div>
   </div>
@@ -143,11 +221,23 @@
     </div>
     <div class="slp-split">
       <div class="slp-card">
+        <input type="radio" name="slp-col" id="slp-c1" class="slp-sr" checked />
+        <input type="radio" name="slp-col" id="slp-c2" class="slp-sr" />
+        <input type="radio" name="slp-col" id="slp-c3" class="slp-sr" />
         <div class="slp-ctop">
           <h3 class="slp-ctitle slp-bar">الألوان والمواصفات</h3>
-          <span class="slp-tag">3 ألوان متاحة</span>
+          <span class="slp-tag">اضغط على اللون لمعاينته</span>
         </div>
-        <div class="slp-colors"><a href="#stiky-buy" class="slp-col"><span class="slp-sw" style="background:#181716"></span><b>أسود</b><span>نعل أسود كامل</span></a><a href="#stiky-buy" class="slp-col"><span class="slp-sw" style="background:linear-gradient(135deg,#1E3356 58%,#F3EFE8 58%)"></span><b>كحلي</b><span>نعل أوف وايت</span></a><a href="#stiky-buy" class="slp-col"><span class="slp-sw" style="background:linear-gradient(135deg,#B8BDC4 58%,#F3EFE8 58%)"></span><b>رمادي</b><span>نعل أوف وايت</span></a></div>
+        <div class="slp-cpreview">
+          <figure class="slp-cimg slp-cimg-1"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/black.jpg" alt="سكيتشرز إيفا طبي — أسود" loading="eager" /><figcaption>اللون المختار: أسود — نعل أسود كامل</figcaption></figure>
+          <figure class="slp-cimg slp-cimg-2"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/navy.jpg" alt="سكيتشرز إيفا طبي — كحلي" loading="eager" /><figcaption>اللون المختار: كحلي — نعل أوف وايت</figcaption></figure>
+          <figure class="slp-cimg slp-cimg-3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@040065eee0a5e4d0973490e3160b96354e7b4418/assets/skechers-eva-v2/grey.jpg" alt="سكيتشرز إيفا طبي — رمادي" loading="eager" /><figcaption>اللون المختار: رمادي — نعل أوف وايت</figcaption></figure>
+        </div>
+        <div class="slp-colors">
+          <label for="slp-c1" class="slp-col slp-col-1"><span class="slp-sw" style="background:#181716"></span><b>أسود</b><span>نعل أسود كامل</span></label>
+          <label for="slp-c2" class="slp-col slp-col-2"><span class="slp-sw" style="background:linear-gradient(135deg,#1E3356 58%,#F3EFE8 58%)"></span><b>كحلي</b><span>نعل أوف وايت</span></label>
+          <label for="slp-c3" class="slp-col slp-col-3"><span class="slp-sw" style="background:linear-gradient(135deg,#B8BDC4 58%,#F3EFE8 58%)"></span><b>رمادي</b><span>نعل أوف وايت</span></label>
+        </div>
         <ul class="slp-specs">
           <li><span>النعل</span><b>إيفا فوندي فوم مستورد (خفيف ومرن)</b></li>
           <li><span>البطانة والفرش</span><b>فرش طبي + بطانة إسفنج ناعمة</b></li>
@@ -187,5 +277,5 @@
     </div>
   </div>
 
-  <div id="stiky-buy" class="slp-buy-cue">↓ اختار اللون والمقاس وأكمل بياناتك بالأسفل لإتمام الطلب</div>
+  <div id="stiky-buy" class="slp-buy-cue">↓ اختار اللون والمقاس وأكمل بياناتك — الشحن 45 ج.م • معاينة كاملة قبل الدفع</div>
 </div>
