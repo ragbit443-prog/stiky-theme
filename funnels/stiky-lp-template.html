@@ -121,6 +121,13 @@
 #product-id .product_description{display:none!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2)::after{content:"شحن لكل المحافظات";font-size:11.5px!important;line-height:1.35!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3)::after{content:"الدفع عند الاستلام";font-size:11.5px!important;line-height:1.35!important}
+body:has(.stiky-lp) #stiky-mobile-bar{display:none!important}
+body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
+.stiky-lp #stiky-buy{scroll-margin-top:76px}
+.stiky-lp .slp-mbar{display:none}
+@media(max-width:768px){.stiky-lp .slp-mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:98;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #E7E2DB;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -8px 22px rgba(20,19,18,.1)}.stiky-lp .slp-mbar-t small{display:block;font-size:11px;color:#655F59;font-weight:700}.stiky-lp .slp-mbar-t strong{display:block;font-size:14px;color:#141312;font-weight:800}.stiky-lp .slp-mbar-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff!important;border-radius:12px;padding:10px 22px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(255,90,31,.32);white-space:nowrap}}
 #product-id [role="radiogroup"]:has(.color_variation)::before{content:"";display:block;width:190px;height:190px;max-width:100%;margin:0 0 12px;border-radius:16px;border:1.5px solid #E7E2DB;background-color:#fff;background-image:url("[[C1_IMG]]");background-position:center;background-repeat:no-repeat;background-size:contain;box-shadow:0 8px 20px rgba(20,19,18,.07);transition:background-image .18s ease}
 #product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="[[C1_RGB]]"])::before{background-image:url("[[C1_IMG]]")}
 #product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="[[C2_RGB]]"])::before{background-image:url("[[C2_IMG]]")}
@@ -139,7 +146,7 @@
         <div class="slp-chips">
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الدفع</span>
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>شحن لجميع المحافظات</span>
-          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>استبدال 14 يوم</span>
+          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>الدفع عند الاستلام</span>
         </div>
         <div class="slp-ctas">
           <a href="#stiky-buy" class="slp-btn">اطلب الآن — الدفع عند الاستلام ←</a>
@@ -266,4 +273,8 @@
   </div>
 
   <div id="stiky-buy" class="slp-buy-cue">↓ اختار اللون والمقاس وأكمل بياناتك — الشحن [[SHIPPING]] ج.م • معاينة كاملة قبل الدفع</div>
+  <div class="slp-mbar">
+    <div class="slp-mbar-t"><small>الدفع عند الاستلام</small><strong>معاينة كاملة قبل الدفع</strong></div>
+    <a href="#stiky-buy" class="slp-mbar-btn">اطلب الآن ↓</a>
+  </div>
 </div>
