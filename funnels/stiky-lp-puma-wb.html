@@ -7,14 +7,18 @@
 .stiky-lp .slp-hero{position:relative;border-radius:24px;background:radial-gradient(circle at 82% 16%,rgba(255,90,31,.18) 0%,transparent 48%),radial-gradient(circle at 18% 85%,rgba(232,196,174,.14) 0%,transparent 45%),linear-gradient(138deg,#171615 0%,#100F0E 60%,#1C1512 100%);border:1px solid rgba(255,255,255,.08);padding:18px 16px;color:#fff;overflow:hidden;box-shadow:0 20px 44px rgba(18,17,16,.18)}
 .stiky-lp .slp-hero-in{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
 .stiky-lp .slp-copy{display:flex;flex-direction:column;gap:11px;text-align:right}
-.stiky-lp .slp-live{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700;color:#F4F2EF}
+.stiky-lp .slp-toprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.stiky-lp .slp-live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:5px 13px;border-radius:999px;font-size:12px;font-weight:700;color:#F4F2EF}
 .stiky-lp .slp-dot{width:7px;height:7px;border-radius:50%;background:#1FA45B;display:inline-block}
+.stiky-lp .slp-wseal{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#F3DEC8 0%,#D8AE82 100%);color:#1B140E;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 4px 14px rgba(216,174,130,.32);white-space:nowrap}
 .stiky-lp .slp-title{margin:0;font-weight:800;font-size:clamp(1.45rem,2.7vw,2.15rem);line-height:1.28;color:#fff}
 .stiky-lp .slp-title span{display:block;color:#FF5A1F;font-size:.78em;margin-top:3px}
 .stiky-lp .slp-lead{margin:0;color:rgba(244,242,239,.82);font-size:clamp(.88rem,1.08vw,.98rem);line-height:1.65;max-width:510px}
 .stiky-lp .slp-chips{display:flex;flex-wrap:wrap;gap:7px}
 .stiky-lp .slp-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(232,196,174,.2);border-radius:999px;padding:5px 11px;font-size:11.8px;font-weight:700;color:#F4F2EF}
+.stiky-lp .slp-chip-gold{background:rgba(216,174,130,.14);border-color:rgba(243,222,200,.42);color:#F6E4D1}
 .stiky-lp .slp-chip svg{width:14px;height:14px;color:#FF7847;flex:0 0 14px}
+.stiky-lp .slp-chip-gold svg{color:#E9C399}
 .stiky-lp .slp-ctas{display:flex;flex-wrap:wrap;gap:10px;padding-top:2px}
 .stiky-lp .slp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff;border:0;border-radius:13px;padding:12px 24px;font-weight:800;font-size:.95rem;box-shadow:0 10px 24px rgba(255,90,31,.34);white-space:nowrap}
 .stiky-lp .slp-ghost{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(232,196,174,.3);border-radius:13px;padding:11px 18px;font-weight:700;font-size:.9rem;white-space:nowrap}
@@ -28,6 +32,7 @@
 .stiky-lp .slp-next{left:10px}
 .stiky-lp .slp-cap{position:absolute;bottom:10px;right:10px;z-index:2;background:rgba(18,17,16,.78);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;line-height:1.3}
 .stiky-lp .slp-breal{position:absolute;top:10px;right:10px;z-index:3;background:rgba(18,17,16,.86);color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.2}
+.stiky-lp .slp-bwarr{position:absolute;top:10px;left:10px;z-index:3;background:linear-gradient(135deg,#F3DEC8 0%,#D8AE82 100%);color:#1B140E;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;line-height:1.2;box-shadow:0 4px 12px rgba(0,0,0,.32)}
 .stiky-lp .slp-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#fff;border-top:1px solid #EADDD1}
 .stiky-lp .slp-th{display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid #E7E2DB;border-radius:11px;padding:3px 3px 4px;background:#F8F7F5;cursor:pointer;transition:border-color .15s,background .15s;color:#655F59;font-size:10.5px;font-weight:800;line-height:1.2}
 .stiky-lp .slp-th img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#121110;border-radius:7px;margin:0;border:0}
@@ -44,6 +49,48 @@
 .stiky-lp .slp-h2{margin:0;color:#141312;font-weight:800;font-size:clamp(1.15rem,1.9vw,1.4rem)}
 .stiky-lp .slp-h2::after{content:"";display:block;width:40px;height:3px;margin-top:6px;border-radius:999px;background:linear-gradient(90deg,#FF5A1F 0%,#E8BFA8 100%)}
 .stiky-lp .slp-hsub{font-size:12.5px;color:#655F59;font-weight:700}
+
+/* Section 1: 1-Year Warranty Shield + 4-Card Guarantee Strip */
+.stiky-lp .slp-wsec{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.stiky-lp .slp-wbar{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#191614 0%,#12100F 62%,#271D16 100%);border:1px solid rgba(216,174,130,.38);border-radius:20px;padding:15px 18px;color:#fff;box-shadow:0 12px 28px rgba(18,17,16,.14)}
+.stiky-lp .slp-wico{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#F3DEC8 0%,#D8AE82 100%);color:#1B140E;display:flex;align-items:center;justify-content:center;flex:0 0 46px;box-shadow:0 6px 16px rgba(216,174,130,.28)}
+.stiky-lp .slp-wico svg{width:24px;height:24px}
+.stiky-lp .slp-wtext{min-width:0;flex:1}
+.stiky-lp .slp-wtext strong{display:block;font-size:clamp(1rem,1.45vw,1.15rem);font-weight:800;color:#F8E9D8;line-height:1.35}
+.stiky-lp .slp-wtext p{margin:3px 0 0;font-size:12.8px;color:rgba(244,242,239,.8);line-height:1.55}
+.stiky-lp .slp-ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stiky-lp .slp-gcard{background:#fff;border:1px solid #EADDD1;border-radius:16px;padding:13px 12px;text-align:center;box-shadow:0 3px 12px rgba(20,19,18,.03);display:flex;flex-direction:column;align-items:center;gap:5px}
+.stiky-lp .slp-gcard-gold{background:linear-gradient(180deg,#FAF4EE 0%,#FFFDFB 100%);border-color:#E5C6B2;box-shadow:0 6px 18px rgba(216,174,130,.18)}
+.stiky-lp .slp-gico{width:34px;height:34px;border-radius:10px;background:rgba(255,90,31,.09);color:#E04710;display:flex;align-items:center;justify-content:center}
+.stiky-lp .slp-gcard-gold .slp-gico{background:linear-gradient(135deg,#F3DEC8 0%,#D8AE82 100%);color:#1B140E}
+.stiky-lp .slp-gico svg{width:18px;height:18px}
+.stiky-lp .slp-gcard b{font-size:13.2px;font-weight:800;color:#141312;line-height:1.3}
+.stiky-lp .slp-gcard-gold b{color:#8C4A12}
+.stiky-lp .slp-gcard span{font-size:11.6px;color:#655F59;font-weight:700;line-height:1.35}
+
+/* Section 2: Interactive Pure-CSS Outfit Matcher */
+.stiky-lp .slp-ltabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stiky-lp .slp-ltab{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border-radius:13px;background:#fff;border:1.5px solid #E7E2DB;color:#4B4540;font-size:12.6px;font-weight:800;cursor:pointer;transition:all .16s ease;line-height:1.3}
+.stiky-lp .slp-ltab:hover{border-color:#E5B89E;color:#141312}
+.stiky-lp #slp-l1:checked ~ .slp-ltabs .slp-lt-1,
+.stiky-lp #slp-l2:checked ~ .slp-ltabs .slp-lt-2,
+.stiky-lp #slp-l3:checked ~ .slp-ltabs .slp-lt-3{background:#141312;border-color:#141312;color:#fff;box-shadow:0 6px 16px rgba(20,19,18,.18)}
+.stiky-lp .slp-lstage{background:linear-gradient(135deg,#FAF6F2 0%,#FFFFFF 100%);border:1.5px solid #EADDD1;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(232,196,174,.2)}
+.stiky-lp .slp-lpanel{display:none;grid-template-columns:1fr;gap:14px;align-items:center}
+.stiky-lp #slp-l1:checked ~ .slp-lstage .slp-lp-1,
+.stiky-lp #slp-l2:checked ~ .slp-lstage .slp-lp-2,
+.stiky-lp #slp-l3:checked ~ .slp-lstage .slp-lp-3{display:grid}
+.stiky-lp .slp-limg{width:190px;max-width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1.5px solid #EADDD1;background:#121110;margin:0 auto;box-shadow:0 8px 20px rgba(18,17,16,.14)}
+.stiky-lp .slp-limg img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border:0}
+.stiky-lp .slp-lbody{display:flex;flex-direction:column;gap:8px;text-align:right}
+.stiky-lp .slp-lrec{display:inline-flex;align-items:center;align-self:flex-start;background:rgba(255,90,31,.1);color:#E04710;border:1px solid rgba(255,90,31,.22);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.stiky-lp .slp-lbody h3{margin:0;font-size:clamp(1.02rem,1.5vw,1.2rem);font-weight:800;color:#141312;line-height:1.35}
+.stiky-lp .slp-lbody p{margin:0;font-size:13.2px;color:#5B544E;line-height:1.65}
+.stiky-lp .slp-ltags{display:flex;flex-wrap:wrap;gap:7px;padding-top:2px}
+.stiky-lp .slp-ltags span{background:#fff;border:1px solid #EADDD1;color:#6E5A4E;border-radius:999px;padding:4px 11px;font-size:11.8px;font-weight:700}
+.stiky-lp .slp-llink{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin-top:4px;font-size:12.8px;font-weight:800;color:#E04710;border-bottom:1.5px solid rgba(224,71,16,.38);padding-bottom:1px}
+.stiky-lp .slp-llink:hover{color:#141312;border-color:#141312}
+
 .stiky-lp .slp-pillars{display:grid;grid-template-columns:1fr;gap:12px}
 .stiky-lp .slp-pillar{background:#fff;border:1px solid #E7E2DB;border-radius:18px;padding:15px 17px;box-shadow:0 3px 14px rgba(20,19,18,.03);transition:border-color .18s,box-shadow .18s}
 .stiky-lp .slp-pillar:hover{border-color:#E5C6B2;box-shadow:0 6px 18px rgba(232,196,174,.22)}
@@ -76,6 +123,7 @@
 .stiky-lp .slp-specs li:last-child{border-bottom:0;padding-bottom:0}
 .stiky-lp .slp-specs span{color:#655F59;font-weight:700}
 .stiky-lp .slp-specs b{color:#141312;font-weight:800;text-align:left}
+.stiky-lp .slp-specs b.slp-gold-txt{color:#9A5214}
 .stiky-lp .slp-sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:4px}
 .stiky-lp .slp-sz{background:#FAF8F6;border:1px solid #EADDD1;border-radius:11px;text-align:center;padding:10px 2px}
 .stiky-lp .slp-sz strong{display:block;font-size:18px;font-weight:800;color:#141312;line-height:1.15}
@@ -96,8 +144,12 @@
 .stiky-lp .slp-faq summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:rgba(255,90,31,.1);color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
 .stiky-lp .slp-faq[open] summary::after{content:"−";background:#FF5A1F;color:#fff}
 .stiky-lp .slp-faq-a{padding:0 15px 13px;font-size:13px;line-height:1.65;color:#655F59}
-.stiky-lp .slp-buy-cue{margin-top:26px;background:linear-gradient(135deg,#FAF4EE 0%,rgba(255,90,31,.07) 100%);border:1.5px solid #E8CBB8;color:#141312;border-radius:15px;padding:13px 16px;text-align:center;font-size:14.2px;font-weight:800;box-shadow:0 6px 18px rgba(232,196,174,.22)}
+.stiky-lp .slp-buy-cue{margin-top:26px;background:linear-gradient(135deg,#FAF4EE 0%,rgba(255,90,31,.07) 100%);border:1.5px solid #E8CBB8;color:#141312;border-radius:15px;padding:13px 16px;text-align:center;font-size:14px;font-weight:800;box-shadow:0 6px 18px rgba(232,196,174,.22)}
 @media(min-width:640px){
+.stiky-lp .slp-ggrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stiky-lp .slp-lstage{padding:18px 20px}
+.stiky-lp .slp-lpanel{grid-template-columns:220px minmax(0,1fr);gap:22px}
+.stiky-lp .slp-limg{width:220px;margin:0}
 .stiky-lp .slp-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stiky-lp .slp-sfoot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .stiky-lp .slp-tip{flex:1 1 auto;min-width:210px}
@@ -121,9 +173,10 @@
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2)::after{content:"شحن مجاني لكل المحافظات";font-size:11.5px!important;line-height:1.35!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
-#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3)::after{content:"الدفع عند الاستلام";font-size:11.5px!important;line-height:1.35!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3)::after{content:"ضمان سنة + استبدال";font-size:11.5px!important;line-height:1.35!important}
 body:has(.stiky-lp) #stiky-mobile-bar{display:none!important}
-body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
+body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){font-size:0!important;line-height:1!important}
+body:has(.stiky-lp) .stiky-ft-badge:nth-child(3)::after{content:"ضمان سنة + استبدال";font-size:12px!important;line-height:1.35!important}
 .stiky-lp #stiky-buy{scroll-margin-top:76px}
 .stiky-lp .slp-mbar{display:none}
 @media(max-width:768px){.stiky-lp .slp-mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:98;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #EADDD1;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -8px 22px rgba(20,19,18,.1)}.stiky-lp .slp-mbar-t small{display:block;font-size:11px;color:#655F59;font-weight:700}.stiky-lp .slp-mbar-t strong{display:block;font-size:14px;color:#141312;font-weight:800}.stiky-lp .slp-mbar-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff!important;border-radius:12px;padding:10px 22px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(255,90,31,.32);white-space:nowrap}}
@@ -138,13 +191,17 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
   <div class="slp-hero">
     <div class="slp-hero-in">
       <div class="slp-copy">
-        <span class="slp-live"><span class="slp-dot"></span><span>أحذية وسنيكرز — للجنسين • STIKY مصر</span></span>
+        <div class="slp-toprow">
+          <span class="slp-live"><span class="slp-dot"></span><span>أحذية وسنيكرز — للجنسين • STIKY مصر</span></span>
+          <span class="slp-wseal">✓ ضمان سنة كاملة</span>
+        </div>
         <h2 class="slp-title">سنيكرز Puma WB كاجوال<span>خفة وشياكة يومية تليق على كل إطلالة</span></h2>
         <p class="slp-lead">سنيكرز عصري بتصميم Chunky انسيابي يجمع بين الشمواه المستورد والشبكة المسامية مع نعل PVC مريح وثابت — مثالي للجامعة، الشغل، والمشاوير اليومية، ويتنسّق بسهولة مع الجينز والوايد ليج وكل الستايلات الكاجوال.</p>
         <div class="slp-chips">
+          <span class="slp-chip slp-chip-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>ضمان سنة كاملة</span>
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة قبل الدفع</span>
+          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>استبدال مقاس أو لون</span>
           <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>شحن مجاني لكل المحافظات</span>
-          <span class="slp-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>الدفع عند الاستلام</span>
         </div>
         <div class="slp-ctas">
           <a href="#stiky-buy" class="slp-btn">اطلب الآن — شحن مجاني ←</a>
@@ -159,6 +216,7 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
         <input type="radio" name="slp-slide" id="slp-s4" class="slp-sr" />
         <div class="slp-stage">
           <span class="slp-breal">تصوير حقيقي 100%</span>
+          <span class="slp-bwarr">ضمان سنة ✓</span>
           <div class="slp-slide slp-slide-1">
             <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df/assets/puma-wb-v1/duo.jpg" alt="سنيكرز Puma WB كاجوال — اللونين معاً (أسود وبيج نعل عسلي)" loading="eager" />
             <span class="slp-cap">1 / 4 — اللونين معاً</span>
@@ -194,6 +252,98 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
     </div>
   </div>
 
+  <!-- 1-Year Warranty Shield + 4-Card Guarantee Strip -->
+  <div class="slp-wsec">
+    <div class="slp-wbar">
+      <div class="slp-wico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="slp-wtext">
+        <strong>ضمان سنة كاملة ضد عيوب الصناعة</strong>
+        <p>تلبس براحتك وتطلب وأنت مطمّن — معاينة كاملة قبل الدفع + استبدال مقاس أو لون بسهولة</p>
+      </div>
+    </div>
+
+    <div class="slp-ggrid">
+      <div class="slp-gcard slp-gcard-gold">
+        <span class="slp-gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <b>ضمان سنة كاملة</b>
+        <span>ضد عيوب الصناعة</span>
+      </div>
+      <div class="slp-gcard">
+        <span class="slp-gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <b>معاينة قبل الدفع</b>
+        <span>افتح وتأكد قدام المندوب</span>
+      </div>
+      <div class="slp-gcard">
+        <span class="slp-gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+        <b>استبدال مقاس أو لون</b>
+        <span>تغيير المقاس أو اللون بسهولة</span>
+      </div>
+      <div class="slp-gcard">
+        <span class="slp-gico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></span>
+        <b>شحن مجاني</b>
+        <span>لكل المحافظات بدون مصاريف إضافية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Outfit Matcher (Pure CSS Radio Tabs) -->
+  <div class="slp-sec" id="slp-outfit">
+    <div class="slp-head">
+      <h2 class="slp-h2">نسّق إطلالتك في ثانية</h2>
+      <span class="slp-hsub">اختار ستايل يومك وشوف اللون الأنسب ليك</span>
+    </div>
+    <input type="radio" name="slp-look" id="slp-l1" class="slp-sr" checked />
+    <input type="radio" name="slp-look" id="slp-l2" class="slp-sr" />
+    <input type="radio" name="slp-look" id="slp-l3" class="slp-sr" />
+    <div class="slp-ltabs">
+      <label for="slp-l1" class="slp-ltab slp-lt-1">الجامعة والكاجوال</label>
+      <label for="slp-l2" class="slp-ltab slp-lt-2">الشغل والمشاوير</label>
+      <label for="slp-l3" class="slp-ltab slp-lt-3">المشي والسفر</label>
+    </div>
+    <div class="slp-lstage">
+      <div class="slp-lpanel slp-lp-1">
+        <div class="slp-limg">
+          <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df/assets/puma-wb-v1/beige.jpg" alt="سنيكرز Puma WB كاجوال — بيج × نعل عسلي للجامعة والكاجوال" loading="eager" />
+        </div>
+        <div class="slp-lbody">
+          <span class="slp-lrec">الأنسب: بيج × نعل عسلي</span>
+          <h3>شياكة ناعمة مع الوايد ليج والجينز</h3>
+          <p>درجة الأوف وايت مع النعل العسلي التريندي بتكمّل اللوك الفاتح والكاجوال بلمسة هادية ومختلفة تليق على كل يوم.</p>
+          <div class="slp-ltags"><span>وايد ليج</span><span>جينز فاتح</span><span>أوفرسايز وكاجوال</span></div>
+          <a href="#stiky-buy" class="slp-llink">اختار البيج تحت ↓</a>
+        </div>
+      </div>
+
+      <div class="slp-lpanel slp-lp-2">
+        <div class="slp-limg">
+          <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df/assets/puma-wb-v1/black.jpg" alt="سنيكرز Puma WB كاجوال — أسود × نعل أبيض للشغل والمشاوير" loading="eager" />
+        </div>
+        <div class="slp-lbody">
+          <span class="slp-lrec">الأنسب: أسود × نعل أبيض</span>
+          <h3>كلاسيك عملي لكل يوم وشغل</h3>
+          <p>يتنسّق في ثانية مع الأسود، الرمادي، والكارجو، وبيفضل شكله نضيف ومرتب طول اليوم بفضل الشمواه والشبكة المتينة.</p>
+          <div class="slp-ltags"><span>كارجو</span><span>بيزك أسود</span><span>إطلالة عملية</span></div>
+          <a href="#stiky-buy" class="slp-llink">اختار الأسود تحت ↓</a>
+        </div>
+      </div>
+
+      <div class="slp-lpanel slp-lp-3">
+        <div class="slp-limg">
+          <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df/assets/puma-wb-v1/details.jpg" alt="سنيكرز Puma WB كاجوال — تفاصيل الخامة والنعل للمشي والسفر" loading="eager" />
+        </div>
+        <div class="slp-lbody">
+          <span class="slp-lrec">اللونين بنفس الراحة والثبات</span>
+          <h3>خفة وتهوية لمشاوير اليوم الطويل</h3>
+          <p>شبكة تهوية مسامية تمنع السخونة + نعل PVC إنسيرت خفيف ومضاد للانزلاق + ضمان سنة كاملة عشان تتحرك براحتك.</p>
+          <div class="slp-ltags"><span>تهوية مستمرة</span><span>نعل ثابت</span><span>للجنسين 37–41</span></div>
+          <a href="#stiky-buy" class="slp-llink">اطلب الآن — شحن مجاني ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="slp-sec">
     <div class="slp-head">
       <h2 class="slp-h2">ليه تختار سنيكرز Puma WB؟</h2>
@@ -203,7 +353,7 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       <div class="slp-pillar"><span class="slp-num">01</span><h3>شمواه مستورد × شبكة تهوية</h3><p>خامة ناعمة ومتينة مع شبكة مسامية تمنع السخونة وتخلي القدم مرتاحة في المشاوير الطويلة.</p></div>
       <div class="slp-pillar"><span class="slp-num">02</span><h3>نعل PVC إنسيرت مريح وثابت</h3><p>ارتفاع انسيابي متوازن يدي خطوة خفيفة وثبات ممتاز ضد الانزلاق طول اليوم.</p></div>
       <div class="slp-pillar"><span class="slp-num">03</span><h3>شياكة سهلة التنسيق مع أي لبس</h3><p>خط جانبي مميز ولمسات لونية متناغمة — خصوصاً النعل العسلي في البيج — تليق على الوايد ليج، الجينز، والستايلات الكاجوال.</p></div>
-      <div class="slp-pillar"><span class="slp-num">04</span><h3>قالب مريح للجنسين (37 – 41)</h3><p>تلبيس متوسط يأخذ شكل القدم بنعومة بدون ضغط، عملي للجامعة والشغل والخروجات اليومية.</p></div>
+      <div class="slp-pillar"><span class="slp-num">04</span><h3>ضمان سنة + قالب مريح (37 – 41)</h3><p>تلبيس متوسط مريح للجنسين بدون ضغط، مدعوم بضمان سنة كاملة واستبدال مقاس أو لون بكل سهولة.</p></div>
     </div>
   </div>
 
@@ -232,6 +382,7 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           <li><span>الخامة الخارجية</span><b>شمواه مستورد + قماش شبكي للتهوية</b></li>
           <li><span>النعل</span><b>P.V.C إنسيرت ملون (خفيف ومضاد للانزلاق)</b></li>
           <li><span>التصميم</span><b>Unisex للجنسين (رباط محكم وتقفيل متين)</b></li>
+          <li><span>الضمان</span><b class="slp-gold-txt">ضمان سنة كاملة ضد عيوب الصناعة</b></li>
           <li><span>الألوان المتاحة</span><b>أسود (نعل أبيض) • بيج/أوف وايت (نعل عسلي)</b></li>
           <li><span>المقاسات المتاحة</span><b>37 – 38 – 39 – 40 – 41</b></li>
         </ul>
@@ -262,15 +413,15 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       <span class="slp-hsub">كل التفاصيل قبل ما تؤكد طلبك</span>
     </div>
     <div class="slp-faqs">
-      <details class="slp-faq" open><summary>هل أقدر أعاين السنيكرز قبل الدفع؟</summary><div class="slp-faq-a">أيوة 100% — بتفتح العلبة وتعاين الخامة واللون والمقاس قدام المندوب قبل ما تدفع جنيه واحد، والشحن مجاني بالكامل.</div></details>
-      <details class="slp-faq"><summary>هل اللون البيج زي الصورة بالظبط؟</summary><div class="slp-faq-a">نعم، تصوير حقيقي 100% — اللون البيج بييجي بأوف وايت ناعم مع تفاصيل بيج/ذهبي ونعل خارجي عسلي شيك جداً على اللبس.</div></details>
-      <details class="slp-faq"><summary>التلبيس مظبوط ولا أختار مقاس أكبر؟</summary><div class="slp-faq-a">التلبيس متوسط ومظبوط على مقاسك اليومي من 37 لـ 41؛ ولو القدم عريضة أو بتفضل مساحة أوسع مع الشراب، اختار أكبر نمرة.</div></details>
+      <details class="stiky-faq-x slp-faq" open><summary>هل فعلاً معاه ضمان سنة كاملة؟</summary><div class="slp-faq-a">أيوة 100% — سنيكرز Puma WB معاه ضمان سنة كاملة ضد عيوب الصناعة، عشان تشتري وتلبس وأنت مطمّن تماماً.</div></details>
+      <details class="stiky-faq-x slp-faq"><summary>هل أقدر أعاين قبل الدفع أو أبدّل المقاس واللون؟</summary><div class="slp-faq-a">أكيد — بتفتح العلبة وتعاين الخامة واللون والمقاس قدام المندوب قبل ما تدفع جنيه واحد، وكمان متاح استبدال مقاس أو لون بكل سهولة والشحن مجاني.</div></details>
+      <details class="stiky-faq-x slp-faq"><summary>هل اللون البيج زي الصورة؟ والتلبيس مظبوط؟</summary><div class="slp-faq-a">تصوير حقيقي 100% — اللون البيج بييجي بأوف وايت ناعم ونعل عسلي شيك جداً. والتلبيس متوسط مظبوط من 37 لـ 41 (للمشط العريض اختار أكبر نمرة).</div></details>
     </div>
   </div>
 
-  <div id="stiky-buy" class="slp-buy-cue">↓ اختار اللون والمقاس وأكمل بياناتك — شحن مجاني + معاينة كاملة قبل الدفع</div>
+  <div id="stiky-buy" class="slp-buy-cue">↓ اختار اللون والمقاس وأكمل بياناتك — ضمان سنة + معاينة + استبدال مقاس أو لون + شحن مجاني</div>
   <div class="slp-mbar">
-    <div class="slp-mbar-t"><small>شحن مجاني + الدفع عند الاستلام</small><strong>معاينة كاملة قبل الدفع</strong></div>
+    <div class="slp-mbar-t"><small>ضمان سنة • استبدال • شحن مجاني</small><strong>معاينة كاملة قبل الدفع</strong></div>
     <a href="#stiky-buy" class="slp-mbar-btn">اطلب الآن ↓</a>
   </div>
 </div>
