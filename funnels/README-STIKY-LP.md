@@ -7,9 +7,11 @@ This folder holds the finalized, locked **STIKY** product landing page templates
 - **Live Products:**
   - **Skechers Eva (`45b4744b-b285-41fa-a79d-b6c001264ea9`):** `stiky-lp-skechers-eva.html` — https://www.stiky.store/products/skechers-eva-kan4-mkhzn-309
   - **Leather Ankle Boot (`a1e80566-13c3-47a8-ba00-98dab23a23c2`):** `stiky-lp-leather-boot.html` — https://www.stiky.store/products/leather-ankle-boot-kod-lev47-mkhzn-115
+  - **Puma WB Casual Sneaker (`9f50cd8b-354c-40aa-bfc6-b64dce95383b`):** `stiky-lp-puma-wb.html` — https://www.stiky.store/products/puma-wb-shoes-sv103-mkhzn-127
 - **Image Assets (pinned jsDelivr CDN):**
   - `assets/skechers-eva-v2/{trio,black,navy,grey}.jpg` (`@040065eee0a5e4d0973490e3160b96354e7b4418`, `900×900` white studio)
   - `assets/leather-boot-v1/{trio,black,brown,havana}.jpg` (`@5c7263e8812f9de0fd5dba7bd61d9f32fe5b2ab0`, `900×900` dark studio)
+  - `assets/puma-wb-v1/{duo,black,beige,details}.jpg` (`@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df`, `900×900` dark studio)
 
 ---
 
