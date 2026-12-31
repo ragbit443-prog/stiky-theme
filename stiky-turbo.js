@@ -225,7 +225,7 @@ heroRoot.innerHTML =
 '          </div>' +
 '          <div class="stiky-stage-row">' +
 '            <div class="stiky-stage-ico"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>' +
-'            <div><strong>استبدال واسترجاع 14 يوم</strong><span>ضمان واضح بدون أي تعقيد</span></div>' +
+'            <div><strong>متاح الاستبدال والاسترجاع</strong><span>سياسة واضحة بدون أي تعقيد</span></div>' +
 '          </div>' +
 '        </div>' +
 '      </div>' +
@@ -278,7 +278,7 @@ trustRoot.innerHTML =
 '    </details>' +
 '    <details class="stiky-faq-item">' +
 '      <summary>سياسة الاستبدال والاسترجاع؟</summary>' +
-'      <div class="stiky-faq-body">متاح الاستبدال أو الاسترجاع خلال 14 يوم من تاريخ الاستلام بكل سهولة وشفافية.</div>' +
+'      <div class="stiky-faq-body">متاح الاستبدال والاسترجاع بعد الاستلام بكل سهولة وشفافية.</div>' +
 '    </details>' +
 '  </div>' +
 '</section>';
@@ -301,7 +301,7 @@ topBar.innerHTML =
 '<div class="stiky-ft-badges">' +
 '  <span class="stiky-ft-badge">الدفع عند الاستلام</span>' +
 '  <span class="stiky-ft-badge">معاينة قبل الدفع</span>' +
-'  <span class="stiky-ft-badge">ضمان 14 يوم</span>' +
+'  <span class="stiky-ft-badge">متاح الاستبدال والاسترجاع</span>' +
 '</div>';
 var copyBar = document.createElement('div');
 copyBar.id = 'stiky-footer-copy';
@@ -321,7 +321,7 @@ bar.className = 'stiky-trust-bar';
 bar.innerHTML =
 '<div class="stiky-trust-pill">معاينة قبل الدفع</div>' +
 '<div class="stiky-trust-pill">شحن 24–48 ساعة</div>' +
-'<div class="stiky-trust-pill">ضمان 14 يوم</div>';
+'<div class="stiky-trust-pill">متاح الاستبدال والاسترجاع</div>';
 form.appendChild(bar);
 }
 var mb = document.getElementById('stiky-mobile-bar');
