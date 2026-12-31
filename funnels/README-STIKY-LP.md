@@ -11,7 +11,7 @@ This folder holds the finalized, locked **STIKY** product landing page templates
 - **Image Assets (pinned jsDelivr CDN):**
   - `assets/skechers-eva-v2/{trio,black,navy,grey}.jpg` (`@040065eee0a5e4d0973490e3160b96354e7b4418`, `900×900` white studio)
   - `assets/leather-boot-v1/{trio,black,brown,havana}.jpg` (`@5c7263e8812f9de0fd5dba7bd61d9f32fe5b2ab0`, `900×900` dark studio)
-  - `assets/puma-wb-v1/{duo,black,beige,details}.jpg` (`@5acf6dc8c17e4c0b2986e1e71173fc960f69b0df`, `900×900` dark studio)
+  - `assets/puma-wb-v2/{duo,black,beige,details}.jpg` (`@a3c6b1ba355850a78b7606a6132a4a887f0b5f28`, `900×900` bright daylight studio — active on v8.0 LP)
 
 ---
 
