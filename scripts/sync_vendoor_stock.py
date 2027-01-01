@@ -353,7 +353,7 @@ def sanitize_full_product(product, updated_variants, new_total):
     return payload
 
 
-def sync_product(api_key, opener, summary_prod, dry_run=False):
+def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=False):
     pid = summary_prod["id"]
     _, product = eo_request(api_key, f"/products/{pid}")
     name = product.get("name") or pid
@@ -391,79 +391,30 @@ def sync_product(api_key, opener, summary_prod, dry_run=False):
     print(f"\n=== {name} | Vendoor #{vid} ({parsed['title']}) ===")
     if unmatched:
         print(f"  [WARN] Unmatched variants (left untouched): {unmatched}")
-    if not changes and int(product.get("quantity") or 0) == new_total:
+    if not changes and int(product.get("quantity") or 0) == new_total and not force_refresh:
         print(f"  [OK] Already in sync (total: {new_total})")
         return 1, 0, False
 
     for _, _, label, old_q, new_q in changes:
         print(f"  [DIFF] {label}: {old_q} -> {new_q}")
-    print(f"  [TOTAL] {old_total} -> {new_total}")
+    print(f"  [TOTAL] {old_total} -> {new_total}" + (" (force_refresh)" if (force_refresh and not changes) else ""))
 
     if dry_run:
         return 1, len(changes), False
 
-    prod_code = str(product.get("taager_code") or "").strip()
-    sku = str(product.get("sku") or "").strip()
-    need_full_fallback = False
-
-    if variants:
-        for _, v, label, _, new_q in changes:
-            var_code = str(v.get("taager_code") or "").strip()
-            if prod_code and var_code:
-                path = f"/products/variants/{urllib.parse.quote(prod_code, safe='')}/{urllib.parse.quote(var_code, safe='')}/quantity"
-                try:
-                    eo_request(api_key, path, method="PATCH", payload={"quantity": new_q})
-                    print(f"  [UPDATED variant-only] {label} -> {new_q}")
-                except urllib.error.HTTPError as e:
-                    print(f"  [WARN] variant-only PATCH failed ({e.code}) for {label}, using full-product fallback")
-                    need_full_fallback = True
-                    break
-            else:
-                need_full_fallback = True
-                break
-    else:
-        if sku:
-            path = f"/products/sku/{urllib.parse.quote(sku, safe='')}/quantity"
-            try:
-                eo_request(api_key, path, method="PATCH", payload={"quantity": new_total})
-                print(f"  [UPDATED sku-only] {sku} -> {new_total}")
-            except urllib.error.HTTPError as e:
-                print(f"  [WARN] sku-only PATCH failed ({e.code}) for {sku}, using full-product fallback")
-                need_full_fallback = True
-        else:
-            need_full_fallback = True
-
-    if need_full_fallback:
-        payload = sanitize_full_product(product, new_variants_copy, new_total)
-        eo_request(api_key, f"/products/{pid}", method="PATCH", payload=payload)
-        print(f"  [UPDATED full-product safe PATCH] total -> {new_total}")
-    else:
-        # Verify EasyOrders recalculated product.quantity; update total if out of sync
-        _, after = eo_request(api_key, f"/products/{pid}")
-        after_total = int(after.get("quantity") or 0)
-        if after_total != new_total:
-            if sku:
-                try:
-                    eo_request(
-                        api_key,
-                        f"/products/sku/{urllib.parse.quote(sku, safe='')}/quantity",
-                        method="PATCH",
-                        payload={"quantity": new_total},
-                    )
-                    print(f"  [UPDATED total sku-only] {sku} -> {new_total}")
-                    return 1, len(changes), False
-                except urllib.error.HTTPError:
-                    pass
-            payload = sanitize_full_product(after, after.get("variants") or new_variants_copy, new_total)
-            eo_request(api_key, f"/products/{pid}", method="PATCH", payload=payload)
-            print(f"  [UPDATED total full-product safe PATCH] -> {new_total}")
+    # Use 1 full-product-preserving PATCH per product so EasyOrders immediately
+    # invalidates its Next.js SSR/CDN cache and we avoid HTTP 429 bursts.
+    payload = sanitize_full_product(product, new_variants_copy, new_total)
+    eo_request(api_key, f"/products/{pid}", method="PATCH", payload=payload)
+    print(f"  [UPDATED full-product safe PATCH + SSR cache refreshed] total -> {new_total}")
 
     return 1, len(changes), False
 
 
 def main():
     dry_run = "--dry-run" in sys.argv[1:]
-    print(f"STIKY Vendoor -> EasyOrders stock sync (dry_run={dry_run})")
+    force_refresh = "--force-refresh" in sys.argv[1:]
+    print(f"STIKY Vendoor -> EasyOrders stock sync (dry_run={dry_run}, force_refresh={force_refresh})")
     eo_key, vd_login, vd_pass = get_env_creds()
 
     opener = vendoor_login(vd_login, vd_pass)
@@ -479,7 +430,7 @@ def main():
     errors = 0
     for prod in products:
         try:
-            c, u, has_err = sync_product(eo_key, opener, prod, dry_run=dry_run)
+            c, u, has_err = sync_product(eo_key, opener, prod, dry_run=dry_run, force_refresh=force_refresh)
             checked += c
             updated += u
             if has_err:
