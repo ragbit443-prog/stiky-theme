@@ -341,6 +341,547 @@ document.body.appendChild(mb);
 mb.remove();
 }
 }
+var stockCache = {};
+var stockLoading = {};
+var stockNotice = null;
+var stockBlockerBound = false;
+var isUpdatingStock = false;
+var autoFixingStock = false;
+var lastStockState = { active: false, total: 1, combo: 1 };
+var stockCtx = null;
+
+function getProductSlug() {
+var m = (window.location.pathname || '').match(/^\/products\/([^/?#]+)/);
+if (!m) return null;
+try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+}
+function normTxt(s) {
+return String(s || '').replace(/\s+/g, ' ').trim();
+}
+function readNextDataProduct(slug) {
+var p = null;
+var nd = window.__NEXT_DATA__;
+if (!nd) {
+var el = document.getElementById('__NEXT_DATA__');
+if (el && el.textContent) {
+try { nd = JSON.parse(el.textContent); } catch (e) { nd = null; }
+}
+}
+if (nd && nd.props && nd.props.pageProps && nd.props.pageProps.product) {
+var cand = nd.props.pageProps.product;
+if (!slug || cand.slug === slug) p = cand;
+}
+return { product: p, buildId: (nd && nd.buildId) ? nd.buildId : null };
+}
+function getProductData(slug) {
+if (stockCache[slug]) return stockCache[slug];
+var info = readNextDataProduct(slug);
+if (info.product) {
+stockCache[slug] = info.product;
+return info.product;
+}
+if (info.buildId && !stockLoading[slug] && typeof fetch === 'function') {
+stockLoading[slug] = true;
+fetch('/_next/data/' + encodeURIComponent(info.buildId) + '/products/' + encodeURIComponent(slug) + '.json')
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (json) {
+stockLoading[slug] = false;
+var prod = json && json.pageProps && json.pageProps.product;
+if (prod) {
+stockCache[slug] = prod;
+syncStockEngine();
+}
+})
+.catch(function () { stockLoading[slug] = false; });
+}
+return null;
+}
+function normalizeVariants(product) {
+var list = [];
+var raw = product.variants || [];
+for (var i = 0; i < raw.length; i++) {
+var v = raw[i];
+var map = {};
+var props = v.variation_props || [];
+for (var j = 0; j < props.length; j++) {
+var vp = props[j];
+var vn = normTxt(vp.variation);
+var pn = normTxt(vp.variation_prop);
+if (vn && pn) map[vn] = pn;
+}
+list.push({ map: map, qty: Number(v.quantity || 0) });
+}
+return list;
+}
+function getComboQty(variants, selMap) {
+var keys = Object.keys(selMap);
+if (!keys.length) return 0;
+for (var i = 0; i < variants.length; i++) {
+var v = variants[i];
+var ok = true;
+for (var k = 0; k < keys.length; k++) {
+if (v.map[keys[k]] !== selMap[keys[k]]) { ok = false; break; }
+}
+if (ok) return v.qty;
+}
+return 0;
+}
+function getPropTotalQty(variants, varName, propName) {
+var sum = 0;
+for (var i = 0; i < variants.length; i++) {
+if (variants[i].map[varName] === propName) sum += Math.max(0, variants[i].qty);
+}
+return sum;
+}
+function getTotalProductQty(variants) {
+var sum = 0;
+for (var i = 0; i < variants.length; i++) sum += Math.max(0, variants[i].qty);
+return sum;
+}
+function getAltPropsForCombo(variants, primaryVar, secondaryVar, secondaryProp) {
+var out = [];
+for (var i = 0; i < variants.length; i++) {
+var v = variants[i];
+if (v.map[secondaryVar] === secondaryProp && v.qty > 0) {
+var pv = v.map[primaryVar];
+if (pv && out.indexOf(pv) === -1) out.push(pv);
+}
+}
+return out;
+}
+function getAltPropsWithStock(variants, varName, excludeProp) {
+var out = [];
+var seen = {};
+for (var i = 0; i < variants.length; i++) {
+var pv = variants[i].map[varName];
+if (pv && pv !== excludeProp && !seen[pv] && variants[i].qty > 0) {
+seen[pv] = true;
+out.push(pv);
+}
+}
+return out;
+}
+function setNoticeContent(noticeEl, cls, text, alts, targetVar, targetSecondaryVar, targetSecondaryProp) {
+noticeEl.className = cls;
+while (noticeEl.firstChild) noticeEl.removeChild(noticeEl.firstChild);
+if (!cls) return;
+var msgSpan = document.createElement('span');
+msgSpan.textContent = text;
+noticeEl.appendChild(msgSpan);
+if (alts && alts.length) {
+for (var i = 0; i < alts.length; i++) {
+(function (altName) {
+var btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'stiky-sn-alt-btn';
+btn.textContent = altName;
+btn.addEventListener('click', function () {
+stockNotice = null;
+var targetOpt = findRadioOption(targetVar, altName);
+if (targetOpt) targetOpt.click();
+if (targetSecondaryVar && targetSecondaryProp) {
+setTimeout(function () {
+var secOpt = findRadioOption(targetSecondaryVar, targetSecondaryProp);
+if (secOpt && secOpt.getAttribute('data-stiky-oos') !== '1') secOpt.click();
+}, 60);
+}
+});
+noticeEl.appendChild(btn);
+})(alts[i]);
+}
+}
+}
+function findRadioOption(varName, propName) {
+var root = document.getElementById('product-id') || document.querySelector('.product_form_checkout') || document;
+var opts = root.querySelectorAll('[role="radio"]');
+for (var i = 0; i < opts.length; i++) {
+if (opts[i].getAttribute('data-stiky-var') === varName && opts[i].getAttribute('data-stiky-prop') === propName) {
+return opts[i];
+}
+}
+return null;
+}
+function isOptionChecked(opt) {
+if (opt.getAttribute('aria-checked') === 'true') return true;
+var cls = opt.className || '';
+return cls.indexOf('color_variation_checked') !== -1 || cls.indexOf('button_variation_checked') !== -1;
+}
+function getHeadingText(rg) {
+var p = rg.parentElement;
+if (!p) return '';
+var h = p.querySelector('.variation_name');
+if (!h && p.previousElementSibling) {
+h = p.previousElementSibling.classList && p.previousElementSibling.classList.contains('variation_name')
+? p.previousElementSibling
+: (p.previousElementSibling.querySelector ? p.previousElementSibling.querySelector('.variation_name') : null);
+}
+return h ? normTxt(h.textContent) : '';
+}
+function mapGroupsToVariations(root, product) {
+var rgs = root.querySelectorAll('[role="radiogroup"]');
+var vars = (product.variations || []).filter(function (v) { return v.type !== 'dropdown'; });
+var mapped = [];
+var used = {};
+for (var i = 0; i < rgs.length; i++) {
+var rg = rgs[i];
+var hTxt = getHeadingText(rg);
+var labelBefore = hTxt.split(':')[0] ? normTxt(hTxt.split(':')[0]) : '';
+var matchedIdx = -1;
+if (labelBefore) {
+for (var j = 0; j < vars.length; j++) {
+if (!used[j] && normTxt(vars[j].name) === labelBefore) { matchedIdx = j; break; }
+}
+}
+if (matchedIdx === -1 && i < vars.length && !used[i]) matchedIdx = i;
+if (matchedIdx === -1) {
+for (var k = 0; k < vars.length; k++) {
+if (!used[k]) { matchedIdx = k; break; }
+}
+}
+if (matchedIdx === -1) continue;
+used[matchedIdx] = true;
+var vDef = vars[matchedIdx];
+var props = vDef.props || [];
+var radios = rg.querySelectorAll('[role="radio"]');
+var options = [];
+var usedProps = {};
+var selectedProp = '';
+for (var r = 0; r < radios.length; r++) {
+var opt = radios[r];
+var txt = normTxt(opt.textContent);
+var pIdx = -1;
+if (vDef.type === 'buttons' && txt) {
+for (var p = 0; p < props.length; p++) {
+if (!usedProps[p] && normTxt(props[p].name) === txt) { pIdx = p; break; }
+}
+}
+if (pIdx === -1 && r < props.length && !usedProps[r]) pIdx = r;
+if (pIdx === -1) {
+for (var q = 0; q < props.length; q++) {
+if (!usedProps[q]) { pIdx = q; break; }
+}
+}
+if (pIdx === -1) continue;
+usedProps[pIdx] = true;
+var pName = normTxt(props[pIdx].name);
+opt.setAttribute('data-stiky-var', normTxt(vDef.name));
+opt.setAttribute('data-stiky-prop', pName);
+options.push({ el: opt, propName: pName });
+if (isOptionChecked(opt)) selectedProp = pName;
+}
+if (!selectedProp && hTxt.indexOf(':') !== -1) {
+selectedProp = normTxt(hTxt.split(':').slice(1).join(':'));
+}
+if (!selectedProp && options.length) selectedProp = options[0].propName;
+mapped.push({ rg: rg, varName: normTxt(vDef.name), type: vDef.type, options: options, selectedProp: selectedProp });
+}
+return mapped;
+}
+function ensureNoticeEl(lastRg) {
+var existing = document.getElementById('stiky-stock-notice');
+var anchor = lastRg.parentElement || lastRg;
+if (!existing) {
+existing = document.createElement('div');
+existing.id = 'stiky-stock-notice';
+existing.setAttribute('role', 'status');
+existing.setAttribute('aria-live', 'polite');
+}
+if (anchor.parentElement && existing.previousElementSibling !== anchor) {
+anchor.parentElement.insertBefore(existing, anchor.nextSibling);
+}
+return existing;
+}
+function updateCheckoutButton(isOos) {
+var btn = document.querySelector('#product-id .checkout_btn, .checkout_btn');
+if (!btn) return;
+if (isOos) {
+if (!btn.getAttribute('data-stiky-orig-text')) {
+btn.setAttribute('data-stiky-orig-text', normTxt(btn.textContent));
+}
+btn.disabled = true;
+btn.classList.add('stiky-btn-oos');
+btn.textContent = 'نفدت الكمية حالياً';
+} else if (btn.classList.contains('stiky-btn-oos')) {
+btn.disabled = false;
+btn.classList.remove('stiky-btn-oos');
+var orig = btn.getAttribute('data-stiky-orig-text');
+if (orig) btn.textContent = orig;
+}
+}
+function bindStockBlocker() {
+if (stockBlockerBound) return;
+stockBlockerBound = true;
+function handleBlocked(e) {
+if (!stockCtx) return;
+var target = e.target;
+if (!target || typeof target.closest !== 'function') return;
+var oosEl = target.closest('[data-stiky-oos="1"]');
+if (oosEl) {
+e.preventDefault();
+e.stopPropagation();
+if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+var vName = oosEl.getAttribute('data-stiky-var') || '';
+var pName = oosEl.getAttribute('data-stiky-prop') || '';
+var groups = stockCtx.groups;
+var variants = stockCtx.variants;
+var text = '⊘ ' + pName + ' غير متوفر حالياً (نفد)';
+var alts = [];
+var altTargetVar = '';
+var secVar = '';
+var secProp = '';
+if (stockCtx.total <= 0) {
+text = '⊘ نفدت كمية هذا المنتج حالياً';
+} else if (groups.length >= 2 && vName === groups[0].varName) {
+altTargetVar = groups[0].varName;
+alts = getAltPropsWithStock(variants, groups[0].varName, pName);
+text = alts.length
+? '⊘ (' + pName + ') نفد بالكامل — متوفر حالياً في:'
+: '⊘ (' + pName + ') نفد بالكامل';
+} else if (groups.length >= 2 && vName !== groups[0].varName) {
+var primaryVar = groups[0].varName;
+var activePrimary = groups[0].selectedProp;
+altTargetVar = primaryVar;
+secVar = vName;
+secProp = pName;
+alts = getAltPropsForCombo(variants, primaryVar, vName, pName);
+text = alts.length
+? '⊘ ' + pName + ' غير متوفر في (' + activePrimary + ') — متوفر في:'
+: '⊘ ' + pName + ' غير متوفر حالياً في أي لون';
+}
+stockNotice = {
+cls: 'stiky-sn-show stiky-sn-oos',
+text: text,
+alts: alts,
+targetVar: altTargetVar,
+secVar: secVar,
+secProp: secProp,
+expiresAt: Date.now() + 6000
+};
+var noticeEl = document.getElementById('stiky-stock-notice');
+if (noticeEl) {
+isUpdatingStock = true;
+try {
+setNoticeContent(noticeEl, stockNotice.cls, stockNotice.text, stockNotice.alts, stockNotice.targetVar, stockNotice.secVar, stockNotice.secProp);
+} finally {
+isUpdatingStock = false;
+}
+}
+return;
+}
+var validRadio = target.closest('[role="radio"]');
+if (validRadio && !autoFixingStock) {
+stockNotice = null;
+}
+var btn = target.closest('.checkout_btn');
+if (btn && lastStockState.active && (lastStockState.total <= 0 || lastStockState.combo <= 0)) {
+e.preventDefault();
+e.stopPropagation();
+if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+}
+}
+document.addEventListener('click', handleBlocked, true);
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Enter' || e.key === ' ') handleBlocked(e);
+}, true);
+}
+function syncStockEngine() {
+if (isUpdatingStock) return;
+bindStockBlocker();
+var slug = getProductSlug();
+if (!slug) {
+var oldNotice = document.getElementById('stiky-stock-notice');
+if (oldNotice) oldNotice.remove();
+lastStockState = { active: false, total: 1, combo: 1 };
+stockCtx = null;
+return;
+}
+var product = getProductData(slug);
+if (!product || (!product.track_stock && !product.disable_orders_for_no_stock)) {
+lastStockState = { active: false, total: 1, combo: 1 };
+stockCtx = null;
+return;
+}
+var root = document.getElementById('product-id') || document.querySelector('.product_form_checkout');
+if (!root) return;
+var variants = normalizeVariants(product);
+if (!variants.length) return;
+var groups = mapGroupsToVariations(root, product);
+if (!groups.length) return;
+
+isUpdatingStock = true;
+try {
+var totalQty = getTotalProductQty(variants);
+var selMap = {};
+for (var s = 0; s < groups.length; s++) selMap[groups[s].varName] = groups[s].selectedProp;
+var comboQty = getComboQty(variants, selMap);
+
+stockCtx = { groups: groups, variants: variants, total: totalQty };
+lastStockState = { active: true, total: totalQty, combo: comboQty };
+
+var noticeEl = ensureNoticeEl(groups[groups.length - 1].rg);
+
+if (totalQty <= 0) {
+for (var a = 0; a < groups.length; a++) {
+for (var b = 0; b < groups[a].options.length; b++) {
+var el0 = groups[a].options[b].el;
+el0.classList.add('stiky-oos');
+el0.classList.remove('stiky-oos-partial', 'stiky-low');
+el0.setAttribute('data-stiky-oos', '1');
+el0.removeAttribute('data-stiky-oos-partial');
+el0.removeAttribute('data-stiky-qty');
+el0.setAttribute('aria-disabled', 'true');
+el0.setAttribute('title', groups[a].options[b].propName + ' — نفد بالكامل');
+}
+}
+updateCheckoutButton(true);
+setNoticeContent(noticeEl, 'stiky-sn-show stiky-sn-oos', '⊘ نفدت كمية هذا المنتج حالياً', null);
+return;
+}
+
+updateCheckoutButton(false);
+
+for (var g = 0; g < groups.length; g++) {
+var grp = groups[g];
+var isPrimary = groups.length >= 2 && g === 0;
+for (var o = 0; o < grp.options.length; o++) {
+var optObj = grp.options[o];
+var el = optObj.el;
+var pName = optObj.propName;
+if (isPrimary) {
+var pTotal = getPropTotalQty(variants, grp.varName, pName);
+var testPrimary = {};
+for (var tk = 0; tk < groups.length; tk++) testPrimary[groups[tk].varName] = groups[tk].selectedProp;
+testPrimary[grp.varName] = pName;
+var pCombo = getComboQty(variants, testPrimary);
+if (pTotal <= 0) {
+el.classList.add('stiky-oos');
+el.classList.remove('stiky-oos-partial', 'stiky-low');
+el.setAttribute('data-stiky-oos', '1');
+el.removeAttribute('data-stiky-oos-partial');
+el.setAttribute('aria-disabled', 'true');
+el.setAttribute('title', pName + ' — نفد بالكامل');
+} else if (pCombo <= 0) {
+el.classList.remove('stiky-oos', 'stiky-low');
+el.removeAttribute('data-stiky-oos');
+el.removeAttribute('aria-disabled');
+el.classList.add('stiky-oos-partial');
+el.setAttribute('data-stiky-oos-partial', '1');
+var otherProp = groups[1] ? groups[1].selectedProp : '';
+el.setAttribute('title', pName + (otherProp ? ' — غير متوفر في ' + otherProp : ' — غير متوفر لهذا الاختيار'));
+} else {
+el.classList.remove('stiky-oos', 'stiky-oos-partial', 'stiky-low');
+el.removeAttribute('data-stiky-oos');
+el.removeAttribute('data-stiky-oos-partial');
+el.removeAttribute('aria-disabled');
+el.removeAttribute('title');
+}
+} else {
+var testSel = {};
+for (var tk2 = 0; tk2 < groups.length; tk2++) testSel[groups[tk2].varName] = groups[tk2].selectedProp;
+testSel[grp.varName] = pName;
+var q = getComboQty(variants, testSel);
+if (q <= 0) {
+el.classList.add('stiky-oos');
+el.classList.remove('stiky-low', 'stiky-oos-partial');
+el.setAttribute('data-stiky-oos', '1');
+el.removeAttribute('data-stiky-qty');
+el.setAttribute('aria-disabled', 'true');
+el.setAttribute('title', pName + ' — غير متوفر حالياً (نفد)');
+} else if (q <= 3) {
+el.classList.remove('stiky-oos', 'stiky-oos-partial');
+el.removeAttribute('data-stiky-oos');
+el.removeAttribute('aria-disabled');
+el.classList.add('stiky-low');
+el.setAttribute('data-stiky-qty', String(q));
+el.setAttribute('title', q === 1 ? 'آخر قطعة متبقية' : (q === 2 ? 'باقي قطعتين فقط' : 'باقي 3 قطع فقط'));
+} else {
+el.classList.remove('stiky-oos', 'stiky-oos-partial', 'stiky-low');
+el.removeAttribute('data-stiky-oos');
+el.removeAttribute('data-stiky-qty');
+el.removeAttribute('aria-disabled');
+el.removeAttribute('title');
+}
+}
+}
+}
+
+if (comboQty <= 0 && !autoFixingStock) {
+autoFixingStock = true;
+try {
+if (groups.length >= 2) {
+var pGrp = groups[0];
+var sGrp = groups[1];
+var prevSize = sGrp.selectedProp;
+var activeColor = pGrp.selectedProp;
+var switched = false;
+for (var fi = 0; fi < sGrp.options.length; fi++) {
+var candMap = {};
+for (var ck = 0; ck < groups.length; ck++) candMap[groups[ck].varName] = groups[ck].selectedProp;
+candMap[sGrp.varName] = sGrp.options[fi].propName;
+var cq = getComboQty(variants, candMap);
+if (cq > 0) {
+var altsForPrev = getAltPropsForCombo(variants, pGrp.varName, sGrp.varName, prevSize);
+stockNotice = {
+cls: 'stiky-sn-show stiky-sn-oos',
+text: '⊘ ' + prevSize + ' غير متوفر في (' + activeColor + ') — تم تحديد ' + sGrp.options[fi].propName + ' المتاح' + (altsForPrev.length ? ' • متوفر في:' : ''),
+alts: altsForPrev,
+targetVar: pGrp.varName,
+secVar: sGrp.varName,
+secProp: prevSize,
+expiresAt: Date.now() + 6000
+};
+setNoticeContent(noticeEl, stockNotice.cls, stockNotice.text, stockNotice.alts, stockNotice.targetVar, stockNotice.secVar, stockNotice.secProp);
+isUpdatingStock = false;
+sGrp.options[fi].el.click();
+switched = true;
+break;
+}
+}
+if (!switched) {
+for (var ci = 0; ci < pGrp.options.length; ci++) {
+if (getPropTotalQty(variants, pGrp.varName, pGrp.options[ci].propName) > 0) {
+isUpdatingStock = false;
+pGrp.options[ci].el.click();
+break;
+}
+}
+}
+} else {
+var singleGrp = groups[0];
+for (var si = 0; si < singleGrp.options.length; si++) {
+var sm = {};
+sm[singleGrp.varName] = singleGrp.options[si].propName;
+if (getComboQty(variants, sm) > 0) {
+isUpdatingStock = false;
+singleGrp.options[si].el.click();
+break;
+}
+}
+}
+} finally {
+autoFixingStock = false;
+}
+return;
+}
+
+if (stockNotice && Date.now() < stockNotice.expiresAt) {
+setNoticeContent(noticeEl, stockNotice.cls, stockNotice.text, stockNotice.alts, stockNotice.targetVar, stockNotice.secVar, stockNotice.secProp);
+} else {
+stockNotice = null;
+if (comboQty === 1) {
+setNoticeContent(noticeEl, 'stiky-sn-show stiky-sn-urgent', '🔥 آخر قطعة متبقية من هذا الاختيار!', null);
+} else if (comboQty === 2) {
+setNoticeContent(noticeEl, 'stiky-sn-show stiky-sn-low', '⚡ باقي قطعتين فقط من هذا الاختيار', null);
+} else if (comboQty === 3) {
+setNoticeContent(noticeEl, 'stiky-sn-show stiky-sn-low', '⚡ باقي 3 قطع فقط من هذا الاختيار', null);
+} else {
+setNoticeContent(noticeEl, '', '', null);
+}
+}
+} finally {
+isUpdatingStock = false;
+}
+}
 function onScroll() {
 document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16);
 }
@@ -353,12 +894,14 @@ buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
 injectCheckoutHelpers();
+syncStockEngine();
 onScroll();
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
 else run();
 var obs = new MutationObserver(function () {
+if (isUpdatingStock) return;
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
@@ -367,6 +910,7 @@ buildHome();
 cleanEmptyDemoBlocks();
 enhanceFooter();
 injectCheckoutHelpers();
+syncStockEngine();
 });
 if (document.body) obs.observe(document.body, { childList: true, subtree: true });
 })();

@@ -34,6 +34,14 @@ This folder holds the finalized, locked **STIKY** product landing page templates
   - Buy button text: `"تأكيد الطلب — الدفع عند الاستلام"`.
   - Convert size dropdowns to one-tap buttons (`type: "buttons"`).
   - Set `show_landing_in_same_page: true` and `is_reviews_enabled: false` (unless real reviews exist).
+- **Locked Automatic Stock Standard (`stiky-final.js` / `stiky-final.css` `v13.0+`):**
+  - ALWAYS enable both `track_stock: true` and `disable_orders_for_no_stock: true` on every product in EasyOrders.
+  - **NEVER hardcode `:nth-child()` out-of-stock hiding CSS** inside individual product LP HTML files.
+  - The global storefront theme (`v13.0+`) automatically reads live per-variant quantities (`variants[].quantity`) from `__NEXT_DATA__` / `/_next/data/<buildId>/products/<slug>.json`:
+    - `qty === 0`: option stays visible, faded + diagonal slash + `⊘`, unclickable, with clickable alternative-color suggestion chips if that size exists in another color.
+    - Color missing the selected size: faded `⊘` cue; switching to it auto-selects the first available size in that color.
+    - `1–3` pieces left: live scarcity notice (`🔥 آخر قطعة!` / `⚡ باقي قطعتين!` / `⚡ باقي 3 قطع!`) and subtle dot indicator.
+    - Whole product `0`: checkout button disabled with `"نفدت الكمية حالياً"`.
 - **CRITICAL EasyOrders API Safety Rule:**
   - `PATCH /api/v1/external-apps/products/:id` behaves like a **full replacement** — omitting `categories`, `variations`, or `variants` wipes them to `[]`!
   - ALWAYS `GET` & backup the full product JSON first, and ALWAYS include full `categories`, `variations`, and `variants` (preserving `id`, `price`, `sale_price`, `quantity`, `taager_code`, `expense`, `variation_props`) on every `PATCH`.
