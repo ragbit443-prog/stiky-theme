@@ -1,0 +1,33 @@
+name: Sync Vendoor Stock to EasyOrders
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-vendoor-stock
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync-stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Vendoor -> EasyOrders stock sync
+        env:
+          EASYORDERS_API_KEY: ${{ secrets.EASYORDERS_API_KEY }}
+          VENDOOR_LOGIN: ${{ secrets.VENDOOR_LOGIN }}
+          VENDOOR_PASSWORD: ${{ secrets.VENDOOR_PASSWORD }}
+        run: python3 scripts/sync_vendoor_stock.py
