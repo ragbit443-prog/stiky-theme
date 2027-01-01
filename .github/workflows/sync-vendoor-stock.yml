@@ -30,4 +30,8 @@ jobs:
           EASYORDERS_API_KEY: ${{ secrets.EASYORDERS_API_KEY }}
           VENDOOR_LOGIN: ${{ secrets.VENDOOR_LOGIN }}
           VENDOOR_PASSWORD: ${{ secrets.VENDOOR_PASSWORD }}
+          OWNER_WHATSAPP: ${{ secrets.OWNER_WHATSAPP }}
+          GREENAPI_ID: ${{ secrets.GREENAPI_ID }}
+          GREENAPI_TOKEN: ${{ secrets.GREENAPI_TOKEN }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
         run: python3 scripts/sync_vendoor_stock.py

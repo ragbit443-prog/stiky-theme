@@ -353,6 +353,44 @@ def sanitize_full_product(product, updated_variants, new_total):
     return payload
 
 
+def send_owner_whatsapp(alerts):
+    """Send owner-only WhatsApp stock alerts via Green-API (or CallMeBot fallback)."""
+    if not alerts:
+        return
+    owner = re.sub(r"[^\d]", "", os.environ.get("OWNER_WHATSAPP") or "")
+    green_id = (os.environ.get("GREENAPI_ID") or "").strip()
+    green_token = (os.environ.get("GREENAPI_TOKEN") or "").strip()
+    callmebot_key = (os.environ.get("CALLMEBOT_APIKEY") or "").strip()
+
+    if not owner or (not (green_id and green_token) and not callmebot_key):
+        print("[INFO] WhatsApp alert skipped (OWNER_WHATSAPP / provider secret not configured yet)")
+        return
+
+    msg = "📦 تنبيه مخزون STIKY (فيندور ← إيزي أوردر)\n" + "\n".join(alerts)
+    try:
+        if green_id and green_token:
+            url = f"https://api.green-api.com/waInstance{green_id}/sendMessage/{green_token}"
+            data = json.dumps({"chatId": f"{owner}@c.us", "message": msg}).encode("utf-8")
+            req = urllib.request.Request(
+                url,
+                data=data,
+                method="POST",
+                headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                resp.read()
+                print(f"[OK] Owner WhatsApp alert sent via Green-API (HTTP {resp.status})")
+        elif callmebot_key:
+            qs = urllib.parse.urlencode({"phone": owner, "text": msg, "apikey": callmebot_key})
+            url = f"https://api.callmebot.com/whatsapp.php?{qs}"
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                resp.read()
+                print(f"[OK] Owner WhatsApp alert sent via CallMeBot (HTTP {resp.status})")
+    except Exception as e:
+        print(f"[WARN] Owner WhatsApp alert failed (sync unaffected): {e}")
+
+
 def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=False):
     pid = summary_prod["id"]
     _, product = eo_request(api_key, f"/products/{pid}")
@@ -360,12 +398,13 @@ def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=Fal
     vid, parsed, err = resolve_vendoor_product(opener, product)
     if err:
         print(f"[SKIP] {name} ({pid}): {err}")
-        return 0, 0, False
+        return 0, 0, False, []
 
     variants = product.get("variants") or []
     old_total = sum(int(v.get("quantity") or 0) for v in variants) if variants else int(product.get("quantity") or 0)
 
     changes = []
+    alerts = []
     unmatched = []
     new_variants_copy = [dict(v) for v in variants]
 
@@ -380,6 +419,10 @@ def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=Fal
             if old_qty != new_qty:
                 changes.append((idx, v, label, old_qty, new_qty))
                 new_variants_copy[idx]["quantity"] = new_qty
+                if old_qty > 0 and new_qty == 0:
+                    alerts.append(f"🔴 نفد: {name} ({label})")
+                elif old_qty > 2 and 1 <= new_qty <= 2:
+                    alerts.append(f"🟠 قرب يخلص: {name} ({label}) — باقي {new_qty}")
         new_total = sum(int(v.get("quantity") or 0) for v in new_variants_copy)
     else:
         if parsed["total"] is not None and int(product.get("quantity") or 0) != parsed["total"]:
@@ -388,19 +431,22 @@ def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=Fal
         else:
             new_total = old_total
 
+    if old_total >= 10 and new_total < 10:
+        alerts.append(f"⚠️ مخزون منخفض: {name} — الإجمالي {new_total} قطعة فقط")
+
     print(f"\n=== {name} | Vendoor #{vid} ({parsed['title']}) ===")
     if unmatched:
         print(f"  [WARN] Unmatched variants (left untouched): {unmatched}")
     if not changes and int(product.get("quantity") or 0) == new_total and not force_refresh:
         print(f"  [OK] Already in sync (total: {new_total})")
-        return 1, 0, False
+        return 1, 0, False, []
 
     for _, _, label, old_q, new_q in changes:
         print(f"  [DIFF] {label}: {old_q} -> {new_q}")
     print(f"  [TOTAL] {old_total} -> {new_total}" + (" (force_refresh)" if (force_refresh and not changes) else ""))
 
     if dry_run:
-        return 1, len(changes), False
+        return 1, len(changes), False, alerts
 
     # Use 1 full-product-preserving PATCH per product so EasyOrders immediately
     # invalidates its Next.js SSR/CDN cache and we avoid HTTP 429 bursts.
@@ -408,7 +454,7 @@ def sync_product(api_key, opener, summary_prod, dry_run=False, force_refresh=Fal
     eo_request(api_key, f"/products/{pid}", method="PATCH", payload=payload)
     print(f"  [UPDATED full-product safe PATCH + SSR cache refreshed] total -> {new_total}")
 
-    return 1, len(changes), False
+    return 1, len(changes), False, alerts
 
 
 def main():
@@ -428,18 +474,27 @@ def main():
     checked = 0
     updated = 0
     errors = 0
+    all_alerts = []
     for prod in products:
         try:
-            c, u, has_err = sync_product(eo_key, opener, prod, dry_run=dry_run, force_refresh=force_refresh)
+            c, u, has_err, prod_alerts = sync_product(eo_key, opener, prod, dry_run=dry_run, force_refresh=force_refresh)
             checked += c
             updated += u
             if has_err:
                 errors += 1
+            all_alerts.extend(prod_alerts)
         except Exception as e:
             errors += 1
             print(f"[ERROR] {prod.get('name') or prod.get('id')}: {e}")
 
-    print(f"\nSUMMARY: products_checked={checked}, variants_updated={updated}, errors={errors}")
+    if all_alerts:
+        print(f"\n[ALERTS] {len(all_alerts)} owner alert(s) triggered:")
+        for a in all_alerts:
+            print("  " + a)
+        if not dry_run:
+            send_owner_whatsapp(all_alerts)
+
+    print(f"\nSUMMARY: products_checked={checked}, variants_updated={updated}, errors={errors}, alerts={len(all_alerts)}")
     if errors > 0:
         sys.exit(1)
 
