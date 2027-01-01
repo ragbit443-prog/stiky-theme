@@ -346,8 +346,9 @@ bar.innerHTML =
 '<div class="stiky-trust-pill">متاح الاستبدال والاسترجاع</div>';
 form.appendChild(bar);
 }
+var hasLpBar = Boolean(document.querySelector('.slp-mbar, .s8-mbar, .stiky-lp'));
 var mb = document.getElementById('stiky-mobile-bar');
-if (form && !isCheckoutPage && !mb) {
+if (form && !isCheckoutPage && !hasLpBar && !mb) {
 mb = document.createElement('div');
 mb.id = 'stiky-mobile-bar';
 mb.setAttribute('dir', 'rtl');
@@ -359,7 +360,7 @@ mb.querySelector('button').addEventListener('click', function () {
 form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 document.body.appendChild(mb);
-} else if ((!form || isCheckoutPage) && mb) {
+} else if ((!form || isCheckoutPage || hasLpBar) && mb) {
 mb.remove();
 }
 }
@@ -375,6 +376,7 @@ var lastAutoFixKey = '';
 var lastAutoFixAt = 0;
 var lastStockState = { active: false, total: 1, combo: 1 };
 var stockCtx = null;
+var lastStockRunSig = '';
 
 function pauseObs() {
 if (obs) {
@@ -704,6 +706,7 @@ secVar: secVar,
 secProp: secProp,
 expiresAt: Date.now() + 6000
 };
+lastStockRunSig = '';
 var noticeEl = document.getElementById('stiky-stock-notice');
 if (noticeEl) {
 isUpdatingStock = true;
@@ -747,12 +750,14 @@ var oldNotice = document.getElementById('stiky-stock-notice');
 if (oldNotice) oldNotice.remove();
 lastStockState = { active: false, total: 1, combo: 1 };
 stockCtx = null;
+lastStockRunSig = '';
 return;
 }
 var product = getProductData(slug);
 if (!product || (!product.track_stock && !product.disable_orders_for_no_stock)) {
 lastStockState = { active: false, total: 1, combo: 1 };
 stockCtx = null;
+lastStockRunSig = '';
 return;
 }
 var root = document.getElementById('product-id') || document.querySelector('.product_form_checkout');
@@ -771,6 +776,21 @@ var comboQty = getComboQty(variants, selMap);
 
 stockCtx = { groups: groups, variants: variants, total: totalQty };
 lastStockState = { active: true, total: totalQty, combo: comboQty };
+
+var activeNoticeText = (stockNotice && Date.now() < stockNotice.expiresAt) ? stockNotice.text : '';
+var selParts = [];
+var allTagged = true;
+for (var sg = 0; sg < groups.length; sg++) {
+selParts.push(groups[sg].selectedProp);
+for (var so = 0; so < groups[sg].options.length; so++) {
+if (!groups[sg].options[so].el.getAttribute('data-stiky-var')) allTagged = false;
+}
+}
+var runSig = slug + '|' + totalQty + '|' + comboQty + '|' + selParts.join(',') + '|' + activeNoticeText + '|' + (document.getElementById('stiky-sel-summary') ? '1' : '0') + '|' + (document.getElementById('stiky-stock-notice') ? '1' : '0');
+if (allTagged && runSig === lastStockRunSig && comboQty > 0) {
+return;
+}
+lastStockRunSig = runSig;
 
 var noticeEl = ensureNoticeEl(groups[groups.length - 1].rg);
 
@@ -961,15 +981,22 @@ var PROFILE_KEY = 'stiky_cod_profile_v1';
 var PROFILE_FIELDS = ['full_name', 'phone', 'government', 'address'];
 var lastHeavyPath = '';
 var heavyPasses = 0;
+var profileCache = null;
 
 function readProfile() {
+if (profileCache) return profileCache;
 try {
 var raw = window.localStorage ? window.localStorage.getItem(PROFILE_KEY) : null;
-if (!raw) return {};
+if (!raw) {
+profileCache = {};
+return profileCache;
+}
 var parsed = JSON.parse(raw);
-return parsed && typeof parsed === 'object' ? parsed : {};
+profileCache = parsed && typeof parsed === 'object' ? parsed : {};
+return profileCache;
 } catch (e) {
-return {};
+profileCache = {};
+return profileCache;
 }
 }
 function saveProfileField(name, val) {
@@ -978,6 +1005,7 @@ if (!window.localStorage) return;
 var clean = String(val || '').trim();
 if (!clean) return;
 var prof = readProfile();
+if (prof[name] === clean) return;
 prof[name] = clean;
 window.localStorage.setItem(PROFILE_KEY, JSON.stringify(prof));
 } catch (e) {}
@@ -1023,38 +1051,6 @@ return out;
 function isValidEgPhone(val) {
 return /^01[0125]\d{8}$/.test(String(val || ''));
 }
-function updatePhoneHint(inputEl, forceShowError) {
-var parent = inputEl.parentElement;
-if (!parent) return;
-var hint = parent.querySelector ? parent.querySelector('.stiky-phone-hint') : null;
-if (!hint) {
-hint = document.createElement('div');
-hint.className = 'stiky-phone-hint';
-hint.setAttribute('aria-live', 'polite');
-if (parent.appendChild) parent.appendChild(hint);
-}
-var val = String(inputEl.value || '').trim();
-if (!val) {
-if (forceShowError) {
-hint.className = 'stiky-phone-hint stiky-ph-err';
-hint.textContent = '⚠️ أدخل 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015';
-} else {
-hint.className = 'stiky-phone-hint';
-hint.textContent = '';
-}
-return;
-}
-if (isValidEgPhone(val)) {
-hint.className = 'stiky-phone-hint stiky-ph-ok';
-hint.textContent = '✓ رقم موبايل مصري صحيح';
-} else if (forceShowError || val.length >= 4) {
-hint.className = 'stiky-phone-hint stiky-ph-err';
-hint.textContent = '⚠️ أدخل 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015';
-} else {
-hint.className = 'stiky-phone-hint';
-hint.textContent = '';
-}
-}
 function bindGovAutocomplete() {
 var govInputs = document.querySelectorAll('#product-id input[name="government"], .product_form_checkout input[name="government"], .checkout_form input[name="government"], input[name="government"]');
 if (!govInputs.length) return;
@@ -1085,7 +1081,7 @@ if (el.getAttribute('autocomplete') !== 'tel') el.setAttribute('autocomplete', '
 if (el.getAttribute('data-stiky-phone-bound') === '1') return;
 el.setAttribute('data-stiky-phone-bound', '1');
 var guard = false;
-function syncPhone(forceErr) {
+function syncPhone(shouldSave) {
 if (guard) return;
 var raw = String(el.value || '');
 var norm = normalizeEgPhone(raw);
@@ -1093,30 +1089,13 @@ if (norm !== raw) {
 guard = true;
 try { setReactInputValue(el, norm); } finally { guard = false; }
 }
-updatePhoneHint(el, forceErr);
-if (isValidEgPhone(norm)) saveProfileField('phone', norm);
+if (shouldSave && isValidEgPhone(norm)) saveProfileField('phone', norm);
 }
 el.addEventListener('input', function () { syncPhone(false); });
+el.addEventListener('change', function () { syncPhone(true); });
 el.addEventListener('blur', function () {
 if (String(el.value || '').trim()) syncPhone(true);
 });
-var form = el.closest ? el.closest('form') : null;
-if (form && form.getAttribute('data-stiky-submit-bound') !== '1') {
-form.setAttribute('data-stiky-submit-bound', '1');
-form.addEventListener('submit', function (e) {
-var pEl = form.querySelector('input[name="phone"], input[type="tel"]');
-if (!pEl) return;
-var norm = normalizeEgPhone(pEl.value || '');
-if (norm !== String(pEl.value || '')) setReactInputValue(pEl, norm);
-if (!isValidEgPhone(norm)) {
-updatePhoneHint(pEl, true);
-e.preventDefault();
-e.stopPropagation();
-if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-if (typeof pEl.focus === 'function') pEl.focus();
-}
-}, true);
-}
 if (String(el.value || '').trim()) syncPhone(false);
 })(phones[i]);
 }
@@ -1136,7 +1115,6 @@ el.setAttribute('data-stiky-autofilled', '1');
 var saved = prof[field];
 if (saved && !String(el.value || '').trim()) {
 setReactInputValue(el, saved);
-if (field === 'phone') updatePhoneHint(el, false);
 }
 }
 if (el.getAttribute('data-stiky-save-bound') === '1') return;
@@ -1149,8 +1127,8 @@ if (!isValidEgPhone(v)) return;
 }
 if (v) saveProfileField(field, v);
 };
-el.addEventListener('input', saveHandler);
 el.addEventListener('change', saveHandler);
+el.addEventListener('blur', saveHandler);
 })(PROFILE_FIELDS[i]);
 }
 }
@@ -1201,8 +1179,12 @@ txt.textContent = label;
 existing.appendChild(dot);
 existing.appendChild(txt);
 }
+var lastScrolled = null;
 function onScroll() {
-document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16);
+var scrolled = window.scrollY > 16;
+if (scrolled === lastScrolled) return;
+lastScrolled = scrolled;
+document.documentElement.classList.toggle('stiky-scrolled', scrolled);
 }
 function run() {
 pauseObs();
@@ -1235,7 +1217,9 @@ resumeObs();
 window.addEventListener('scroll', onScroll, { passive: true });
 obs = new MutationObserver(function () {
 if (isUpdatingStock) return;
-scheduleRun(120);
+var ae = document.activeElement;
+if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+scheduleRun(180);
 });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
 else run();
