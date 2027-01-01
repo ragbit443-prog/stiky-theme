@@ -1365,36 +1365,43 @@ var ae = document.activeElement;
 if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
 scheduleRun(180);
 });
-function isNextHydrated() {
-var root = document.getElementById('__next');
-if (!root) return true;
-var targets = [root, root.firstElementChild];
-for (var i = 0; i < targets.length; i++) {
-var t = targets[i];
-if (!t) continue;
-var keys = Object.keys(t);
+function hasReactProps(el) {
+if (!el) return false;
+var keys = Object.keys(el);
 for (var k = 0; k < keys.length; k++) {
-if (keys[k].indexOf('__reactContainer$') === 0 || keys[k].indexOf('__reactFiber$') === 0) return true;
-}
+if (keys[k].indexOf('__reactProps$') === 0) return true;
 }
 return false;
 }
+function isNextHydrated() {
+var root = document.getElementById('__next');
+if (!root) return true;
+var probe = document.querySelector('footer') || document.querySelector('#product-id') || document.querySelector('header') || document.querySelector('main');
+if (!probe) return false;
+return hasReactProps(probe);
+}
 function bootAfterHydration() {
-if (!document.getElementById('__next') || isNextHydrated()) {
+if (!document.getElementById('__next')) {
 run();
 return;
 }
+var started = false;
 var tries = 0;
-var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
-function step() {
-if (isNextHydrated() || tries >= 6) {
-run();
+function launch() {
+if (started) return;
+started = true;
+setTimeout(function () { run(); }, 30);
+}
+function poll() {
+if (started) return;
+if (isNextHydrated() || tries >= 60) {
+launch();
 return;
 }
 tries++;
-raf(step);
+setTimeout(poll, 50);
 }
-raf(step);
+poll();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAfterHydration);
 else bootAfterHydration();
