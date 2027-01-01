@@ -1299,6 +1299,34 @@ if (scrolled === lastScrolled) return;
 lastScrolled = scrolled;
 document.documentElement.classList.toggle('stiky-scrolled', scrolled);
 }
+var buyJumpBound = false;
+function bindBuyJumpLinks() {
+if (buyJumpBound) return;
+buyJumpBound = true;
+document.addEventListener('click', function (e) {
+var t = e && e.target;
+if (!t || typeof t.closest !== 'function') return;
+var link = t.closest('a[href="#stiky-buy"], a[href="#s8-buy"], a[href="#checkout-form"]');
+if (!link) return;
+var root = document.getElementById('product-id') || document;
+var rg = root.querySelector('[role="radiogroup"]');
+var form = root.querySelector('.product_form_checkout, .checkout_form');
+var buyBtn = root.querySelector('.form_checkout_btn, .checkout_btn');
+var target = (rg && rg.parentElement) || rg || form || buyBtn;
+if (!target) return;
+e.preventDefault();
+if (typeof target.getBoundingClientRect === 'function' && typeof window.scrollTo === 'function') {
+var topY = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 14;
+try {
+window.scrollTo({ top: Math.max(0, topY), behavior: 'smooth' });
+} catch (err) {
+window.scrollTo(0, Math.max(0, topY));
+}
+} else if (typeof target.scrollIntoView === 'function') {
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+}, true);
+}
 function run() {
 pauseObs();
 try {
@@ -1320,6 +1348,7 @@ enhanceFooter();
 injectCheckoutHelpers();
 enhanceCheckoutCartDelete();
 bindMobileBarSmartHide();
+bindBuyJumpLinks();
 bindGovAutocomplete();
 bindPhoneGuard();
 bindCustomerAutofill();
@@ -1351,15 +1380,15 @@ if (keys[k].indexOf('__reactContainer$') === 0 || keys[k].indexOf('__reactFiber$
 return false;
 }
 function bootAfterHydration() {
-if (!document.getElementById('__next')) {
+if (!document.getElementById('__next') || isNextHydrated()) {
 run();
 return;
 }
 var tries = 0;
 var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
 function step() {
-if (isNextHydrated() || tries >= 15) {
-raf(function () { run(); });
+if (isNextHydrated() || tries >= 6) {
+run();
 return;
 }
 tries++;
