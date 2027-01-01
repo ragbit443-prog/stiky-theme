@@ -347,8 +347,30 @@ var stockNotice = null;
 var stockBlockerBound = false;
 var isUpdatingStock = false;
 var autoFixingStock = false;
+var obs = null;
+var runTimer = null;
+var lastAutoFixKey = '';
+var lastAutoFixAt = 0;
 var lastStockState = { active: false, total: 1, combo: 1 };
 var stockCtx = null;
+
+function pauseObs() {
+if (obs) {
+try { obs.disconnect(); obs.takeRecords(); } catch (e) {}
+}
+}
+function resumeObs() {
+if (obs && document.body) {
+try { obs.observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+}
+}
+function scheduleRun(delay) {
+if (runTimer) clearTimeout(runTimer);
+runTimer = setTimeout(function () {
+runTimer = null;
+run();
+}, typeof delay === 'number' ? delay : 90);
+}
 
 function getProductSlug() {
 var m = (window.location.pathname || '').match(/^\/products\/([^/?#]+)/);
@@ -462,6 +484,9 @@ out.push(pv);
 return out;
 }
 function setNoticeContent(noticeEl, cls, text, alts, targetVar, targetSecondaryVar, targetSecondaryProp) {
+var sig = (cls || '') + '|' + (text || '') + '|' + (alts ? alts.join(',') : '') + '|' + (targetVar || '') + '|' + (targetSecondaryVar || '') + '|' + (targetSecondaryProp || '');
+if (noticeEl.getAttribute('data-stiky-sig') === sig) return;
+noticeEl.setAttribute('data-stiky-sig', sig);
 noticeEl.className = cls;
 while (noticeEl.firstChild) noticeEl.removeChild(noticeEl.firstChild);
 if (!cls) return;
@@ -660,10 +685,12 @@ expiresAt: Date.now() + 6000
 var noticeEl = document.getElementById('stiky-stock-notice');
 if (noticeEl) {
 isUpdatingStock = true;
+pauseObs();
 try {
 setNoticeContent(noticeEl, stockNotice.cls, stockNotice.text, stockNotice.alts, stockNotice.targetVar, stockNotice.secVar, stockNotice.secProp);
 } finally {
 isUpdatingStock = false;
+resumeObs();
 }
 }
 return;
@@ -680,6 +707,11 @@ if (e.stopImmediatePropagation) e.stopImmediatePropagation();
 }
 }
 document.addEventListener('click', handleBlocked, true);
+document.addEventListener('click', function (e) {
+if (!autoFixingStock && e.target && typeof e.target.closest === 'function' && e.target.closest('[role="radio"]')) {
+scheduleRun(50);
+}
+}, false);
 document.addEventListener('keydown', function (e) {
 if (e.key === 'Enter' || e.key === ' ') handleBlocked(e);
 }, true);
@@ -806,6 +838,12 @@ el.removeAttribute('title');
 }
 
 if (comboQty <= 0 && !autoFixingStock) {
+var fixKey = slug + '|' + (groups[0] ? groups[0].selectedProp : '') + '|' + (groups[1] ? groups[1].selectedProp : '');
+if (fixKey === lastAutoFixKey && (Date.now() - lastAutoFixAt) < 1500) {
+return;
+}
+lastAutoFixKey = fixKey;
+lastAutoFixAt = Date.now();
 autoFixingStock = true;
 try {
 if (groups.length >= 2) {
@@ -832,7 +870,9 @@ expiresAt: Date.now() + 6000
 };
 setNoticeContent(noticeEl, stockNotice.cls, stockNotice.text, stockNotice.alts, stockNotice.targetVar, stockNotice.secVar, stockNotice.secProp);
 isUpdatingStock = false;
+resumeObs();
 sGrp.options[fi].el.click();
+scheduleRun(60);
 switched = true;
 break;
 }
@@ -841,7 +881,9 @@ if (!switched) {
 for (var ci = 0; ci < pGrp.options.length; ci++) {
 if (getPropTotalQty(variants, pGrp.varName, pGrp.options[ci].propName) > 0) {
 isUpdatingStock = false;
+resumeObs();
 pGrp.options[ci].el.click();
+scheduleRun(60);
 break;
 }
 }
@@ -853,7 +895,9 @@ var sm = {};
 sm[singleGrp.varName] = singleGrp.options[si].propName;
 if (getComboQty(variants, sm) > 0) {
 isUpdatingStock = false;
+resumeObs();
 singleGrp.options[si].el.click();
+scheduleRun(60);
 break;
 }
 }
@@ -886,6 +930,8 @@ function onScroll() {
 document.documentElement.classList.toggle('stiky-scrolled', window.scrollY > 16);
 }
 function run() {
+pauseObs();
+try {
 cleanStrayLegacy();
 syncBrand();
 cleanHeaderPolicies();
@@ -896,21 +942,15 @@ enhanceFooter();
 injectCheckoutHelpers();
 syncStockEngine();
 onScroll();
+} finally {
+resumeObs();
+}
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-else run();
-var obs = new MutationObserver(function () {
+obs = new MutationObserver(function () {
 if (isUpdatingStock) return;
-cleanStrayLegacy();
-syncBrand();
-cleanHeaderPolicies();
-cleanCartAndTabs();
-buildHome();
-cleanEmptyDemoBlocks();
-enhanceFooter();
-injectCheckoutHelpers();
-syncStockEngine();
+scheduleRun(90);
 });
-if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
+else run();
 })();
