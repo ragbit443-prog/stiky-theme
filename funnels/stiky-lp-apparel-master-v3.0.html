@@ -113,6 +113,11 @@
 .stiky-ap .sap-fit-res div b{display:block;font-size:13px;color:#141312}
 .stiky-ap .sap-fit-res div span{display:block;font-size:11.8px;color:#655F59;font-weight:700;margin-top:1px}
 
+.stiky-ap .sap-matlist{list-style:none;margin:0 0 14px;padding:10px 12px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:13px;display:grid;gap:7px}
+.stiky-ap .sap-matlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.6px;line-height:1.45;padding-bottom:6px;border-bottom:1px dashed #E5DFD7}
+.stiky-ap .sap-matlist li:last-child{padding-bottom:0;border-bottom:0}
+.stiky-ap .sap-matlist span{color:#655F59;font-weight:700;flex-shrink:0}
+.stiky-ap .sap-matlist b{color:#141312;font-weight:800;text-align:left}
 .stiky-ap .sap-meters{display:grid;gap:12px;margin-bottom:16px}
 .stiky-ap .sap-m-top{display:flex;justify-content:space-between;font-size:12.6px;font-weight:800;margin-bottom:5px}
 .stiky-ap .sap-m-top span{color:#5D5751}
@@ -338,7 +343,12 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       </div>
 
       <div class="sap-card">
-        <div class="sap-chd"><h3>إحساس الخامة والعناية</h3><span class="sap-tag">[[FABRIC_BADGE]]</span></div>
+        <div class="sap-chd"><h3>الخامة والمواصفات والعناية</h3><span class="sap-tag">[[FABRIC_BADGE]]</span></div>
+        <ul class="sap-matlist">
+          <li><span>الخامة الأساسية</span><b>[[MAT_1]]</b></li>
+          <li><span>المعالجة والثبات</span><b>[[MAT_2]]</b></li>
+          <li><span>التقفيل والتفاصيل</span><b>[[MAT_3]]</b></li>
+        </ul>
         <div class="sap-meters">
           <div><div class="sap-m-top"><span>التهوية والراحة في اللبس</span><b>[[M1_TXT]]</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:[[M1_PCT]]"></div></div></div>
           <div><div class="sap-m-top"><span>النعومة والستر وعدم الشفافية</span><b>[[M2_TXT]]</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:[[M2_PCT]]"></div></div></div>

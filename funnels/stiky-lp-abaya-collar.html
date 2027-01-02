@@ -113,6 +113,11 @@
 .stiky-ap .sap-fit-res div b{display:block;font-size:13px;color:#141312}
 .stiky-ap .sap-fit-res div span{display:block;font-size:11.8px;color:#655F59;font-weight:700;margin-top:1px}
 
+.stiky-ap .sap-matlist{list-style:none;margin:0 0 14px;padding:10px 12px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:13px;display:grid;gap:7px}
+.stiky-ap .sap-matlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.6px;line-height:1.45;padding-bottom:6px;border-bottom:1px dashed #E5DFD7}
+.stiky-ap .sap-matlist li:last-child{padding-bottom:0;border-bottom:0}
+.stiky-ap .sap-matlist span{color:#655F59;font-weight:700;flex-shrink:0}
+.stiky-ap .sap-matlist b{color:#141312;font-weight:800;text-align:left}
 .stiky-ap .sap-meters{display:grid;gap:12px;margin-bottom:16px}
 .stiky-ap .sap-m-top{display:flex;justify-content:space-between;font-size:12.6px;font-weight:800;margin-bottom:5px}
 .stiky-ap .sap-m-top span{color:#5D5751}
@@ -184,10 +189,10 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
 }
 
 /* Portrait 4:5 Color Preview Above Native EasyOrders Swatches */
-#product-id [role="radiogroup"]:has(.color_variation)::before{content:"";display:block;width:180px;height:225px;max-width:100%;margin:0 0 12px;border-radius:16px;border:1.5px solid #EAE5DE;background-color:#fff;background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg");background-position:top center;background-repeat:no-repeat;background-size:cover;box-shadow:0 8px 20px rgba(20,19,18,.08);transition:background-image .18s ease}
-#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(24, 24, 24)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg")}
-#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(247, 247, 245)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg")}
-#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(216, 203, 184)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg")}
+#product-id [role="radiogroup"]:has(.color_variation)::before{content:"";display:block;width:180px;height:225px;max-width:100%;margin:0 0 12px;border-radius:16px;border:1.5px solid #EAE5DE;background-color:#fff;background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg");background-position:top center;background-repeat:no-repeat;background-size:cover;box-shadow:0 8px 20px rgba(20,19,18,.08);transition:background-image .18s ease}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(24, 24, 24)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(247, 247, 245)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="rgb(216, 203, 184)"])::before{background-image:url("https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg")}
 @media(max-width:767px){#product-id [role="radiogroup"]:has(.color_variation)::before{width:200px;height:250px;margin:0 auto 12px}}
 .stiky-ap summary:focus{outline:none}
 .stiky-ap summary:focus-visible{outline:2px solid #FF5A1F;outline-offset:-2px}
@@ -212,28 +217,28 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           </label>
           <div class="sap-track" id="sap-track">
             <div class="sap-slide" id="sap-p1">
-              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="eager" />
+              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="eager" />
               <span class="sap-cap">1 / 4 — الأسود</span>
               <span class="sap-swipe-hint">اسحب الصورة ↔</span>
               <a href="#sap-p4" class="sap-nav sap-prev" data-sap-goto="3" aria-label="الصورة السابقة">›</a>
               <a href="#sap-p2" class="sap-nav sap-next" data-sap-goto="1" aria-label="الصورة التالية">‹</a>
             </div>
             <div class="sap-slide" id="sap-p2">
-              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="eager" />
+              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="eager" />
               <span class="sap-cap">2 / 4 — الأبيض</span>
               <span class="sap-swipe-hint">اسحب الصورة ↔</span>
               <a href="#sap-p1" class="sap-nav sap-prev" data-sap-goto="0" aria-label="الصورة السابقة">›</a>
               <a href="#sap-p3" class="sap-nav sap-next" data-sap-goto="2" aria-label="الصورة التالية">‹</a>
             </div>
             <div class="sap-slide" id="sap-p3">
-              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="eager" />
+              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="eager" />
               <span class="sap-cap">3 / 4 — البيج</span>
               <span class="sap-swipe-hint">اسحب الصورة ↔</span>
               <a href="#sap-p2" class="sap-nav sap-prev" data-sap-goto="1" aria-label="الصورة السابقة">›</a>
               <a href="#sap-p4" class="sap-nav sap-next" data-sap-goto="3" aria-label="الصورة التالية">‹</a>
             </div>
             <div class="sap-slide" id="sap-p4">
-              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="eager" />
+              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="eager" />
               <span class="sap-cap">4 / 4 — تفاصيل التطريز</span>
               <span class="sap-swipe-hint">اسحب الصورة ↔</span>
               <a href="#sap-p3" class="sap-nav sap-prev" data-sap-goto="2" aria-label="الصورة السابقة">›</a>
@@ -242,17 +247,17 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           </div>
         </div>
         <div class="sap-thumbs">
-          <a href="#sap-p1" class="sap-th" data-sap-goto="0"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="الأسود" /><span>الأسود</span></a>
-          <a href="#sap-p2" class="sap-th" data-sap-goto="1"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg" alt="الأبيض" /><span>الأبيض</span></a>
-          <a href="#sap-p3" class="sap-th" data-sap-goto="2"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg" alt="البيج" /><span>البيج</span></a>
-          <a href="#sap-p4" class="sap-th" data-sap-goto="3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="تفاصيل التطريز" /><span>تفاصيل التطريز</span></a>
+          <a href="#sap-p1" class="sap-th" data-sap-goto="0"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg" alt="الأسود" /><span>الأسود</span></a>
+          <a href="#sap-p2" class="sap-th" data-sap-goto="1"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg" alt="الأبيض" /><span>الأبيض</span></a>
+          <a href="#sap-p3" class="sap-th" data-sap-goto="2"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg" alt="البيج" /><span>البيج</span></a>
+          <a href="#sap-p4" class="sap-th" data-sap-goto="3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/details.jpg" alt="تفاصيل التطريز" /><span>تفاصيل التطريز</span></a>
         </div>
       </div>
 
       <div class="sap-copy">
         <span class="sap-kicker">تشكيلة STIKY للملابس الرجالي</span>
         <h2 class="sap-title">عباية رجالي بتطريز فيرساتشي</h2>
-        <p class="sap-lead">قطن بوبلين مستورد 100% بوقفة شيك وخامة طرية ومريحة — معالجة ضد الوبر والانكماش بلون ثابت.</p>
+        <p class="sap-lead">مصنوعة من قطن بوبلين مستورد 100% — ناعمة وطرية على الجسم، معالجة ضد الوبر والانكماش بلون ثابت.</p>
         <div class="sap-meta-bar">
           <div class="sap-meta-grp">
             <span class="sap-meta-lbl">الألوان:</span>
@@ -312,10 +317,10 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       <span class="sap-hsub">تصوير حقيقي 100% من نفس القطعة اللي بتوصلك</span>
     </div>
     <div class="sap-lookgrid">
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="lazy" /><figcaption><b>الأسود</b><span>فخامة للمناسبات مع تطريز بارز</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="lazy" /><figcaption><b>الأبيض</b><span>ناصع وشيك لصلاة الجمعة والصيف</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="lazy" /><figcaption><b>البيج</b><span>لون هادي راقي للعزومات</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="lazy" /><figcaption><b>تفاصيل التطريز</b><span>ياقة بسوستة عملية وتطريز الأساور</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="lazy" /><figcaption><b>الأسود</b><span>فخامة للمناسبات مع تطريز بارز</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="lazy" /><figcaption><b>الأبيض</b><span>ناصع وشيك لصلاة الجمعة والصيف</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="lazy" /><figcaption><b>البيج</b><span>لون هادي راقي للعزومات</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="lazy" /><figcaption><b>تفاصيل التطريز</b><span>ياقة بسوستة عملية وتطريز الأساور</span></figcaption></figure>
     </div>
   </div>
 
@@ -338,7 +343,12 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       </div>
 
       <div class="sap-card">
-        <div class="sap-chd"><h3>إحساس الخامة والعناية</h3><span class="sap-tag">قطن بوبلين 100%</span></div>
+        <div class="sap-chd"><h3>الخامة والمواصفات والعناية</h3><span class="sap-tag">قطن بوبلين 100%</span></div>
+        <ul class="sap-matlist">
+          <li><span>الخامة الأساسية</span><b>قطن بوبلين مستورد 100% ناعم وطري</b></li>
+          <li><span>المعالجة والثبات</span><b>معالج ضد الوبر والانكماش — لون ثابت</b></li>
+          <li><span>التقفيل والتفاصيل</span><b>تطريز فيرساتشي (صدر وأساور) + ياقة بسوستة وجيوب جانبية</b></li>
+        </ul>
         <div class="sap-meters">
           <div><div class="sap-m-top"><span>التهوية والراحة في اللبس</span><b>عالية جداً</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:95%"></div></div></div>
           <div><div class="sap-m-top"><span>النعومة والستر وعدم الشفافية</span><b>طري وساتر</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:92%"></div></div></div>
