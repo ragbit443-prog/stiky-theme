@@ -1,0 +1,379 @@
+<div class="stiky-lp stiky-ap" dir="rtl">
+<style>
+/* STIKY Apparel Master v3.0 — Balanced Retail Lookbook + Native Touch-Swipe Gallery + Bottom Trust/FAQ */
+.stiky-ap{font-family:'Almarai',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;text-align:right;color:#141312;line-height:1.58;max-width:1140px;margin:0 auto;padding:8px 14px 4px;box-sizing:border-box}
+.stiky-ap *,.stiky-ap *::before,.stiky-ap *::after{box-sizing:border-box}
+.stiky-ap a{text-decoration:none}
+.stiky-ap .sap-sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;overflow:hidden}
+
+/* Minimal Retail Breadcrumb */
+.stiky-ap .sap-crumb-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 12px;font-size:12px;color:#78716A;font-weight:700}
+.stiky-ap .sap-crumb-row b{color:#141312;font-weight:800}
+.stiky-ap .sap-sku{background:#fff;border:1px solid #EAE5DE;padding:3px 10px;border-radius:999px;font-size:11px;color:#5D5751;font-weight:800}
+
+/* 1. Light Clean Retail Hero (NO price) */
+.stiky-ap .sap-hero{background:#FFFFFF;border:1px solid #EAE5DE;border-radius:26px;padding:18px;box-shadow:0 12px 34px rgba(20,19,18,.045)}
+.stiky-ap .sap-hero-in{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+
+/* Native Touch-Swipe Portrait 4:5 Lookbook Gallery + Arrows + Tap-to-Zoom */
+.stiky-ap .sap-gallery{position:relative;width:100%;max-width:440px;margin:0 auto;border-radius:20px;overflow:hidden;background:#FAF8F5;border:1px solid #EAE5DE}
+.stiky-ap .sap-stage-wrap{position:relative;aspect-ratio:4/5;background:#fff;overflow:hidden}
+.stiky-ap .sap-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y}
+.stiky-ap .sap-track::-webkit-scrollbar{display:none}
+.stiky-ap .sap-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;overflow:hidden;scroll-margin-top:84px}
+.stiky-ap .sap-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff;margin:0;border:0;transition:transform .38s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-drag:none}
+.stiky-ap .sap-breal{position:absolute;top:12px;right:12px;z-index:4;background:rgba(20,19,18,.78);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.stiky-ap .sap-zoom-btn{position:absolute;top:12px;left:12px;z-index:6;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);color:#141312;border:1px solid #E2DCD4;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(20,19,18,.1);user-select:none;transition:background .15s,color .15s,border-color .15s}
+.stiky-ap .sap-zoom-btn:hover{border-color:#FF5A1F;color:#FF5A1F}
+.stiky-ap .sap-zoom-btn .sap-z-off{display:none}
+.stiky-ap #sap-zoom:checked ~ .sap-stage-wrap .sap-slide img{transform:scale(1.68);transform-origin:50% 34%;cursor:zoom-out}
+.stiky-ap #sap-zoom:checked ~ .sap-stage-wrap .sap-zoom-btn{background:#FF5A1F;color:#fff;border-color:#FF5A1F}
+.stiky-ap #sap-zoom:checked ~ .sap-stage-wrap .sap-zoom-btn .sap-z-on{display:none}
+.stiky-ap #sap-zoom:checked ~ .sap-stage-wrap .sap-zoom-btn .sap-z-off{display:inline}
+.stiky-ap .sap-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);color:#141312;border:1px solid #EAE5DE;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;cursor:pointer;user-select:none;box-shadow:0 4px 12px rgba(20,19,18,.12);transition:background .15s,color .15s}
+.stiky-ap .sap-nav:hover{background:#FF5A1F;color:#fff;border-color:#FF5A1F}
+.stiky-ap .sap-prev{right:10px}
+.stiky-ap .sap-next{left:10px}
+.stiky-ap .sap-cap{position:absolute;bottom:10px;right:10px;z-index:4;background:rgba(20,19,18,.76);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.stiky-ap .sap-swipe-hint{position:absolute;bottom:10px;left:10px;z-index:4;background:rgba(255,255,255,.9);color:#141312;border:1px solid #EAE5DE;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;pointer-events:none}
+.stiky-ap .sap-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#FAF8F5;border-top:1px solid #EAE5DE}
+.stiky-ap .sap-th{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid #EAE5DE;border-radius:11px;padding:3px 3px 5px;background:#fff;cursor:pointer;color:#655F59;font-size:10.5px;font-weight:800;transition:border-color .15s,color .15s}
+.stiky-ap .sap-th:hover,.stiky-ap .sap-th.is-active{border-color:#FF5A1F;color:#141312}
+.stiky-ap .sap-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:8px;margin:0;border:0}
+
+/* Editorial Retail Copy Column */
+.stiky-ap .sap-copy{display:flex;flex-direction:column;gap:14px;padding:2px}
+.stiky-ap .sap-kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11.8px;font-weight:800;color:#D9440F;background:rgba(255,90,31,.08);border:1px solid rgba(255,90,31,.2);padding:4px 12px;border-radius:999px}
+.stiky-ap .sap-title{margin:0;font-weight:800;font-size:clamp(1.55rem,2.8vw,2.2rem);line-height:1.26;color:#141312}
+.stiky-ap .sap-lead{margin:0;color:#5D5751;font-size:clamp(.92rem,1.05vw,1rem);line-height:1.68;max-width:480px}
+
+/* Retail Color & Size Glance Row (Fashion Store Vibe!) */
+.stiky-ap .sap-meta-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 14px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:16px}
+.stiky-ap .sap-meta-grp{display:flex;align-items:center;gap:8px}
+.stiky-ap .sap-meta-lbl{font-size:12px;font-weight:800;color:#655F59}
+.stiky-ap .sap-dots{display:flex;align-items:center;gap:6px}
+.stiky-ap .sap-dot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #D5CEC5;display:inline-block;cursor:pointer;transition:transform .15s}
+.stiky-ap .sap-dot:hover{transform:scale(1.12)}
+.stiky-ap .sap-sz-chips{display:flex;gap:5px}
+.stiky-ap .sap-sz-chips span{font-size:11.5px;font-weight:800;color:#141312;background:#fff;border:1px solid #E2DCD4;padding:3px 9px;border-radius:8px}
+
+.stiky-ap .sap-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:4px}
+.stiky-ap .sap-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff;border:0;border-radius:14px;padding:13px 26px;font-weight:800;font-size:.96rem;box-shadow:0 10px 24px rgba(255,90,31,.26);white-space:nowrap}
+.stiky-ap .sap-btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#FAF8F5;color:#141312;border:1.5px solid #E2DCD4;border-radius:14px;padding:12px 18px;font-weight:800;font-size:.9rem;white-space:nowrap;transition:border-color .15s,color .15s}
+.stiky-ap .sap-btn-sec:hover{border-color:#FF5A1F;color:#FF5A1F}
+
+/* Shared Section Spacing */
+.stiky-ap .sap-sec{margin-top:26px;scroll-margin-top:70px}
+.stiky-ap .sap-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px;margin-bottom:14px}
+.stiky-ap .sap-h2{margin:0;color:#141312;font-weight:800;font-size:clamp(1.12rem,1.8vw,1.35rem);display:flex;align-items:center;gap:8px}
+.stiky-ap .sap-h2::before{content:"";width:4px;height:18px;border-radius:99px;background:#FF5A1F;display:inline-block}
+.stiky-ap .sap-hsub{font-size:12.2px;color:#78716A;font-weight:700}
+
+/* 2. Product Craft & Features Grid (4 Clean Visual Cards) */
+.stiky-ap .sap-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stiky-ap .sap-feat{background:#fff;border:1px solid #EAE5DE;border-radius:18px;padding:15px 14px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.stiky-ap .sap-feat:hover{border-color:rgba(255,90,31,.35);box-shadow:0 6px 18px rgba(20,19,18,.04)}
+.stiky-ap .sap-fico{width:36px;height:36px;border-radius:11px;background:rgba(255,90,31,.09);color:#FF5A1F;display:flex;align-items:center;justify-content:center}
+.stiky-ap .sap-fico svg{width:19px;height:19px}
+.stiky-ap .sap-feat h3{margin:0;font-size:13.8px;font-weight:800;color:#141312}
+.stiky-ap .sap-feat p{margin:0;font-size:12.2px;color:#655F59;line-height:1.55}
+
+/* 3. Interactive Fit Finder + Fabric Feel (Balanced 2-Column on Desktop) */
+.stiky-ap .sap-split{display:grid;grid-template-columns:1fr;gap:14px}
+.stiky-ap .sap-card{background:#fff;border:1px solid #EAE5DE;border-radius:20px;padding:18px 20px}
+.stiky-ap .sap-chd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.stiky-ap .sap-chd h3{margin:0;font-size:15.5px;font-weight:800;color:#141312}
+.stiky-ap .sap-tag{font-size:11.2px;font-weight:800;color:#655F59;background:#FAF8F5;border:1px solid #EAE5DE;padding:3px 10px;border-radius:999px}
+
+.stiky-ap .sap-wt-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stiky-ap .sap-wt-pill{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 5px;border-radius:13px;background:#FAF8F5;border:1.5px solid #EAE5DE;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.stiky-ap .sap-wt-pill b{font-size:13px;font-weight:800;color:#141312}
+.stiky-ap .sap-wt-pill span{font-size:11px;font-weight:700;color:#78716A}
+.stiky-ap #sap-w1:checked ~ .sap-wt-pills .sap-wp-1,
+.stiky-ap #sap-w2:checked ~ .sap-wt-pills .sap-wp-2,
+.stiky-ap #sap-w3:checked ~ .sap-wt-pills .sap-wp-3{border-color:#FF5A1F;background:rgba(255,90,31,.07)}
+.stiky-ap #sap-w1:checked ~ .sap-wt-pills .sap-wp-1 b,
+.stiky-ap #sap-w2:checked ~ .sap-wt-pills .sap-wp-2 b,
+.stiky-ap #sap-w3:checked ~ .sap-wt-pills .sap-wp-3 b{color:#D9440F}
+
+.stiky-ap .sap-fit-res{display:none;align-items:center;gap:11px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:14px;padding:11px 13px;margin-bottom:14px}
+.stiky-ap #sap-w1:checked ~ .sap-fr-1,
+.stiky-ap #sap-w2:checked ~ .sap-fr-2,
+.stiky-ap #sap-w3:checked ~ .sap-fr-3{display:flex}
+.stiky-ap .sap-fr-sz{flex:0 0 auto;min-width:44px;height:38px;padding:0 10px;border-radius:11px;background:#FF5A1F;color:#fff;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.stiky-ap .sap-fit-res div b{display:block;font-size:13px;color:#141312}
+.stiky-ap .sap-fit-res div span{display:block;font-size:11.8px;color:#655F59;font-weight:700;margin-top:1px}
+
+.stiky-ap .sap-scale-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px}
+.stiky-ap .sap-scale-top span{color:#655F59}
+.stiky-ap .sap-scale-top b{color:#FF5A1F}
+.stiky-ap .sap-scale-track{position:relative;height:7px;border-radius:999px;background:#EAE5DE;margin:10px 0 7px}
+.stiky-ap .sap-scale-marker{position:absolute;top:50%;right:[[FIT_POS]];transform:translate(50%,-50%);width:16px;height:16px;border-radius:50%;background:#FF5A1F;border:3px solid #fff;box-shadow:0 2px 8px rgba(255,90,31,.45)}
+.stiky-ap .sap-scale-lbls{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#78716A}
+.stiky-ap .sap-scale-lbls b{color:#141312}
+
+.stiky-ap .sap-meters{display:grid;gap:12px;margin-bottom:16px}
+.stiky-ap .sap-m-top{display:flex;justify-content:space-between;font-size:12.6px;font-weight:800;margin-bottom:5px}
+.stiky-ap .sap-m-top span{color:#5D5751}
+.stiky-ap .sap-m-bar{height:7px;border-radius:999px;background:#EFECE6;overflow:hidden}
+.stiky-ap .sap-m-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF7A45 0%,#FF5A1F 100%)}
+.stiky-ap .sap-care{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-top:13px;border-top:1px dashed #EAE5DE}
+.stiky-ap .sap-care-i{display:flex;align-items:center;gap:6px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:10px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#141312}
+.stiky-ap .sap-care-i svg{width:15px;height:15px;color:#FF5A1F;flex:0 0 15px}
+
+/* 4. BOTTOM SECTION: Dark Charcoal Brand Guarantee Band + FAQ (Always at the bottom before Checkout!) */
+.stiky-ap .sap-band{margin-top:26px;border-radius:22px;background:linear-gradient(135deg,#181716 0%,#100F0E 65%,#1C1512 100%);border:1px solid rgba(255,255,255,.08);padding:20px 18px;color:#fff;box-shadow:0 14px 32px rgba(18,17,16,.14)}
+.stiky-ap .sap-band-title{margin:0 0 14px;font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px}
+.stiky-ap .sap-band-title span{font-size:11px;font-weight:800;color:#FF865B;background:rgba(255,90,31,.16);border:1px solid rgba(255,90,31,.32);padding:3px 9px;border-radius:999px}
+.stiky-ap .sap-band-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.stiky-ap .sap-bitem{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:12px 13px}
+.stiky-ap .sap-bico{flex:0 0 36px;height:36px;border-radius:10px;background:rgba(255,90,31,.16);color:#FF7847;display:flex;align-items:center;justify-content:center}
+.stiky-ap .sap-bico svg{width:18px;height:18px}
+.stiky-ap .sap-bitem b{display:block;font-size:13.2px;font-weight:800;color:#fff;line-height:1.3}
+.stiky-ap .sap-bitem span{display:block;font-size:11.8px;color:rgba(244,242,239,.72);margin-top:2px}
+
+.stiky-ap .sap-faqs{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
+.stiky-ap .sap-faq{background:#fff;border:1px solid #EAE5DE;border-radius:14px;overflow:hidden}
+.stiky-ap .sap-faq[open]{border-color:#FF5A1F}
+.stiky-ap .sap-faq summary{list-style:none;padding:12px 15px;font-weight:800;font-size:13.2px;color:#141312;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stiky-ap .sap-faq summary::-webkit-details-marker{display:none}
+.stiky-ap .sap-faq summary::after{content:"+";width:22px;height:22px;border-radius:50%;background:rgba(255,90,31,.1);color:#FF5A1F;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.stiky-ap .sap-faq[open] summary::after{content:"−";background:#FF5A1F;color:#fff}
+.stiky-ap .sap-faq-a{padding:0 15px 12px;font-size:12.8px;line-height:1.62;color:#5D5751}
+
+/* 5. Buy Cue */
+.stiky-ap .sap-buy-cue{margin-top:22px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:15px;padding:12px 16px;text-align:center;font-size:13.8px;font-weight:800}
+
+@media(min-width:640px){
+  .stiky-ap .sap-care{grid-template-columns:repeat(4,1fr)}
+  .stiky-ap .sap-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+  .stiky-ap .sap-hero{padding:28px 34px}
+  .stiky-ap .sap-hero-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px}
+  .stiky-ap .sap-gallery{margin:0}
+  .stiky-ap .sap-feats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .stiky-ap .sap-band{padding:22px 26px}
+  .stiky-ap .sap-band-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .stiky-ap .sap-swipe-hint{display:none}
+}
+
+/* EasyOrders Native Checkout Integration (Locked STIKY Rules) */
+#product-id{display:flex;flex-direction:column}
+#product-id > :not(.fixed){min-width:0;max-width:100%;width:100%}
+#product-id > :has(.stiky-lp){order:1!important}
+#product-id > :not(:has(.stiky-lp)){order:2!important}
+#product-id .product_description{display:none!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2)::after{content:"شحن لكل المحافظات";font-size:11.5px!important;line-height:1.35!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#product-id .stiky-trust-bar .stiky-trust-pill:nth-child(3)::after{content:"الدفع عند الاستلام";font-size:11.5px!important;line-height:1.35!important}
+body:has(.stiky-lp) #stiky-mobile-bar{display:none!important}
+body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
+.stiky-ap #stiky-buy{scroll-margin-top:76px}
+
+/* Mobile Sticky Bottom Bar */
+.stiky-ap .sap-mbar{display:none}
+@media(max-width:768px){
+  .stiky-ap .sap-mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:98;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #EAE5DE;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -8px 22px rgba(20,19,18,.09)}
+  .stiky-ap .sap-mbar-t small{display:block;font-size:11px;color:#78716A;font-weight:700}
+  .stiky-ap .sap-mbar-t strong{display:block;font-size:14px;color:#141312;font-weight:800}
+  .stiky-ap .sap-mbar-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FF642B 0%,#EA4A12 100%);color:#fff!important;border-radius:12px;padding:10px 22px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(255,90,31,.28);white-space:nowrap}
+}
+
+/* Portrait 4:5 Color Preview Above Native EasyOrders Swatches */
+#product-id [role="radiogroup"]:has(.color_variation)::before{content:"";display:block;width:180px;height:225px;max-width:100%;margin:0 0 12px;border-radius:16px;border:1.5px solid #EAE5DE;background-color:#fff;background-image:url("[[C1_IMG]]");background-position:top center;background-repeat:no-repeat;background-size:cover;box-shadow:0 8px 20px rgba(20,19,18,.08);transition:background-image .18s ease}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="[[C1_RGB]]"])::before{background-image:url("[[C1_IMG]]")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="[[C2_RGB]]"])::before{background-image:url("[[C2_IMG]]")}
+#product-id [role="radiogroup"]:has(.color_variation_checked > span[style*="[[C3_RGB]]"])::before{background-image:url("[[C3_IMG]]")}
+@media(max-width:767px){#product-id [role="radiogroup"]:has(.color_variation)::before{width:200px;height:250px;margin:0 auto 12px}}
+.stiky-ap summary:focus{outline:none}
+.stiky-ap summary:focus-visible{outline:2px solid #FF5A1F;outline-offset:-2px}
+</style>
+
+  <!-- Minimal Retail Breadcrumb -->
+  <div class="sap-crumb-row">
+    <div>STIKY للملابس ‹ [[DEPT]] ‹ <b>[[SUB_DEPT]]</b></div>
+    <span class="sap-sku">كود الموديل: [[SKU]]</span>
+  </div>
+
+  <!-- 1. Hero: Touch-Swipe Lookbook Gallery + Editorial Copy -->
+  <div class="sap-hero">
+    <div class="sap-hero-in">
+      <div class="sap-gallery" data-sap-gallery>
+        <input type="checkbox" id="sap-zoom" class="sap-sr" />
+        <div class="sap-stage-wrap">
+          <span class="sap-breal">تصوير حقيقي 100%</span>
+          <label for="sap-zoom" class="sap-zoom-btn">
+            <span class="sap-z-on">🔍 فحص الخامة</span>
+            <span class="sap-z-off">✕ إلغاء الزوم</span>
+          </label>
+          <div class="sap-track" id="sap-track">
+            <div class="sap-slide" id="sap-p1">
+              <img src="[[IMG_1]]" alt="[[NAME]] — [[LBL_1]]" loading="eager" />
+              <span class="sap-cap">1 / 4 — [[LBL_1]]</span>
+              <span class="sap-swipe-hint">اسحب الصورة ↔</span>
+              <a href="#sap-p4" class="sap-nav sap-prev" data-sap-goto="3" aria-label="الصورة السابقة">›</a>
+              <a href="#sap-p2" class="sap-nav sap-next" data-sap-goto="1" aria-label="الصورة التالية">‹</a>
+            </div>
+            <div class="sap-slide" id="sap-p2">
+              <img src="[[IMG_2]]" alt="[[NAME]] — [[LBL_2]]" loading="eager" />
+              <span class="sap-cap">2 / 4 — [[LBL_2]]</span>
+              <span class="sap-swipe-hint">اسحب الصورة ↔</span>
+              <a href="#sap-p1" class="sap-nav sap-prev" data-sap-goto="0" aria-label="الصورة السابقة">›</a>
+              <a href="#sap-p3" class="sap-nav sap-next" data-sap-goto="2" aria-label="الصورة التالية">‹</a>
+            </div>
+            <div class="sap-slide" id="sap-p3">
+              <img src="[[IMG_3]]" alt="[[NAME]] — [[LBL_3]]" loading="eager" />
+              <span class="sap-cap">3 / 4 — [[LBL_3]]</span>
+              <span class="sap-swipe-hint">اسحب الصورة ↔</span>
+              <a href="#sap-p2" class="sap-nav sap-prev" data-sap-goto="1" aria-label="الصورة السابقة">›</a>
+              <a href="#sap-p4" class="sap-nav sap-next" data-sap-goto="3" aria-label="الصورة التالية">‹</a>
+            </div>
+            <div class="sap-slide" id="sap-p4">
+              <img src="[[IMG_4]]" alt="[[NAME]] — [[LBL_4]]" loading="eager" />
+              <span class="sap-cap">4 / 4 — [[LBL_4]]</span>
+              <span class="sap-swipe-hint">اسحب الصورة ↔</span>
+              <a href="#sap-p3" class="sap-nav sap-prev" data-sap-goto="2" aria-label="الصورة السابقة">›</a>
+              <a href="#sap-p1" class="sap-nav sap-next" data-sap-goto="0" aria-label="الصورة التالية">‹</a>
+            </div>
+          </div>
+        </div>
+        <div class="sap-thumbs">
+          <a href="#sap-p1" class="sap-th is-active" data-sap-goto="0"><img src="[[IMG_1]]" alt="[[LBL_1]]" /><span>[[LBL_1]]</span></a>
+          <a href="#sap-p2" class="sap-th" data-sap-goto="1"><img src="[[IMG_2]]" alt="[[LBL_2]]" /><span>[[LBL_2]]</span></a>
+          <a href="#sap-p3" class="sap-th" data-sap-goto="2"><img src="[[IMG_3]]" alt="[[LBL_3]]" /><span>[[LBL_3]]</span></a>
+          <a href="#sap-p4" class="sap-th" data-sap-goto="3"><img src="[[IMG_4]]" alt="[[LBL_4]]" /><span>[[LBL_4]]</span></a>
+        </div>
+      </div>
+
+      <div class="sap-copy">
+        <span class="sap-kicker">[[COLLECTION_TAG]]</span>
+        <h2 class="sap-title">[[NAME]]</h2>
+        <p class="sap-lead">[[SUB]]</p>
+        <div class="sap-meta-bar">
+          <div class="sap-meta-grp">
+            <span class="sap-meta-lbl">الألوان:</span>
+            <div class="sap-dots">
+              <a href="#sap-p1" data-sap-goto="0" class="sap-dot" style="background:[[C1_HEX]]" title="[[LBL_1]]"></a>
+              <a href="#sap-p2" data-sap-goto="1" class="sap-dot" style="background:[[C2_HEX]]" title="[[LBL_2]]"></a>
+              <a href="#sap-p3" data-sap-goto="2" class="sap-dot" style="background:[[C3_HEX]]" title="[[LBL_3]]"></a>
+            </div>
+          </div>
+          <div class="sap-meta-grp">
+            <span class="sap-meta-lbl">المقاسات:</span>
+            <div class="sap-sz-chips"><span>[[S1_LBL]]</span><span>[[S2_LBL]]</span><span>[[S3_LBL]]</span></div>
+          </div>
+        </div>
+        <div class="sap-ctas">
+          <a href="#stiky-buy" class="sap-btn">اختار لونك ومقاسك واطلب الآن ←</a>
+          <a href="#sap-fit" class="sap-btn-sec">اعرف مقاسك بالوزن</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Core Product Craft & Details (4 Balanced Cards) -->
+  <div class="sap-sec">
+    <div class="sap-head">
+      <h2 class="sap-h2">تفاصيل بتفرق في اللبس</h2>
+      <span class="sap-hsub">خامة وتقفيل يبانوا من أول لمسة</span>
+    </div>
+    <div class="sap-feats">
+      <div class="sap-feat">
+        <div class="sap-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg></div>
+        <h3>[[F1_T]]</h3>
+        <p>[[F1_D]]</p>
+      </div>
+      <div class="sap-feat">
+        <div class="sap-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+        <h3>[[F2_T]]</h3>
+        <p>[[F2_D]]</p>
+      </div>
+      <div class="sap-feat">
+        <div class="sap-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>[[F3_T]]</h3>
+        <p>[[F3_D]]</p>
+      </div>
+      <div class="sap-feat">
+        <div class="sap-fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>[[F4_T]]</h3>
+        <p>[[F4_D]]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Interactive Fit Finder + Fabric Feel & Care -->
+  <div class="sap-sec" id="sap-fit">
+    <div class="sap-split">
+      <div class="sap-card">
+        <div class="sap-chd"><h3>اعرف مقاسك بالوزن</h3><span class="sap-tag">اضغط على وزنك</span></div>
+        <input type="radio" name="sap-wt" id="sap-w1" class="sap-sr" />
+        <input type="radio" name="sap-wt" id="sap-w2" class="sap-sr" checked />
+        <input type="radio" name="sap-wt" id="sap-w3" class="sap-sr" />
+        <div class="sap-wt-pills">
+          <label for="sap-w1" class="sap-wt-pill sap-wp-1"><b>[[W1_RANGE]]</b><span>مقاس [[S1_LBL]]</span></label>
+          <label for="sap-w2" class="sap-wt-pill sap-wp-2"><b>[[W2_RANGE]]</b><span>مقاس [[S2_LBL]]</span></label>
+          <label for="sap-w3" class="sap-wt-pill sap-wp-3"><b>[[W3_RANGE]]</b><span>مقاس [[S3_LBL]]</span></label>
+        </div>
+        <div class="sap-fit-res sap-fr-1"><span class="sap-fr-sz">[[S1_LBL]]</span><div><b>الطول المقترح: [[H1_RANGE]]</b><span>[[S1_NOTE]]</span></div></div>
+        <div class="sap-fit-res sap-fr-2"><span class="sap-fr-sz">[[S2_LBL]]</span><div><b>الطول المقترح: [[H2_RANGE]]</b><span>[[S2_NOTE]]</span></div></div>
+        <div class="sap-fit-res sap-fr-3"><span class="sap-fr-sz">[[S3_LBL]]</span><div><b>الطول المقترح: [[H3_RANGE]]</b><span>[[S3_NOTE]]</span></div></div>
+        <div class="sap-scale-top"><span>القَصّة على الجسم</span><b>[[FIT_LABEL]]</b></div>
+        <div class="sap-scale-track"><span class="sap-scale-marker"></span></div>
+        <div class="sap-scale-lbls"><span>ضيق</span><span>مظبوط</span><b>مريح</b><span>واسع</span></div>
+      </div>
+
+      <div class="sap-card">
+        <div class="sap-chd"><h3>إحساس الخامة والعناية</h3><span class="sap-tag">[[FABRIC_BADGE]]</span></div>
+        <div class="sap-meters">
+          <div><div class="sap-m-top"><span>التهوية والراحة في اللبس</span><b>[[M1_TXT]]</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:[[M1_PCT]]"></div></div></div>
+          <div><div class="sap-m-top"><span>النعومة والستر وعدم الشفافية</span><b>[[M2_TXT]]</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:[[M2_PCT]]"></div></div></div>
+          <div><div class="sap-m-top"><span>ثبات اللون ضد الوبر والانكماش</span><b>[[M3_TXT]]</b></div><div class="sap-m-bar"><div class="sap-m-fill" style="width:[[M3_PCT]]"></div></div></div>
+        </div>
+        <div class="sap-care">
+          <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg><span>غسيل بارد</span></div>
+          <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m4.9 4.9 14.2 14.2"/></svg><span>بدون مبيض</span></div>
+          <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18l-2-7H7a4 4 0 0 0-4 4v3z"/><path d="M9 10V7h6"/></svg><span>كي متوسط</span></div>
+          <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3"/></svg><span>تُقلب بالغسيل</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BOTTOM TRUST & FAQ: Always at the bottom right before Checkout -->
+  <div class="sap-band">
+    <h2 class="sap-band-title">ضمان جودة STIKY للملابس <span>قبل ما تدفع جنيه واحد</span></h2>
+    <div class="sap-band-grid">
+      <div class="sap-bitem">
+        <div class="sap-bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div><b>فحص التقفيل قبل الشحن</b><span>مراجعة الياقة والتطريز قطعة بقطعة</span></div>
+      </div>
+      <div class="sap-bitem">
+        <div class="sap-bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><b>معاينة كاملة قبل الدفع</b><span>افتح وتأكد من الخامة والمقاس قدام المندوب</span></div>
+      </div>
+      <div class="sap-bitem">
+        <div class="sap-bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="6" width="15" height="12"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></div>
+        <div><b>شحن لجميع المحافظات</b><span>توصيل لحد باب البيت والدفع عند الاستلام</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sap-faqs">
+    <details class="sap-faq"><summary>[[FAQ1_Q]]</summary><div class="sap-faq-a">[[FAQ1_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ2_Q]]</summary><div class="sap-faq-a">[[FAQ2_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ3_Q]]</summary><div class="sap-faq-a">[[FAQ3_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ4_Q]]</summary><div class="sap-faq-a">[[FAQ4_A]]</div></details>
+  </div>
+
+  <!-- 5. Buy Cue Leading Directly Into Native EasyOrders Checkout -->
+  <div class="sap-buy-cue" id="stiky-buy">↓ اختار اللون والمقاس من هنا وأكّد طلبك — المعاينة كاملة قبل الدفع ↓</div>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="sap-mbar">
+    <div class="sap-mbar-t"><small>معاينة قبل الدفع • شحن لكل المحافظات</small><strong>[[SHORT_NAME]]</strong></div>
+    <a href="#stiky-buy" class="sap-mbar-btn">اطلب الآن</a>
+  </div>
+</div>

@@ -13,6 +13,13 @@ This folder holds the finalized, locked **STIKY** product landing page templates
   - `assets/leather-boot-v1/{trio,black,brown,havana}.jpg` (`@5c7263e8812f9de0fd5dba7bd61d9f32fe5b2ab0`, `900×900` dark studio)
   - `assets/puma-wb-v2/{duo,black,beige,details}.jpg` (`@a3c6b1ba355850a78b7606a6132a4a887f0b5f28`, `900×900` bright daylight studio — active on v8.0 LP)
 
+## 1B. Apparel Niche (LOCKED — `v3.0`)
+- **Master Template:** `stiky-lp-apparel-master-v3.0.html` (Clean light retail lookbook hero + native touch-swipe `4:5` portrait gallery + Tap-to-Zoom fabric inspect + interactive weight Fit Finder + Fit Scale + bottom charcoal STIKY Quality Band & FAQ)
+- **Live Products:**
+  - **Men's Embroidered Collar Abaya (`cc420d7e-835e-40ff-a2c5-f9ecdbbf90e9`):** `stiky-lp-abaya-collar.html` — https://www.stiky.store/products/aabayh-rgaly-b-yakh-mkhznc14
+- **Image Assets (pinned jsDelivr CDN):**
+  - `assets/abaya-collar-v1/{black,white,beige,details}.jpg` (`@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b`, `800×1000` `4:5` portrait studio)
+
 ---
 
 ## 2. Locked STIKY Brand & Technical Rules (Apply to ALL New Niches)
