@@ -50,6 +50,6 @@ This folder holds the finalized, locked **STIKY** product landing page templates
     - `1–3` pieces left: live scarcity notice (`🔥 آخر قطعة!` / `⚡ باقي قطعتين!` / `⚡ باقي 3 قطع!`) and subtle dot indicator.
     - Whole product `0`: checkout button disabled with `"نفدت الكمية حالياً"`.
 - **CRITICAL EasyOrders API Safety Rule:**
-  - `PATCH /api/v1/external-apps/products/:id` behaves like a **full replacement** — omitting `categories`, `variations`, or `variants` wipes them to `[]`!
-  - ALWAYS `GET` & backup the full product JSON first, and ALWAYS include full `categories`, `variations`, and `variants` (preserving `id`, `price`, `sale_price`, `quantity`, `taager_code`, `expense`, `variation_props`) on every `PATCH`.
+  - `PATCH /api/v1/external-apps/products/:id` behaves like a **full replacement** — omitting `quantity`, `sku`, `taager_code`, `drop_shipping_provider`, `categories`, `variations`, or `variants` wipes them to `0`/`null`/`[]`!
+  - ALWAYS `GET` & backup the full product JSON first, and ALWAYS include top-level `quantity` (`sum(v["quantity"] for v in variants)`), `sku`, `taager_code`, `drop_shipping_provider`, `categories`, `variations`, and `variants` (preserving `id`, `price`, `sale_price`, `quantity`, `taager_code`, `expense`, `variation_props`) on every `PATCH`.
   - Never print, log, or commit `EASYORDERS_RAW_KEY`.

@@ -214,14 +214,22 @@ def extract_lookup_codes(product):
         val = str(product.get(key) or "").strip()
         if val and val not in raw_codes:
             raw_codes.append(val)
-    queries = []
+    primary = []
     for code in raw_codes:
-        if code not in queries:
-            queries.append(code)
+        if code not in primary:
+            primary.append(code)
         compact = re.sub(r"\s+", "", code)
-        if compact and compact not in queries:
-            queries.append(compact)
-    return raw_codes, queries
+        if compact and compact not in primary:
+            primary.append(compact)
+    fallback = []
+    slug = str(product.get("slug") or "")
+    wh_match = re.search(r"mkhzn-?([a-z]?\d+[a-z]?)", slug, re.I)
+    if wh_match:
+        wh_code = wh_match.group(1).upper()
+        for q in (wh_code, f"مخزن {wh_code}"):
+            if q not in primary and q not in fallback:
+                fallback.append(q)
+    return raw_codes, (primary, fallback)
 
 
 def score_candidate(product, raw_codes, parsed):
@@ -230,15 +238,15 @@ def score_candidate(product, raw_codes, parsed):
     score = 0
 
     slug = str(product.get("slug") or "")
-    wh_match = re.search(r"mkhzn-(\d+)", slug, re.I)
+    wh_match = re.search(r"mkhzn-?([a-z]?\d+[a-z]?)", slug, re.I)
     if wh_match:
         wh_num = wh_match.group(1)
-        if re.search(rf"مخزن\s*{re.escape(wh_num)}(?!\d)", title):
+        if re.search(rf"(?:مخزن\s*)?{re.escape(wh_num)}(?![a-z0-9])", title, re.I):
             score += 100
 
     for code in raw_codes:
         if norm_ar(code) and norm_ar(code) in title_compact:
-            score += 20
+            score += 200
 
     eo_colors = set()
     eo_sizes = set()
@@ -257,31 +265,48 @@ def score_candidate(product, raw_codes, parsed):
     vd_sizes = {norm_ar(s) for s in parsed["sizes"]}
     score += 10 * len(eo_colors & vd_colors)
     score += 10 * len(eo_sizes & vd_sizes)
+    if eo_colors and eo_colors == vd_colors:
+        score += 35
+    if eo_sizes and eo_sizes == vd_sizes:
+        score += 35
+    score -= 4 * len(vd_colors - eo_colors)
+    score -= 4 * len(vd_sizes - eo_sizes)
+
+    # Match Arabic/Latin words from product name against Vendoor title
+    for w in re.findall(r"[\u0600-\u06FFa-zA-Z0-9]{3,}", str(product.get("name") or "")):
+        nw = norm_ar(w)
+        if nw and nw in title_compact:
+            score += 15
+    if "yakh" in slug.lower() and norm_ar("ياقه") in title_compact:
+        score += 30
     return score
 
 
 def resolve_vendoor_product(opener, product):
-    raw_codes, queries = extract_lookup_codes(product)
-    if not queries:
+    raw_codes, (primary_queries, fallback_queries) = extract_lookup_codes(product)
+    if not primary_queries and not fallback_queries:
         return None, None, "no sku/taager_code"
 
-    seen_ids = {}
-    for q in queries:
-        search_url = f"{VENDOOR_BASE}/products?{urllib.parse.urlencode({'search': q})}"
-        page = opener.open(search_url, timeout=25).read().decode("utf-8", "ignore")
-        for m in re.finditer(r'href="([^"]*/product/(\d+)[^"]*)"', page):
-            link, vid = m.group(1), m.group(2)
-            if vid not in seen_ids:
-                seen_ids[vid] = safe_url(link)
-        if seen_ids:
-            # Keep searching remaining compact queries only if zero matches so far
-            pass
+    def search_queries(qlist):
+        found = {}
+        for q in qlist:
+            search_url = f"{VENDOOR_BASE}/products?{urllib.parse.urlencode({'search': q})}"
+            page = opener.open(search_url, timeout=25).read().decode("utf-8", "ignore")
+            for m in re.finditer(r'href="([^"]*/product/(\d+)[^"]*)"', page):
+                link, vid = m.group(1), m.group(2)
+                if vid not in found:
+                    found[vid] = safe_url(link)
+        return found
+
+    seen_ids = search_queries(primary_queries)
+    if not seen_ids and fallback_queries:
+        seen_ids = search_queries(fallback_queries)
 
     if not seen_ids:
-        return None, None, f"no Vendoor match for {queries}"
+        return None, None, f"no Vendoor match for {primary_queries + fallback_queries}"
 
     best = (0, None, None)
-    for vid, url in list(seen_ids.items())[:8]:
+    for vid, url in list(seen_ids.items())[:20]:
         detail_html = opener.open(url, timeout=25).read().decode("utf-8", "ignore")
         parsed = parse_vendoor_stock_table(detail_html)
         sc = score_candidate(product, raw_codes, parsed)

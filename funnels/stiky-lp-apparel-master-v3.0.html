@@ -1,4 +1,4 @@
-<div class="stiky-lp stiky-ap" dir="rtl">
+<div class="stiky-lp stiky-ap stiky-ap-top" dir="rtl">
 <style>
 /* STIKY Apparel Master v3.0 — Balanced Retail Lookbook + Native Touch-Swipe Gallery + Bottom Trust/FAQ */
 .stiky-ap{font-family:'Almarai',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;text-align:right;color:#141312;line-height:1.58;max-width:1140px;margin:0 auto;padding:8px 14px 4px;box-sizing:border-box}
@@ -164,11 +164,18 @@
   .stiky-ap .sap-swipe-hint{display:none}
 }
 
-/* EasyOrders Native Checkout Integration (Locked STIKY Rules) */
+/* EasyOrders Native Checkout Integration (order:1 Top LP, order:2 Checkout Form, order:3 Bottom FAQ + Quality Band) */
 #product-id{display:flex;flex-direction:column}
 #product-id > :not(.fixed){min-width:0;max-width:100%;width:100%}
-#product-id > :has(.stiky-lp){order:1!important}
 #product-id > :not(:has(.stiky-lp)){order:2!important}
+#product-id > :has(.stiky-lp),
+#product-id > :has(.stiky-lp) > div,
+#product-id > :has(.stiky-lp) > div > div,
+#product-id > :has(.stiky-lp) > div > div > div,
+#product-id > :has(.stiky-lp) > div > div > div > div{display:contents!important}
+#product-id div:has(> .stiky-ap-top){order:1!important;width:100%;max-width:100%;min-width:0}
+#product-id div:has(> .stiky-ap-bottom){order:3!important;width:100%;max-width:100%;min-width:0}
+.stiky-ap.stiky-ap-bottom{padding-top:16px;padding-bottom:24px}
 #product-id .product_description{display:none!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2){font-size:0!important;line-height:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #product-id .stiky-trust-bar .stiky-trust-pill:nth-child(2)::after{content:"شحن لكل المحافظات";font-size:11.5px!important;line-height:1.35!important}
@@ -336,9 +343,9 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           <label for="sap-w2" class="sap-wt-pill sap-wp-2"><b>[[W2_RANGE]]</b><span>مقاس [[S2_LBL]]</span></label>
           <label for="sap-w3" class="sap-wt-pill sap-wp-3"><b>[[W3_RANGE]]</b><span>مقاس [[S3_LBL]]</span></label>
         </div>
-        <div class="sap-fit-res sap-fr-1"><span class="sap-fr-sz">[[S1_LBL]]</span><div><b>الطول المقترح: [[H1_RANGE]]</b><span>[[S1_NOTE]]</span></div></div>
-        <div class="sap-fit-res sap-fr-2"><span class="sap-fr-sz">[[S2_LBL]]</span><div><b>الطول المقترح: [[H2_RANGE]]</b><span>[[S2_NOTE]]</span></div></div>
-        <div class="sap-fit-res sap-fr-3"><span class="sap-fr-sz">[[S3_LBL]]</span><div><b>الطول المقترح: [[H3_RANGE]]</b><span>[[S3_NOTE]]</span></div></div>
+        <div class="sap-fit-res sap-fr-1"><span class="sap-fr-sz">[[S1_LBL]]</span><div><b>مقاسك المناسب: [[S1_LBL]]</b><span>[[S1_NOTE]]</span></div></div>
+        <div class="sap-fit-res sap-fr-2"><span class="sap-fr-sz">[[S2_LBL]]</span><div><b>مقاسك المناسب: [[S2_LBL]]</b><span>[[S2_NOTE]]</span></div></div>
+        <div class="sap-fit-res sap-fr-3"><span class="sap-fr-sz">[[S3_LBL]]</span><div><b>مقاسك المناسب: [[S3_LBL]]</b><span>[[S3_NOTE]]</span></div></div>
       </div>
 
       <div class="sap-card">
@@ -363,6 +370,16 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
   </div>
 
   <!-- 4. BOTTOM TRUST & FAQ: Always at the bottom right before Checkout -->
+  <div id="stiky-buy" aria-hidden="true"></div>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="sap-mbar">
+    <div class="sap-mbar-t"><small>معاينة قبل الدفع • شحن لكل المحافظات</small><strong>[[SHORT_NAME]]</strong></div>
+    <a href="#stiky-buy" class="sap-mbar-btn">اطلب الآن</a>
+  </div>
+</div>
+<!-- STIKY_BOTTOM_SPLIT -->
+<div class="stiky-ap stiky-ap-bottom" dir="rtl">
   <div class="sap-faqs">
     <details class="sap-faq"><summary>[[FAQ1_Q]]</summary><div class="sap-faq-a">[[FAQ1_A]]</div></details>
     <details class="sap-faq"><summary>[[FAQ2_Q]]</summary><div class="sap-faq-a">[[FAQ2_A]]</div></details>
@@ -386,12 +403,5 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
         <div><b>شحن لجميع المحافظات</b><span>توصيل لحد باب البيت والدفع عند الاستلام</span></div>
       </div>
     </div>
-  </div>
-
-  <div id="stiky-buy" aria-hidden="true"></div>
-
-  <div class="sap-mbar">
-    <div class="sap-mbar-t"><small>معاينة قبل الدفع • شحن لكل المحافظات</small><strong>[[SHORT_NAME]]</strong></div>
-    <a href="#stiky-buy" class="sap-mbar-btn">اطلب الآن</a>
   </div>
 </div>
