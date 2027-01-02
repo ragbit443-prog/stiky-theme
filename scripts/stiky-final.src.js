@@ -54,21 +54,8 @@ if (tabs) {
 tabs.querySelectorAll('a, button').forEach(function (el) {
 var h = (el.getAttribute('href') || '').trim();
 var t = (el.textContent || '').trim();
-if (el.tagName === 'BUTTON' || h === '/pages' || h.slice(-6) === '/pages' || t === 'المزيد' || t.indexOf('سلة') !== -1) {
+if (h === '/pages' || h.slice(-6) === '/pages' || t === 'المزيد') {
 el.style.setProperty('display', 'none', 'important');
-}
-});
-}
-var header = document.querySelector('.sphinx_header, .default_header, header');
-if (header) {
-header.querySelectorAll('button').forEach(function (btn) {
-if (btn.closest('form')) return;
-var txt = (btn.textContent || '').trim();
-var lbl = (btn.getAttribute('aria-label') || '').toLowerCase();
-var cls = (btn.className || '');
-if (/^\d+$/.test(txt) || lbl.indexOf('cart') !== -1 || txt.indexOf('سلة') !== -1 || (cls.indexOf('rounded-full') !== -1 && btn.querySelector('svg') && txt !== '')) {
-btn.dataset.stikyCart = '1';
-btn.style.setProperty('display', 'none', 'important');
 }
 });
 }
