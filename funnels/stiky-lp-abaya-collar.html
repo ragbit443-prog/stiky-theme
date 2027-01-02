@@ -21,7 +21,7 @@
 .stiky-ap .sap-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y}
 .stiky-ap .sap-track::-webkit-scrollbar{display:none}
 .stiky-ap .sap-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;position:relative;overflow:hidden;scroll-margin-top:84px}
-.stiky-ap .sap-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff;margin:0;border:0;transition:transform .38s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-drag:none}
+.stiky-ap .sap-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;margin:0;border:0;transition:transform .38s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-drag:none}
 .stiky-ap .sap-breal{position:absolute;top:12px;right:12px;z-index:4;background:rgba(20,19,18,.78);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
 .stiky-ap .sap-zoom-btn{position:absolute;top:12px;left:12px;z-index:6;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);color:#141312;border:1px solid #E2DCD4;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(20,19,18,.1);user-select:none;transition:background .15s,color .15s,border-color .15s}
 .stiky-ap .sap-zoom-btn:hover{border-color:#FF5A1F;color:#FF5A1F}
@@ -38,8 +38,17 @@
 .stiky-ap .sap-swipe-hint{position:absolute;bottom:10px;left:10px;z-index:4;background:rgba(255,255,255,.9);color:#141312;border:1px solid #EAE5DE;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;pointer-events:none}
 .stiky-ap .sap-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:#FAF8F5;border-top:1px solid #EAE5DE}
 .stiky-ap .sap-th{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid #EAE5DE;border-radius:11px;padding:3px 3px 5px;background:#fff;cursor:pointer;color:#655F59;font-size:10.5px;font-weight:800;transition:border-color .15s,color .15s}
-.stiky-ap .sap-th:hover,.stiky-ap .sap-th.is-active{border-color:#FF5A1F;color:#141312}
-.stiky-ap .sap-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:8px;margin:0;border:0}
+.stiky-ap .sap-th:hover{border-color:#FF5A1F;color:#141312}
+.stiky-ap .sap-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:8px;margin:0;border:0}
+
+/* In-Page Visual Lookbook Photo Grid (Real Product Shots Inside LP Body) */
+.stiky-ap .sap-lookgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stiky-ap .sap-lookcard{margin:0;background:#fff;border:1px solid #EAE5DE;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(20,19,18,.035);transition:border-color .15s,transform .15s}
+.stiky-ap .sap-lookcard:hover{border-color:rgba(255,90,31,.4);transform:translateY(-2px)}
+.stiky-ap .sap-lookcard img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;margin:0;border:0}
+.stiky-ap .sap-lookcard figcaption{padding:9px 10px;background:#FAF8F5;border-top:1px solid #EAE5DE;text-align:center}
+.stiky-ap .sap-lookcard b{display:block;font-size:13px;font-weight:800;color:#141312;line-height:1.3}
+.stiky-ap .sap-lookcard span{display:block;font-size:11.2px;font-weight:700;color:#655F59;margin-top:2px}
 
 /* Editorial Retail Copy Column */
 .stiky-ap .sap-copy{display:flex;flex-direction:column;gap:14px;padding:2px}
@@ -153,6 +162,7 @@
   .stiky-ap .sap-hero-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px}
   .stiky-ap .sap-gallery{margin:0}
   .stiky-ap .sap-feats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-lookgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .stiky-ap .sap-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
   .stiky-ap .sap-band{padding:22px 26px}
   .stiky-ap .sap-band-grid{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -232,8 +242,8 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
               <a href="#sap-p4" class="sap-nav sap-next" data-sap-goto="3" aria-label="الصورة التالية">‹</a>
             </div>
             <div class="sap-slide" id="sap-p4">
-              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — التطريز" loading="eager" />
-              <span class="sap-cap">4 / 4 — التطريز</span>
+              <img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — تفاصيل التطريز" loading="eager" />
+              <span class="sap-cap">4 / 4 — تفاصيل التطريز</span>
               <span class="sap-swipe-hint">اسحب الصورة ↔</span>
               <a href="#sap-p3" class="sap-nav sap-prev" data-sap-goto="2" aria-label="الصورة السابقة">›</a>
               <a href="#sap-p1" class="sap-nav sap-next" data-sap-goto="0" aria-label="الصورة التالية">‹</a>
@@ -241,10 +251,10 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           </div>
         </div>
         <div class="sap-thumbs">
-          <a href="#sap-p1" class="sap-th is-active" data-sap-goto="0"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="الأسود" /><span>الأسود</span></a>
+          <a href="#sap-p1" class="sap-th" data-sap-goto="0"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="الأسود" /><span>الأسود</span></a>
           <a href="#sap-p2" class="sap-th" data-sap-goto="1"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg" alt="الأبيض" /><span>الأبيض</span></a>
           <a href="#sap-p3" class="sap-th" data-sap-goto="2"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg" alt="البيج" /><span>البيج</span></a>
-          <a href="#sap-p4" class="sap-th" data-sap-goto="3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="التطريز" /><span>التطريز</span></a>
+          <a href="#sap-p4" class="sap-th" data-sap-goto="3"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="تفاصيل التطريز" /><span>تفاصيل التطريز</span></a>
         </div>
       </div>
 
@@ -301,6 +311,20 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
         <h3>ضد الوبر والانكماش</h3>
         <p>معالجة تحافظ على المقاس وثبات اللون بعد الغسيل.</p>
       </div>
+    </div>
+  </div>
+
+  <!-- 2B. Visual Product Lookbook Photos (Real Shots Inside LP Body) -->
+  <div class="sap-sec" id="sap-photos">
+    <div class="sap-head">
+      <h2 class="sap-h2">الألوان والتفاصيل على الطبيعة</h2>
+      <span class="sap-hsub">تصوير حقيقي 100% من نفس القطعة اللي بتوصلك</span>
+    </div>
+    <div class="sap-lookgrid">
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — الأسود" loading="lazy" /><figcaption><b>الأسود</b><span>فخامة للمناسبات مع تطريز بارز</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — الأبيض" loading="lazy" /><figcaption><b>الأبيض</b><span>ناصع وشيك لصلاة الجمعة والصيف</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — البيج" loading="lazy" /><figcaption><b>البيج</b><span>لون هادي راقي للعزومات</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@17d3f5541f2e249dc594fe3b3dd29b563eb6a36b/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بياقة وتطريز فرزاتشي — تفاصيل التطريز" loading="lazy" /><figcaption><b>تفاصيل التطريز</b><span>ياقة صيني بسوستة وتطريز الأساور</span></figcaption></figure>
     </div>
   </div>
 
