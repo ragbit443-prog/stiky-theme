@@ -105,7 +105,7 @@
 .stiky-ap #sap-w2:checked ~ .sap-wt-pills .sap-wp-2 b,
 .stiky-ap #sap-w3:checked ~ .sap-wt-pills .sap-wp-3 b{color:#D9440F}
 
-.stiky-ap .sap-fit-res{display:none;align-items:center;gap:11px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:14px;padding:11px 13px;margin-bottom:14px}
+.stiky-ap .sap-fit-res{display:none;align-items:center;gap:11px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:14px;padding:12px 14px}
 .stiky-ap #sap-w1:checked ~ .sap-fr-1,
 .stiky-ap #sap-w2:checked ~ .sap-fr-2,
 .stiky-ap #sap-w3:checked ~ .sap-fr-3{display:flex}
@@ -113,21 +113,13 @@
 .stiky-ap .sap-fit-res div b{display:block;font-size:13px;color:#141312}
 .stiky-ap .sap-fit-res div span{display:block;font-size:11.8px;color:#655F59;font-weight:700;margin-top:1px}
 
-.stiky-ap .sap-scale-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px}
-.stiky-ap .sap-scale-top span{color:#655F59}
-.stiky-ap .sap-scale-top b{color:#FF5A1F}
-.stiky-ap .sap-scale-track{position:relative;height:7px;border-radius:999px;background:#EAE5DE;margin:10px 0 7px}
-.stiky-ap .sap-scale-marker{position:absolute;top:50%;right:[[FIT_POS]];transform:translate(50%,-50%);width:16px;height:16px;border-radius:50%;background:#FF5A1F;border:3px solid #fff;box-shadow:0 2px 8px rgba(255,90,31,.45)}
-.stiky-ap .sap-scale-lbls{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#78716A}
-.stiky-ap .sap-scale-lbls b{color:#141312}
-
 .stiky-ap .sap-meters{display:grid;gap:12px;margin-bottom:16px}
 .stiky-ap .sap-m-top{display:flex;justify-content:space-between;font-size:12.6px;font-weight:800;margin-bottom:5px}
 .stiky-ap .sap-m-top span{color:#5D5751}
 .stiky-ap .sap-m-bar{height:7px;border-radius:999px;background:#EFECE6;overflow:hidden}
 .stiky-ap .sap-m-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF7A45 0%,#FF5A1F 100%)}
-.stiky-ap .sap-care{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-top:13px;border-top:1px dashed #EAE5DE}
-.stiky-ap .sap-care-i{display:flex;align-items:center;gap:6px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:10px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#141312}
+.stiky-ap .sap-care{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:13px;border-top:1px dashed #EAE5DE}
+.stiky-ap .sap-care-i{display:flex;align-items:center;justify-content:center;gap:6px;background:#FAF8F5;border:1px solid #EAE5DE;border-radius:10px;padding:7px 8px;font-size:11.5px;font-weight:800;color:#141312}
 .stiky-ap .sap-care-i svg{width:15px;height:15px;color:#FF5A1F;flex:0 0 15px}
 
 /* 4. BOTTOM SECTION: Dark Charcoal Brand Guarantee Band + FAQ (Always at the bottom before Checkout!) */
@@ -154,7 +146,6 @@
 .stiky-ap .sap-buy-cue{margin-top:22px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:15px;padding:12px 16px;text-align:center;font-size:13.8px;font-weight:800}
 
 @media(min-width:640px){
-  .stiky-ap .sap-care{grid-template-columns:repeat(4,1fr)}
   .stiky-ap .sap-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:900px){
@@ -344,9 +335,6 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
         <div class="sap-fit-res sap-fr-1"><span class="sap-fr-sz">[[S1_LBL]]</span><div><b>الطول المقترح: [[H1_RANGE]]</b><span>[[S1_NOTE]]</span></div></div>
         <div class="sap-fit-res sap-fr-2"><span class="sap-fr-sz">[[S2_LBL]]</span><div><b>الطول المقترح: [[H2_RANGE]]</b><span>[[S2_NOTE]]</span></div></div>
         <div class="sap-fit-res sap-fr-3"><span class="sap-fr-sz">[[S3_LBL]]</span><div><b>الطول المقترح: [[H3_RANGE]]</b><span>[[S3_NOTE]]</span></div></div>
-        <div class="sap-scale-top"><span>القَصّة على الجسم</span><b>[[FIT_LABEL]]</b></div>
-        <div class="sap-scale-track"><span class="sap-scale-marker"></span></div>
-        <div class="sap-scale-lbls"><span>ضيق</span><span>مظبوط</span><b>مريح</b><span>واسع</span></div>
       </div>
 
       <div class="sap-card">
@@ -360,7 +348,6 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
           <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg><span>غسيل بارد</span></div>
           <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m4.9 4.9 14.2 14.2"/></svg><span>بدون مبيض</span></div>
           <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18l-2-7H7a4 4 0 0 0-4 4v3z"/><path d="M9 10V7h6"/></svg><span>كي متوسط</span></div>
-          <div class="sap-care-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3"/></svg><span>تُقلب بالغسيل</span></div>
         </div>
       </div>
     </div>
