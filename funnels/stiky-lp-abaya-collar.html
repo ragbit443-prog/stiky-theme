@@ -41,14 +41,15 @@
 .stiky-ap .sap-th:hover{border-color:#FF5A1F;color:#141312}
 .stiky-ap .sap-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:8px;margin:0;border:0}
 
-/* In-Page Visual Lookbook Photo Grid (Real Product Shots Inside LP Body) */
-.stiky-ap .sap-lookgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stiky-ap .sap-lookcard{margin:0;background:#fff;border:1px solid #EAE5DE;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(20,19,18,.035);transition:border-color .15s,transform .15s}
-.stiky-ap .sap-lookcard:hover{border-color:rgba(255,90,31,.4);transform:translateY(-2px)}
+/* In-Page Compact Horizontal Lookbook Strip (Short Height on Mobile) */
+.stiky-ap .sap-lookgrid{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+.stiky-ap .sap-lookgrid::-webkit-scrollbar{display:none}
+.stiky-ap .sap-lookcard{flex:0 0 132px;margin:0;background:#fff;border:1px solid #EAE5DE;border-radius:14px;overflow:hidden;scroll-snap-align:start;transition:border-color .15s}
+.stiky-ap .sap-lookcard:hover{border-color:rgba(255,90,31,.45)}
 .stiky-ap .sap-lookcard img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;margin:0;border:0}
-.stiky-ap .sap-lookcard figcaption{padding:9px 10px;background:#FAF8F5;border-top:1px solid #EAE5DE;text-align:center}
-.stiky-ap .sap-lookcard b{display:block;font-size:13px;font-weight:800;color:#141312;line-height:1.3}
-.stiky-ap .sap-lookcard span{display:block;font-size:11.2px;font-weight:700;color:#655F59;margin-top:2px}
+.stiky-ap .sap-lookcard figcaption{padding:6px 7px;background:#FAF8F5;border-top:1px solid #EAE5DE;text-align:center}
+.stiky-ap .sap-lookcard b{display:block;font-size:11.8px;font-weight:800;color:#141312;line-height:1.25}
+.stiky-ap .sap-lookcard span{display:none}
 
 /* Editorial Retail Copy Column */
 .stiky-ap .sap-copy{display:flex;flex-direction:column;gap:14px;padding:2px}
@@ -147,9 +148,6 @@
 .stiky-ap .sap-faq[open] summary::after{content:"−";background:#FF5A1F;color:#fff}
 .stiky-ap .sap-faq-a{padding:0 15px 12px;font-size:12.8px;line-height:1.62;color:#5D5751}
 
-/* 5. Buy Cue */
-.stiky-ap .sap-buy-cue{margin-top:22px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:15px;padding:12px 16px;text-align:center;font-size:13.8px;font-weight:800}
-
 @media(min-width:640px){
   .stiky-ap .sap-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -158,7 +156,8 @@
   .stiky-ap .sap-hero-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px}
   .stiky-ap .sap-gallery{margin:0}
   .stiky-ap .sap-feats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .stiky-ap .sap-lookgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-lookgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-lookcard{flex:none}
   .stiky-ap .sap-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
   .stiky-ap .sap-band{padding:22px 26px}
   .stiky-ap .sap-band-grid{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -317,10 +316,10 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
       <span class="sap-hsub">تصوير حقيقي 100% من نفس القطعة اللي بتوصلك</span>
     </div>
     <div class="sap-lookgrid">
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="lazy" /><figcaption><b>الأسود</b><span>فخامة للمناسبات مع تطريز بارز</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="lazy" /><figcaption><b>الأبيض</b><span>ناصع وشيك لصلاة الجمعة والصيف</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="lazy" /><figcaption><b>البيج</b><span>لون هادي راقي للعزومات</span></figcaption></figure>
-      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="lazy" /><figcaption><b>تفاصيل التطريز</b><span>ياقة بسوستة عملية وتطريز الأساور</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/black.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأسود" loading="lazy" /><figcaption><b>الأسود</b><span>فخامة للمناسبات</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/white.jpg" alt="عباية رجالي بتطريز فيرساتشي — الأبيض" loading="lazy" /><figcaption><b>الأبيض</b><span>للجمعة والصيف</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/beige.jpg" alt="عباية رجالي بتطريز فيرساتشي — البيج" loading="lazy" /><figcaption><b>البيج</b><span>هادي للعزومات</span></figcaption></figure>
+      <figure class="sap-lookcard"><img src="https://cdn.jsdelivr.net/gh/ragbit443-prog/stiky-theme@e36eded6f71cee04e0c8c6b852384651868b690f/assets/abaya-collar-v1/details.jpg" alt="عباية رجالي بتطريز فيرساتشي — تفاصيل التطريز" loading="lazy" /><figcaption><b>تفاصيل التطريز</b><span>تطريز الأساور والياقة</span></figcaption></figure>
     </div>
   </div>
 
@@ -364,6 +363,13 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
   </div>
 
   <!-- 4. BOTTOM TRUST & FAQ: Always at the bottom right before Checkout -->
+  <div class="sap-faqs">
+    <details class="sap-faq"><summary>هل القطن البوبلين بيكش أو بيوبر بعد الغسيل؟</summary><div class="sap-faq-a">لا، الخامة قطن بوبلين مستورد معالجة ضد الوبر والانكماش ولون ثابت مع الغسيل البارد.</div></details>
+    <details class="sap-faq"><summary>هل اللون الأبيض شفاف في اللبس؟</summary><div class="sap-faq-a">لا، كثافة النسيج مظبوطة وساترة جداً مع تهوية ممتازة سواء للخروج أو صلاة الجمعة.</div></details>
+    <details class="sap-faq"><summary>أختار المقاس إزاي لو وزني بين مقاسين؟</summary><div class="sap-faq-a">لو وزنك على الحد بالظبط (مثلاً 78 أو 92 كجم)، اختار المقاس الأكبر لوسع مريح.</div></details>
+    <details class="sap-faq"><summary>هل أقدر أعاين الخامة والمقاس قبل ما أدفع؟</summary><div class="sap-faq-a">طبعاً، من حقك تفتح الشحنة قدام المندوب وتعاين الخامة والتطريز والمقاس قبل الدفع.</div></details>
+  </div>
+
   <div class="sap-band">
     <h2 class="sap-band-title">ضمان جودة STIKY للملابس <span>قبل ما تدفع جنيه واحد</span></h2>
     <div class="sap-band-grid">
@@ -382,17 +388,8 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
     </div>
   </div>
 
-  <div class="sap-faqs">
-    <details class="sap-faq"><summary>هل القطن البوبلين بيكش أو بيوبر بعد الغسيل؟</summary><div class="sap-faq-a">لا، الخامة قطن بوبلين مستورد معالجة ضد الوبر والانكماش ولون ثابت مع الغسيل البارد.</div></details>
-    <details class="sap-faq"><summary>هل اللون الأبيض شفاف في اللبس؟</summary><div class="sap-faq-a">لا، كثافة النسيج مظبوطة وساترة جداً مع تهوية ممتازة سواء للخروج أو صلاة الجمعة.</div></details>
-    <details class="sap-faq"><summary>أختار المقاس إزاي لو وزني بين مقاسين؟</summary><div class="sap-faq-a">لو وزنك على الحد بالظبط (مثلاً 78 أو 92 كجم)، اختار المقاس الأكبر لوسع مريح.</div></details>
-    <details class="sap-faq"><summary>هل أقدر أعاين الخامة والمقاس قبل ما أدفع؟</summary><div class="sap-faq-a">طبعاً، من حقك تفتح الشحنة قدام المندوب وتعاين الخامة والتطريز والمقاس قبل الدفع.</div></details>
-  </div>
+  <div id="stiky-buy" aria-hidden="true"></div>
 
-  <!-- 5. Buy Cue Leading Directly Into Native EasyOrders Checkout -->
-  <div class="sap-buy-cue" id="stiky-buy">↓ اختار اللون والمقاس من هنا وأكّد طلبك — المعاينة كاملة قبل الدفع ↓</div>
-
-  <!-- Mobile Sticky Bottom Bar -->
   <div class="sap-mbar">
     <div class="sap-mbar-t"><small>معاينة قبل الدفع • شحن لكل المحافظات</small><strong>عباية رجالي بتطريز فيرساتشي</strong></div>
     <a href="#stiky-buy" class="sap-mbar-btn">اطلب الآن</a>

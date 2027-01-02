@@ -148,9 +148,6 @@
 .stiky-ap .sap-faq[open] summary::after{content:"−";background:#FF5A1F;color:#fff}
 .stiky-ap .sap-faq-a{padding:0 15px 12px;font-size:12.8px;line-height:1.62;color:#5D5751}
 
-/* 5. Buy Cue */
-.stiky-ap .sap-buy-cue{margin-top:22px;background:rgba(255,90,31,.08);border:1.5px solid rgba(255,90,31,.28);color:#141312;border-radius:15px;padding:12px 16px;text-align:center;font-size:13.8px;font-weight:800}
-
 @media(min-width:640px){
   .stiky-ap .sap-faqs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -366,6 +363,13 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
   </div>
 
   <!-- 4. BOTTOM TRUST & FAQ: Always at the bottom right before Checkout -->
+  <div class="sap-faqs">
+    <details class="sap-faq"><summary>[[FAQ1_Q]]</summary><div class="sap-faq-a">[[FAQ1_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ2_Q]]</summary><div class="sap-faq-a">[[FAQ2_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ3_Q]]</summary><div class="sap-faq-a">[[FAQ3_A]]</div></details>
+    <details class="sap-faq"><summary>[[FAQ4_Q]]</summary><div class="sap-faq-a">[[FAQ4_A]]</div></details>
+  </div>
+
   <div class="sap-band">
     <h2 class="sap-band-title">ضمان جودة STIKY للملابس <span>قبل ما تدفع جنيه واحد</span></h2>
     <div class="sap-band-grid">
@@ -384,17 +388,8 @@ body:has(.stiky-lp) .stiky-ft-badge:nth-child(3){display:none!important}
     </div>
   </div>
 
-  <div class="sap-faqs">
-    <details class="sap-faq"><summary>[[FAQ1_Q]]</summary><div class="sap-faq-a">[[FAQ1_A]]</div></details>
-    <details class="sap-faq"><summary>[[FAQ2_Q]]</summary><div class="sap-faq-a">[[FAQ2_A]]</div></details>
-    <details class="sap-faq"><summary>[[FAQ3_Q]]</summary><div class="sap-faq-a">[[FAQ3_A]]</div></details>
-    <details class="sap-faq"><summary>[[FAQ4_Q]]</summary><div class="sap-faq-a">[[FAQ4_A]]</div></details>
-  </div>
+  <div id="stiky-buy" aria-hidden="true"></div>
 
-  <!-- 5. Buy Cue Leading Directly Into Native EasyOrders Checkout -->
-  <div class="sap-buy-cue" id="stiky-buy">↓ اختار اللون والمقاس من هنا وأكّد طلبك — المعاينة كاملة قبل الدفع ↓</div>
-
-  <!-- Mobile Sticky Bottom Bar -->
   <div class="sap-mbar">
     <div class="sap-mbar-t"><small>معاينة قبل الدفع • شحن لكل المحافظات</small><strong>[[SHORT_NAME]]</strong></div>
     <a href="#stiky-buy" class="sap-mbar-btn">اطلب الآن</a>
