@@ -41,14 +41,15 @@
 .stiky-ap .sap-th:hover{border-color:#FF5A1F;color:#141312}
 .stiky-ap .sap-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;border-radius:8px;margin:0;border:0}
 
-/* In-Page Visual Lookbook Photo Grid (Real Product Shots Inside LP Body) */
-.stiky-ap .sap-lookgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stiky-ap .sap-lookcard{margin:0;background:#fff;border:1px solid #EAE5DE;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(20,19,18,.035);transition:border-color .15s,transform .15s}
-.stiky-ap .sap-lookcard:hover{border-color:rgba(255,90,31,.4);transform:translateY(-2px)}
+/* In-Page Compact Horizontal Lookbook Strip (Short Height on Mobile) */
+.stiky-ap .sap-lookgrid{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+.stiky-ap .sap-lookgrid::-webkit-scrollbar{display:none}
+.stiky-ap .sap-lookcard{flex:0 0 132px;margin:0;background:#fff;border:1px solid #EAE5DE;border-radius:14px;overflow:hidden;scroll-snap-align:start;transition:border-color .15s}
+.stiky-ap .sap-lookcard:hover{border-color:rgba(255,90,31,.45)}
 .stiky-ap .sap-lookcard img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;margin:0;border:0}
-.stiky-ap .sap-lookcard figcaption{padding:9px 10px;background:#FAF8F5;border-top:1px solid #EAE5DE;text-align:center}
-.stiky-ap .sap-lookcard b{display:block;font-size:13px;font-weight:800;color:#141312;line-height:1.3}
-.stiky-ap .sap-lookcard span{display:block;font-size:11.2px;font-weight:700;color:#655F59;margin-top:2px}
+.stiky-ap .sap-lookcard figcaption{padding:6px 7px;background:#FAF8F5;border-top:1px solid #EAE5DE;text-align:center}
+.stiky-ap .sap-lookcard b{display:block;font-size:11.8px;font-weight:800;color:#141312;line-height:1.25}
+.stiky-ap .sap-lookcard span{display:none}
 
 /* Editorial Retail Copy Column */
 .stiky-ap .sap-copy{display:flex;flex-direction:column;gap:14px;padding:2px}
@@ -158,7 +159,8 @@
   .stiky-ap .sap-hero-in{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px}
   .stiky-ap .sap-gallery{margin:0}
   .stiky-ap .sap-feats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .stiky-ap .sap-lookgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-lookgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stiky-ap .sap-lookcard{flex:none}
   .stiky-ap .sap-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
   .stiky-ap .sap-band{padding:22px 26px}
   .stiky-ap .sap-band-grid{grid-template-columns:repeat(3,1fr);gap:14px}
